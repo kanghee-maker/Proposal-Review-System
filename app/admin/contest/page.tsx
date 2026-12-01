@@ -276,7 +276,6 @@ function AdminContestContent() {
         row[`${j.name} 등급(창/실/효/전)`] = sc
           ? `${gradeLabel(sc.creativity, sc.creativity_grade)} / ${gradeLabel(sc.feasibility, sc.feasibility_grade)} / ${gradeLabel(sc.effectiveness, sc.effectiveness_grade)} / ${gradeLabel(sc.dissemination, sc.dissemination_grade)}`
           : '';
-        row[`${j.name} 의견`] = sc && sc.opinion && sc.opinion !== '-' ? sc.opinion : '';
       });
       return row;
     });
@@ -566,11 +565,6 @@ function AdminContestContent() {
                             <strong className="text-indigo-700">{gradeLabel(sc.dissemination, sc.dissemination_grade)}</strong>
                           </div>
                         </div>
-                        {sc.opinion && sc.opinion !== '-' && (
-                          <div className="bg-white rounded-lg p-3 border border-slate-200 text-slate-700 whitespace-pre-wrap leading-relaxed">
-                            {sc.opinion}
-                          </div>
-                        )}
                       </>
                     )}
                   </div>
