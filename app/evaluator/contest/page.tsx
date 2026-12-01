@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { Sparkles, Layers, Check, Send, RotateCcw } from 'lucide-react';
+import { Sparkles, Layers, Check, Send, RotateCcw, FileText, X, Building2, AlertCircle, Paperclip, Download } from 'lucide-react';
 import {
   Proposal,
   EvaluationSession,
@@ -75,6 +75,16 @@ function ContestEvaluatorDashboardContent() {
   const [savingId, setSavingId] = useState<string>('');
   const [bulkSubmitting, setBulkSubmitting] = useState<boolean>(false);
   const [toastMsg, setToastMsg] = useState<string>('');
+  const [detailModalProposal, setDetailModalProposal] = useState<Proposal | null>(null);
+
+  useEffect(() => {
+    if (!detailModalProposal) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setDetailModalProposal(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [detailModalProposal]);
 
   const showToast = (msg: string) => {
     setToastMsg(msg);
@@ -456,9 +466,19 @@ function ContestEvaluatorDashboardContent() {
                       </span>
                     )}
                   </div>
-                  <h3 className="text-base font-extrabold text-slate-900 leading-snug break-words">
-                    {p.title}
-                  </h3>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h3 className="text-base font-extrabold text-slate-900 leading-snug break-words">
+                      {p.title}
+                    </h3>
+                    <button
+                      type="button"
+                      onClick={() => setDetailModalProposal(p)}
+                      className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white hover:bg-indigo-50 text-indigo-700 border border-indigo-200 hover:border-indigo-400 text-[11px] font-bold shadow-2xs transition"
+                    >
+                      <FileText className="w-3.5 h-3.5" />
+                      <span>제안 내용 보기</span>
+                    </button>
+                  </div>
                 </div>
 
                 {/* Middle-Right: 4 Criteria Inline S / A / B / C Selectors */}
@@ -589,6 +609,255 @@ function ContestEvaluatorDashboardContent() {
             <Send className="w-4 h-4" />
             <span>{bulkSubmitting ? '일괄 제출 중...' : `${readyToSubmitList.length}건 일괄 제출하기`}</span>
           </button>
+        </div>
+      )}
+
+      {/* Read-Only Proposal Detail Popup Modal */}
+      {detailModalProposal && (
+        <div
+          className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+          onClick={() => setDetailModalProposal(null)}
+        >
+          <div
+            className="bg-white rounded-2xl border-2 border-indigo-200 shadow-2xl w-full max-w-3xl max-h-[85vh] flex flex-col overflow-hidden text-slate-800"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Modal Header */}
+            <div className="px-5 sm:px-6 py-4 border-b border-slate-200 bg-indigo-50/70 flex items-start justify-between gap-3">
+              <div className="min-w-0 space-y-1.5">
+                <div className="flex flex-wrap items-center gap-1.5 text-xs">
+                  <span className="font-mono font-bold text-slate-600 bg-white border border-slate-200 px-2 py-0.5 rounded">
+                    대표 #{detailModalProposal.seq_no}
+                  </span>
+                  <span className="px-2.5 py-0.5 rounded-full bg-indigo-600 text-white font-bold">
+                    {detailModalProposal.assigned_office || detailModalProposal.proposer_office}
+                  </span>
+                  {detailModalProposal.board_no && (
+                    <span className="font-mono text-slate-600 bg-white border border-slate-200 px-2 py-0.5 rounded">
+                      {detailModalProposal.board_no.startsWith('대표-')
+                        ? detailModalProposal.board_no
+                        : `게시판 #${detailModalProposal.board_no}`}
+                    </span>
+                  )}
+                  {detailModalProposal.category && detailModalProposal.category !== detailModalProposal.assigned_office && (
+                    <span className="px-2 py-0.5 rounded-full bg-sky-50 text-sky-700 border border-sky-200 font-semibold">
+                      분야: {detailModalProposal.category}
+                    </span>
+                  )}
+                </div>
+                <h3 className="text-base sm:text-lg font-extrabold text-slate-900 leading-snug break-words">
+                  {detailModalProposal.title}
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setDetailModalProposal(null)}
+                className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-white/80 transition shrink-0"
+                aria-label="닫기"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            {/* Modal Body (Read-only details) */}
+            <div className="p-5 sm:p-6 overflow-y-auto space-y-4 text-xs flex-1">
+              {/* 메타 정보 */}
+              <div className="bg-slate-50 rounded-xl p-3.5 border border-slate-200/80 grid sm:grid-cols-3 gap-3">
+                <div>
+                  <span className="text-slate-400 block mb-0.5">제안자 소속</span>
+                  <strong className="text-slate-800 font-semibold">
+                    {detailModalProposal.proposer_division} &gt; {detailModalProposal.proposer_office}
+                    {detailModalProposal.proposer_department && detailModalProposal.proposer_department !== detailModalProposal.proposer_office
+                      ? ` ${detailModalProposal.proposer_department}`
+                      : ''}
+                  </strong>
+                </div>
+                <div>
+                  <span className="text-slate-400 block mb-0.5">실행(소관) 부서</span>
+                  <strong className="text-indigo-700 font-bold">
+                    {detailModalProposal.assigned_office}
+                    {detailModalProposal.assigned_department && detailModalProposal.assigned_department !== detailModalProposal.assigned_office
+                      ? ` (${detailModalProposal.assigned_department})`
+                      : ''}
+                  </strong>
+                </div>
+                <div>
+                  <span className="text-slate-400 block mb-0.5">접수 일시</span>
+                  <span className="text-slate-700 font-mono">{detailModalProposal.submitted_at || '-'}</span>
+                </div>
+              </div>
+
+              {/* 0차 부서검토 의견 */}
+              {detailModalProposal.stage0_opinion && (
+                <div className="rounded-xl border border-sky-200 bg-sky-50/60 p-3.5 space-y-1.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="font-bold text-sky-900 flex items-center gap-1.5">
+                      <Building2 className="w-4 h-4 text-sky-600" />
+                      <span>0차 부서평가 검토 의견{detailModalProposal.stage0_dept && ` (${detailModalProposal.stage0_dept})`}</span>
+                    </span>
+                    {detailModalProposal.stage0_result && (
+                      <span className="px-2 py-0.5 rounded-full bg-sky-600 text-white font-bold text-[11px]">
+                        {detailModalProposal.stage0_result === 'Yes'
+                          ? '채택'
+                          : detailModalProposal.stage0_result === 'No'
+                            ? '불채택'
+                            : detailModalProposal.stage0_result}
+                      </span>
+                    )}
+                  </div>
+                  <div className="bg-white p-3 rounded-lg border border-sky-100 text-slate-700 leading-relaxed whitespace-pre-wrap">
+                    {detailModalProposal.stage0_opinion}
+                  </div>
+                </div>
+              )}
+
+              {/* 중복/유사 검토 안내 */}
+              {(detailModalProposal.is_duplicate === '중복' || detailModalProposal.review_result) && (
+                <div className="p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 space-y-1">
+                  <strong className="font-bold flex items-center gap-1.5 text-red-800">
+                    <AlertCircle className="w-4 h-4" />
+                    기존 제안 중복·유사 여부 검토 안내 {detailModalProposal.review_result ? `(${detailModalProposal.review_result})` : ''}
+                  </strong>
+                  {detailModalProposal.duplicate_title && (
+                    <p>중복 제안 이력: <strong>{detailModalProposal.duplicate_title}</strong></p>
+                  )}
+                  {detailModalProposal.comparison_target && (
+                    <p>비교 대상 제안: <strong>{detailModalProposal.comparison_target}</strong></p>
+                  )}
+                  {detailModalProposal.review_basis && (
+                    <p className="text-red-800/90">판단 근거: {detailModalProposal.review_basis}</p>
+                  )}
+                </div>
+              )}
+
+              {/* 제안서 본문 상세 내용 */}
+              <div className="space-y-2">
+                <h4 className="font-bold text-slate-800 text-xs sm:text-sm flex items-center gap-1.5">
+                  <FileText className="w-4 h-4 text-indigo-600" />
+                  <span>제안서 본문 상세 내용</span>
+                </h4>
+
+                {detailModalProposal.background || detailModalProposal.content || detailModalProposal.expected_effect ? (
+                  <div className="border border-slate-200 rounded-xl overflow-hidden bg-white divide-y divide-slate-200">
+                    {detailModalProposal.background && (
+                      <div className="grid sm:grid-cols-12">
+                        <div className="sm:col-span-2 bg-slate-50 px-3.5 py-3 font-bold text-slate-700 sm:border-r border-slate-200">
+                          배 경
+                        </div>
+                        <div className="sm:col-span-10 p-3.5 text-slate-800 whitespace-pre-wrap leading-relaxed">
+                          {detailModalProposal.background}
+                        </div>
+                      </div>
+                    )}
+                    {detailModalProposal.content && (
+                      <div className="grid sm:grid-cols-12">
+                        <div className="sm:col-span-2 bg-slate-50 px-3.5 py-3 font-bold text-slate-700 sm:border-r border-slate-200">
+                          추진내용
+                        </div>
+                        <div className="sm:col-span-10 p-3.5 text-slate-800 whitespace-pre-wrap leading-relaxed">
+                          {detailModalProposal.content}
+                        </div>
+                      </div>
+                    )}
+                    {detailModalProposal.expected_effect && (
+                      <div className="grid sm:grid-cols-12">
+                        <div className="sm:col-span-2 bg-slate-50 px-3.5 py-3 font-bold text-slate-700 sm:border-r border-slate-200">
+                          기대효과
+                        </div>
+                        <div className="sm:col-span-10 p-3.5 text-slate-800 whitespace-pre-wrap leading-relaxed">
+                          {detailModalProposal.expected_effect}
+                        </div>
+                      </div>
+                    )}
+                    {detailModalProposal.attachment_note && (
+                      <div className="grid sm:grid-cols-12">
+                        <div className="sm:col-span-2 bg-slate-50 px-3.5 py-3 font-bold text-slate-700 sm:border-r border-slate-200">
+                          첨부 안내
+                        </div>
+                        <div className="sm:col-span-10 p-3.5 text-slate-600 whitespace-pre-wrap leading-relaxed">
+                          {detailModalProposal.attachment_note}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                ) : (
+                  <div className="bg-slate-50 rounded-xl p-4 border border-slate-200 text-slate-600 leading-relaxed">
+                    등록된 세부 본문 내용이 없습니다.
+                  </div>
+                )}
+              </div>
+
+              {/* 추가 시트 데이터 */}
+              {detailModalProposal.extra_sheets && detailModalProposal.extra_sheets.length > 0 && (
+                <div className="space-y-2.5">
+                  {detailModalProposal.extra_sheets.map((sheet, sIdx) => (
+                    <div key={sIdx} className="border border-slate-200 rounded-xl overflow-hidden bg-white">
+                      <div className="bg-slate-100 px-3.5 py-2 border-b border-slate-200 font-bold text-slate-800">
+                        [추가 시트] {sheet.sheetName}
+                      </div>
+                      <div className="overflow-x-auto max-h-64">
+                        <table className="w-full text-xs border-collapse">
+                          <tbody className="divide-y divide-slate-100">
+                            {sheet.rows.map((row, rIdx) => (
+                              <tr key={rIdx} className={rIdx === 0 ? 'bg-slate-50 font-semibold text-slate-800' : 'text-slate-700'}>
+                                {row.map((cell, cIdx) => (
+                                  <td key={cIdx} className="px-3 py-2 border-r border-slate-100 last:border-r-0 whitespace-pre-wrap align-top">
+                                    {cell}
+                                  </td>
+                                ))}
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {/* 첨부파일 */}
+              {(detailModalProposal.attachments || []).length > 0 && (
+                <div className="space-y-2">
+                  <h4 className="font-bold text-slate-800 flex items-center gap-1.5">
+                    <Paperclip className="w-4 h-4 text-indigo-600" />
+                    <span>첨부파일 ({(detailModalProposal.attachments || []).length}건)</span>
+                  </h4>
+                  <div className="divide-y divide-slate-100 border border-slate-200 rounded-xl overflow-hidden bg-white">
+                    {(detailModalProposal.attachments || []).map((att) => (
+                      <div key={att.id} className="p-3 flex items-center justify-between gap-2 hover:bg-slate-50">
+                        <div className="flex items-center gap-2 min-w-0">
+                          <FileText className="w-4 h-4 text-slate-400 shrink-0" />
+                          <span className="font-medium text-slate-800 truncate">{att.name}</span>
+                        </div>
+                        <a
+                          href={att.static_url || `/api/proposals/attachments?attachment_id=${encodeURIComponent(att.id)}`}
+                          download={att.name}
+                          className="px-3 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 font-semibold inline-flex items-center gap-1 shrink-0 transition"
+                        >
+                          <Download className="w-3.5 h-3.5" />
+                          <span>다운로드</span>
+                        </a>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* Modal Footer */}
+            <div className="px-5 sm:px-6 py-3.5 border-t border-slate-200 bg-slate-50 flex items-center justify-between gap-2">
+              <span className="text-[11px] text-slate-500">
+                ※ 등급 채점은 팝업을 닫고 목록 화면에서 바로 진행해 주세요.
+              </span>
+              <button
+                type="button"
+                onClick={() => setDetailModalProposal(null)}
+                className="px-5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs transition"
+              >
+                닫기
+              </button>
+            </div>
+          </div>
         </div>
       )}
     </div>
