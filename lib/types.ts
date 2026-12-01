@@ -28,7 +28,41 @@ export interface EvaluationCriteria {
   description?: string;
 }
 
-export type EvaluationStage = 'STAGE_0' | 'STAGE_1'; // STAGE_0: 부서평가(0차), STAGE_1: 제안심사(1차)
+export type EvaluationStage = 'STAGE_0' | 'STAGE_1' | 'CONTEST'; // STAGE_0: 부서평가(0차), STAGE_1: 제안심사(1차), CONTEST: 우수제안발표대회 심사
+
+export type ContestGrade = 'S' | 'A' | 'B' | 'C';
+
+export interface ContestGradeOption {
+  grade: ContestGrade;
+  score: number;
+  label: string;
+}
+
+export const CONTEST_GRADE_OPTIONS: ContestGradeOption[] = [
+  { grade: 'S', score: 30, label: '탁월' },
+  { grade: 'A', score: 25, label: '우수' },
+  { grade: 'B', score: 20, label: '보통' },
+  { grade: 'C', score: 15, label: '미흡' }
+];
+
+export const CONTEST_GRADE_SCORE_MAP: Record<ContestGrade, number> = {
+  S: 30,
+  A: 25,
+  B: 20,
+  C: 15
+};
+
+export function contestGradeToScore(grade: ContestGrade): number {
+  return CONTEST_GRADE_SCORE_MAP[grade];
+}
+
+export function scoreToContestGrade(score?: number | null): ContestGrade | null {
+  if (score === 30) return 'S';
+  if (score === 25) return 'A';
+  if (score === 20) return 'B';
+  if (score === 15) return 'C';
+  return null;
+}
 
 export interface CommitteeJudge {
   id: string;
@@ -36,6 +70,28 @@ export interface CommitteeJudge {
   dept: string;
   title: string; // 예: '제안1차심사자'
 }
+
+export const DEFAULT_CONTEST_JUDGES: CommitteeJudge[] = [
+  { id: 'cj-1', name: '사장', dept: '임원', title: '사장' },
+  { id: 'cj-2', name: '개발사업본부장', dept: '개발사업본부', title: '본부장' },
+  { id: 'cj-3', name: '대행사업본부장', dept: '대행사업본부', title: '본부장' },
+  { id: 'cj-4', name: '경영부문장', dept: '경영부문', title: '부문장' }
+];
+
+export const CONTEST_OFFICES = [
+  { division: '개발사업본부', office: '사업계획처' },
+  { division: '개발사업본부', office: '사업개발처' },
+  { division: '운영관리본부', office: '시설관리처' },
+  { division: '운영관리본부', office: '시민회관체육운영처' },
+  { division: '운영관리본부', office: '공원수련관관리처' },
+  { division: '경영부문', office: '경영지원실' },
+  { division: '경영부문', office: '미래전략실' },
+  { division: '사장 직속', office: '청렴감사단' },
+  { division: '사장 직속', office: '안전총괄단' }
+] as const;
+
+export const DEFAULT_CONTEST_SESSION_ID = 'session-contest-2026';
+export const DEFAULT_CONTEST_JUDGE_PASSWORD = '0000';
 
 export const DEFAULT_STAGE1_JUDGES: CommitteeJudge[] = [
   { id: 'j-1', name: '박종용', dept: '사업계획처', title: '사업계획부장' },
@@ -68,6 +124,10 @@ export interface CommitteeScore {
   feasibility: number;   // 실현성
   effectiveness: number; // 효과성
   dissemination: number; // 전파성
+  creativity_grade?: ContestGrade | null;
+  feasibility_grade?: ContestGrade | null;
+  effectiveness_grade?: ContestGrade | null;
+  dissemination_grade?: ContestGrade | null;
   total_score: number;   // 총점
   opinion: string;       // 의견
   submitted_at?: string;

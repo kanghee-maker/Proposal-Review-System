@@ -3,12 +3,13 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter, usePathname } from 'next/navigation';
-import { Building2, User, LogOut, CheckCircle, FileText, ExternalLink, Award } from 'lucide-react';
+import { Building2, User, LogOut, CheckCircle, FileText, ExternalLink, Award, Sparkles } from 'lucide-react';
 
 export default function EvaluatorLayout({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const pathname = usePathname();
   const isStage1 = pathname?.startsWith('/evaluator/stage1');
+  const isContest = pathname?.startsWith('/evaluator/contest');
 
   const [deptName, setDeptName] = useState<string>('');
   const [userName, setUserName] = useState<string>('');
@@ -40,6 +41,10 @@ export default function EvaluatorLayout({ children }: { children: React.ReactNod
           setDeptName(access.judge);
           setUserName(localStorage.getItem('gcuc_user_name') || access.judge);
           localStorage.setItem('gcuc_dept_name', access.judge);
+        } else if (access.role === 'contest_judge' && isContest) {
+          setDeptName(access.judge);
+          setUserName(localStorage.getItem('gcuc_user_name') || access.judge);
+          localStorage.setItem('gcuc_dept_name', access.judge);
         } else {
           setAuthIssue('sign-in');
           return;
@@ -48,7 +53,7 @@ export default function EvaluatorLayout({ children }: { children: React.ReactNod
       })
       .catch(() => { if (!controller.signal.aborted) setAuthIssue('connection'); });
     return () => controller.abort();
-  }, [isStage1, authAttempt]);
+  }, [isStage1, isContest, authAttempt]);
 
   const handleLogout = async () => {
     const response = await fetch('/api/auth/department', { method: 'DELETE' }).catch(() => null);
@@ -88,7 +93,7 @@ export default function EvaluatorLayout({ children }: { children: React.ReactNod
             </>
           ) : (
             <>
-              <div className={`w-8 h-8 border-2 ${isStage1 ? 'border-amber-600' : 'border-[#169268]'} border-t-transparent rounded-full animate-spin mx-auto mb-3`} />
+              <div className={`w-8 h-8 border-2 ${isContest ? 'border-indigo-600' : isStage1 ? 'border-amber-600' : 'border-[#169268]'} border-t-transparent rounded-full animate-spin mx-auto mb-3`} />
               <p className="text-xs text-slate-500 font-medium">인증 확인 중...</p>
             </>
           )}
@@ -105,7 +110,7 @@ export default function EvaluatorLayout({ children }: { children: React.ReactNod
           <div className="flex items-center gap-2 text-[15px]">
             <span className="bg-[#25262b] text-white px-2 py-0.5 rounded font-bold">GCUC</span>
             <span>
-              과천도시공사 제안 평가 시스템 • {isStage1 ? '제안심사 (1차 평가)' : '부서 평가(0차 평가)'}
+              과천도시공사 제안 평가 시스템 • {isContest ? '우수제안발표대회 심사 (번외)' : isStage1 ? '제안심사 (1차 평가)' : '부서 평가(0차 평가)'}
             </span>
           </div>
           <div className="flex items-center gap-3 text-[15px] text-slate-400">
@@ -129,23 +134,27 @@ export default function EvaluatorLayout({ children }: { children: React.ReactNod
             <div>
               <h1 className="font-extrabold text-base sm:text-lg leading-tight tracking-tight text-slate-900 line-clamp-1">
                 제안 평가 시스템{' '}
-                {isStage1 ? (
+                {isContest ? (
+                  <span className="text-indigo-600">우수제안발표대회</span>
+                ) : isStage1 ? (
                   <span className="text-amber-600">1차 제안심사</span>
                 ) : (
                   <span className="text-[#169268]">부서 심사</span>
                 )}
               </h1>
-              <p className={`text-[14px] sm:text-[15px] font-semibold tracking-wide ${isStage1 ? 'text-amber-700' : 'text-[#169268]'}`}>
-                {isStage1 ? '1차 제안심사위원회 전용' : '부서 평가(0차 평가) 전용'}
+              <p className={`text-[14px] sm:text-[15px] font-semibold tracking-wide ${isContest ? 'text-indigo-700' : isStage1 ? 'text-amber-700' : 'text-[#169268]'}`}>
+                {isContest ? '우수제안발표대회 심사위원 전용 (4인)' : isStage1 ? '1차 제안심사위원회 전용' : '부서 평가(0차 평가) 전용'}
               </p>
             </div>
           </Link>
 
           <div className="flex items-center gap-2 sm:gap-4 text-xs">
             <div className={`px-3 py-1.5 rounded-xl border flex items-center gap-1.5 sm:gap-2 shadow-sm ${
-              isStage1 ? 'bg-amber-50/70 border-amber-200' : 'bg-slate-50 border-slate-200'
+              isContest ? 'bg-indigo-50/70 border-indigo-200' : isStage1 ? 'bg-amber-50/70 border-amber-200' : 'bg-slate-50 border-slate-200'
             }`}>
-              {isStage1 ? (
+              {isContest ? (
+                <Sparkles className="w-4 h-4 text-indigo-600 flex-shrink-0" />
+              ) : isStage1 ? (
                 <Award className="w-4 h-4 text-amber-600 flex-shrink-0" />
               ) : (
                 <Building2 className="w-4 h-4 text-[#169268] flex-shrink-0" />

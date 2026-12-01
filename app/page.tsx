@@ -4,13 +4,14 @@ import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { Shield, Users, CheckCircle, Award, ChevronRight, KeyRound, Lock, AlertCircle, X, Check, Building2, ExternalLink, ArrowRight, Sparkles } from 'lucide-react';
-import { Department, DEFAULT_STAGE1_JUDGES } from '@/lib/types';
+import { Department, DEFAULT_STAGE1_JUDGES, DEFAULT_CONTEST_JUDGES } from '@/lib/types';
 
 export default function Home() {
   const router = useRouter();
   const [departments, setDepartments] = useState<Department[]>([]);
   const [selectedDept, setSelectedDept] = useState<string>('');
   const [selectedJudge, setSelectedJudge] = useState<string>(DEFAULT_STAGE1_JUDGES[0]?.name || '박종용');
+  const [selectedContestJudge, setSelectedContestJudge] = useState<string>(DEFAULT_CONTEST_JUDGES[0]?.name || '사장');
 
   // Modals state
   const [adminDestination, setAdminDestination] = useState('/admin');
@@ -28,6 +29,11 @@ export default function Home() {
   const [stage1Password, setStage1Password] = useState('');
   const [stage1Error, setStage1Error] = useState('');
   const [stage1Loading, setStage1Loading] = useState(false);
+
+  const [contestLoginModalOpen, setContestLoginModalOpen] = useState(false);
+  const [contestPassword, setContestPassword] = useState('');
+  const [contestError, setContestError] = useState('');
+  const [contestLoading, setContestLoading] = useState(false);
 
   useEffect(() => {
     fetch('/api/organization')
@@ -198,6 +204,68 @@ export default function Home() {
     }
   };
 
+  // 4. 우수제안발표대회 심사 (번외) 진입 요청
+  const handleContestEvaluatorCheck = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!selectedContestJudge) {
+      alert('우수제안발표대회 심사위원을 선택해 주세요.');
+      return;
+    }
+    setContestPassword('');
+    setContestError('');
+    setContestLoginModalOpen(true);
+  };
+
+  const selectedContestJudgeInfo =
+    DEFAULT_CONTEST_JUDGES.find(j => j.name === selectedContestJudge) || DEFAULT_CONTEST_JUDGES[0];
+
+  const handleContestLoginSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!contestPassword) {
+      setContestError('비밀번호를 입력해주세요.');
+      return;
+    }
+
+    setContestLoading(true);
+    setContestError('');
+
+    try {
+      const res = await fetch('/api/auth/contest', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          judge: selectedContestJudgeInfo.name,
+          password: contestPassword
+        })
+      });
+      const data = await res.json();
+
+      if (data.success) {
+        if (data.isTestMode) {
+          alert(`[관리자 스페셜 인증]\n${selectedContestJudgeInfo.name} 우수제안발표대회 심사함에 관리자 권한으로 입장합니다.`);
+        }
+        const displayTitle = `[${selectedContestJudgeInfo.dept}] ${selectedContestJudgeInfo.name}`;
+        if (typeof window !== 'undefined') {
+          localStorage.setItem('gcuc_user_role', 'EVALUATOR');
+          localStorage.setItem('gcuc_evaluator_stage', 'CONTEST');
+          localStorage.removeItem('gcuc_admin_auth');
+          localStorage.setItem('gcuc_dept_name', selectedContestJudgeInfo.name);
+          localStorage.setItem('gcuc_judge_dept', selectedContestJudgeInfo.dept);
+          localStorage.setItem(`gcuc_dept_auth_${selectedContestJudgeInfo.name}`, 'true');
+          localStorage.setItem('gcuc_user_name', displayTitle);
+        }
+        setContestLoginModalOpen(false);
+        router.push(`/evaluator/contest?judge=${encodeURIComponent(selectedContestJudgeInfo.name)}`);
+      } else {
+        setContestError(data.message || '비밀번호가 일치하지 않습니다.');
+      }
+    } catch {
+      setContestError('인증 통신 오류가 발생했습니다.');
+    } finally {
+      setContestLoading(false);
+    }
+  };
+
   return (
     <div className="min-h-screen bg-white text-slate-800 flex flex-col justify-between">
       {/* 1. GCUC Top Utility Bar (#383a41) */}
@@ -309,8 +377,8 @@ export default function Home() {
           </div>
         </div>
 
-        {/* 3 Roles Card Grid */}
-        <div className="grid md:grid-cols-3 gap-6 max-w-6xl mx-auto w-full">
+        {/* 4 Roles Card Grid (2x2 balanced layout) */}
+        <div className="grid md:grid-cols-2 gap-6 max-w-6xl mx-auto w-full">
           {/* 1. 관리자 (Admin) 카드 */}
           <div className="bg-white rounded-2xl border-2 border-slate-200 p-6 sm:p-7 flex flex-col justify-between shadow-lg shadow-slate-100 hover:border-[#1768d5] transition group">
             <div>
@@ -459,6 +527,59 @@ export default function Home() {
             <div className="mt-2 p-3 rounded-xl bg-slate-200/60 border border-slate-200/80 text-xs text-slate-700 leading-relaxed text-left">
               <p className="text-[14px]">
                 ※ 1차 제안심사가 완료되어 추가 평가 및 제출이 마감되었습니다.
+              </p>
+            </div>
+          </div>
+
+          {/* 4. 우수제안발표대회 심사 (번외) 카드 - 보라/인디고 계열 신설 */}
+          <div className="bg-white rounded-2xl border-2 border-indigo-300 p-6 sm:p-7 flex flex-col justify-between shadow-lg shadow-indigo-100/60 hover:border-indigo-600 transition group relative overflow-hidden">
+            <div>
+              <div className="flex items-center justify-between mb-5">
+                <div className="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 border border-indigo-200 flex items-center justify-center group-hover:scale-105 transition">
+                  <Sparkles className="w-6 h-6" />
+                </div>
+                <span className="px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-800 border border-indigo-300 text-xs font-bold">
+                  번외 심사 · 4인 전용
+                </span>
+              </div>
+              <h3 className="text-xl font-bold text-slate-900 mb-2">우수제안발표대회 심사 로그인</h3>
+              <p className="text-xs sm:text-sm text-slate-600 mb-6 leading-6 md:min-h-[4.5rem]">
+                각 처(9개 처·실·단) 대표 우수제안에 대해 4인의 심사위원이 항목별 등급(S·A·B·C)을 선택하여 발표대회 심사를 진행합니다.
+              </p>
+
+              <form onSubmit={handleContestEvaluatorCheck} className="space-y-4 mb-4">
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                    우수제안발표대회 심사위원 선택 <span className="text-indigo-600">*</span>
+                  </label>
+                  <select
+                    value={selectedContestJudge}
+                    onChange={(e) => setSelectedContestJudge(e.target.value)}
+                    className="w-full bg-indigo-50/40 border border-indigo-300 text-slate-900 font-semibold rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  >
+                    {DEFAULT_CONTEST_JUDGES.map((judge) => (
+                      <option key={judge.id} value={judge.name}>
+                        {judge.name} ({judge.dept})
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={contestLoading}
+                  className="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 font-semibold text-white shadow-lg shadow-indigo-600/25 flex items-center justify-center gap-2 transition mt-2 disabled:opacity-50 text-sm"
+                >
+                  <KeyRound className="w-4 h-4" />
+                  <span>{contestLoading ? '심사위원 확인 중...' : '우수제안발표대회 심사함 입장'}</span>
+                  <ChevronRight className="w-4 h-4 ml-auto" />
+                </button>
+              </form>
+            </div>
+
+            <div className="mt-2 p-3 rounded-xl bg-indigo-50/60 border border-indigo-200/80 text-xs text-slate-700 leading-relaxed text-left">
+              <p className="text-[14px]">
+                ※ 4개 항목(창의성·실현성·효과성·전파성) <strong className="text-indigo-700 font-bold">등급제(S:30 / A:25 / B:20 / C:15점, 만점 120점)</strong>로 평가합니다.
               </p>
             </div>
           </div>
@@ -649,6 +770,76 @@ export default function Home() {
 
               <div className="mt-3 p-3 rounded-xl bg-amber-50/60 border border-amber-200 text-[15px] text-slate-600 leading-relaxed">
                 * 소속 부서({selectedJudgeInfo.dept}) 비밀번호 또는 <strong className="text-orange-600 font-bold">관리자(총무행정부 우세림) - 1192(내선번호)</strong>가 발급한 심사위원 비밀번호를 입력해주세요.
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* --- 모달 4: 우수제안발표대회 심사위원 비밀번호 로그인 (보라/인디고 계열 모달) --- */}
+      {contestLoginModalOpen && (
+        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+          <div className="bg-white border-2 border-indigo-300 w-full max-w-md rounded-2xl shadow-2xl p-6 relative text-slate-800">
+            <button
+              onClick={() => setContestLoginModalOpen(false)}
+              className="absolute top-4 right-4 text-slate-400 hover:text-slate-600 p-1 rounded-lg"
+            >
+              <X className="w-5 h-5" />
+            </button>
+            <div className="flex items-center gap-3 mb-4">
+              <div className="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 border border-indigo-200 flex items-center justify-center">
+                <Sparkles className="w-5 h-5" />
+              </div>
+              <div>
+                <h3 className="text-lg font-bold text-slate-900">
+                  {selectedContestJudgeInfo.name} 심사위원 인증
+                </h3>
+                <p className="text-xs text-slate-500">우수제안발표대회 심사함에 접근하려면 비밀번호를 입력해주세요.</p>
+              </div>
+            </div>
+
+            <form onSubmit={handleContestLoginSubmit} className="space-y-4 mt-2">
+              <div>
+                <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                  심사위원 비밀번호
+                </label>
+                <input
+                  type="password"
+                  autoFocus
+                  placeholder="비밀번호(4자리)를 입력하세요"
+                  value={contestPassword}
+                  onChange={(e) => setContestPassword(e.target.value)}
+                  className="w-full bg-indigo-50/30 border border-indigo-300 text-slate-900 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                />
+              </div>
+
+              {contestError && (
+                <div className="flex items-center gap-2 p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs">
+                  <AlertCircle className="w-4 h-4 flex-shrink-0" />
+                  <span>{contestError}</span>
+                </div>
+              )}
+
+              <div className="flex gap-2 pt-2">
+                <button
+                  type="button"
+                  onClick={() => setContestLoginModalOpen(false)}
+                  className="w-1/3 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700 transition"
+                >
+                  취소
+                </button>
+                <button
+                  type="submit"
+                  disabled={contestLoading}
+                  className="w-2/3 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-xs font-semibold text-white shadow-lg shadow-indigo-600/20 transition disabled:opacity-50 flex items-center justify-center gap-2"
+                >
+                  <KeyRound className="w-3.5 h-3.5" />
+                  <span>{contestLoading ? '확인 중...' : '우수제안발표대회 심사함 입장'}</span>
+                </button>
+              </div>
+
+              <div className="mt-3 p-3 rounded-xl bg-indigo-50/60 border border-indigo-200 text-[15px] text-slate-600 leading-relaxed">
+                * <strong className="text-indigo-700 font-bold">관리자(총무행정부 우세림) - 1192(내선번호)</strong>가 발급한 심사위원 비밀번호를 입력해주세요. (관리자 비밀번호로도 미리보기 입장 가능)
               </div>
             </form>
           </div>

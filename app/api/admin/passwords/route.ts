@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getAllDepartmentPasswordsAsync, setupDepartmentPassword, saveAllDepartmentPasswords } from '@/lib/auth';
 import { getOrganizationChartAsync } from '@/lib/store';
 import { accessDenied, getAccess } from '@/lib/accessSession';
-import { DEFAULT_STAGE1_JUDGES, getStage1PasswordDepartment } from '@/lib/types';
+import { DEFAULT_STAGE1_JUDGES, DEFAULT_CONTEST_JUDGES, DEFAULT_CONTEST_JUDGE_PASSWORD, getStage1PasswordDepartment } from '@/lib/types';
 
 const inheritedJudges = new Set(DEFAULT_STAGE1_JUDGES.filter(getStage1PasswordDepartment).map(j => j.name));
 
@@ -42,10 +42,24 @@ export async function GET() {
       };
     });
 
+    const contestJudgesWithPasswords = DEFAULT_CONTEST_JUDGES.map((j) => {
+      const pass = passwords[j.name] || DEFAULT_CONTEST_JUDGE_PASSWORD;
+      return {
+        code: j.id,
+        division: j.dept,
+        office: j.title,
+        department: j.name,
+        name: `[${j.dept}] ${j.name}`,
+        password: pass,
+        hasPassword: Boolean(pass)
+      };
+    });
+
     return NextResponse.json({
       success: true,
       departments: deptsWithPasswords,
       judges: judgesWithPasswords,
+      contestJudges: contestJudgesWithPasswords,
       totalCount: deptsWithPasswords.length,
       assignedCount: deptsWithPasswords.filter((d: any) => d.hasPassword).length
     }, {

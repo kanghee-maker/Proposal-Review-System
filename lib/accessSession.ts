@@ -3,7 +3,11 @@ import { createHmac, timingSafeEqual } from 'node:crypto';
 import { cookies } from 'next/headers';
 import { NextResponse } from 'next/server';
 
-type Access = { role: 'admin' } | { role: 'stats' } | { role: 'judge'; judge: string };
+type Access =
+  | { role: 'admin' }
+  | { role: 'stats' }
+  | { role: 'judge'; judge: string }
+  | { role: 'contest_judge'; judge: string };
 
 const COOKIE = 'gcuc_access';
 const SESSION_SECONDS = 8 * 60 * 60;
@@ -30,6 +34,9 @@ export function getAccess(): Access | null {
     if (access.role === 'stats') return { role: 'stats' };
     if (access.role === 'judge' && typeof access.judge === 'string' && access.judge) {
       return { role: 'judge', judge: access.judge };
+    }
+    if (access.role === 'contest_judge' && typeof access.judge === 'string' && access.judge) {
+      return { role: 'contest_judge', judge: access.judge };
     }
     return null;
   } catch {

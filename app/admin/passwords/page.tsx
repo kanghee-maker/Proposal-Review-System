@@ -30,9 +30,10 @@ interface DepartmentPasswordItem {
 }
 
 export default function AdminPasswordsPage() {
-  const [activeTab, setActiveTab] = useState<'STAGE_0' | 'STAGE_1'>('STAGE_0');
+  const [activeTab, setActiveTab] = useState<'STAGE_0' | 'STAGE_1' | 'CONTEST'>('STAGE_0');
   const [departments, setDepartments] = useState<DepartmentPasswordItem[]>([]);
   const [judges, setJudges] = useState<DepartmentPasswordItem[]>([]);
+  const [contestJudges, setContestJudges] = useState<DepartmentPasswordItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [showPasswords, setShowPasswords] = useState<Record<string, boolean>>({});
@@ -55,14 +56,19 @@ export default function AdminPasswordsPage() {
       if (data.success) {
         const deptList: DepartmentPasswordItem[] = data.departments || [];
         const judgeList: DepartmentPasswordItem[] = data.judges || [];
+        const contestList: DepartmentPasswordItem[] = data.contestJudges || [];
         setDepartments(deptList);
         setJudges(judgeList);
+        setContestJudges(contestList);
         const initialInputs: Record<string, string> = {};
         deptList.forEach((d: DepartmentPasswordItem) => {
           initialInputs[d.department] = d.password || '';
         });
         judgeList.forEach((j: DepartmentPasswordItem) => {
           initialInputs[j.department] = j.password || '';
+        });
+        contestList.forEach((c: DepartmentPasswordItem) => {
+          initialInputs[c.department] = c.password || '';
         });
         setInputPasswords(initialInputs);
       }
@@ -78,7 +84,7 @@ export default function AdminPasswordsPage() {
     fetchPasswords(true);
   }, []);
 
-  const currentItems = activeTab === 'STAGE_1' ? judges : departments;
+  const currentItems = activeTab === 'CONTEST' ? contestJudges : activeTab === 'STAGE_1' ? judges : departments;
   const editableItems = currentItems.filter(item => !item.inheritedDepartment);
 
   // 4자리 랜덤 숫자 생성 (1000 ~ 9999)
@@ -116,7 +122,7 @@ export default function AdminPasswordsPage() {
 
   // 전체 부서/위원 일괄 재발급 (랜덤)
   const handleBulkRandomizeAll = () => {
-    const label = activeTab === 'STAGE_1' ? '직군별 심사자' : '0차 평가 부서';
+    const label = activeTab === 'CONTEST' ? '우수제안발표대회 심사위원' : activeTab === 'STAGE_1' ? '직군별 심사자' : '0차 평가 부서';
     if (!confirm(`정말로 모든 ${label}의 비밀번호를 새로운 4자리 숫자로 랜덤 재발급하시겠습니까? 기존 설정된 비밀번호도 모두 갱신됩니다.`)) {
       return;
     }
@@ -153,6 +159,7 @@ export default function AdminPasswordsPage() {
         } : d);
         setDepartments(updater);
         setJudges(updater);
+        setContestJudges(updater);
         setInputPasswords(prev => ({ ...prev, [deptName]: pass }));
         showToast(`[${deptName}] 비밀번호가 성공적으로 저장되었습니다.`);
         await fetchPasswords(false);
@@ -211,7 +218,11 @@ export default function AdminPasswordsPage() {
       const pass = inputPasswords[d.department] || d.password || '(미발급)';
       return `${idx + 1}. [${d.division} > ${d.office} (${d.department})] 비밀번호: ${pass}`;
     });
-    const title = activeTab === 'STAGE_1' ? '1차 제안심사위원(12인) 접속 비밀번호 명단' : '0차 부서별 접속 비밀번호 명단';
+    const title = activeTab === 'CONTEST'
+      ? '우수제안발표대회 심사위원(4인) 접속 비밀번호 명단'
+      : activeTab === 'STAGE_1'
+        ? '1차 제안심사위원(12인) 접속 비밀번호 명단'
+        : '0차 부서별 접속 비밀번호 명단';
     const content = `[과천도시공사 ${title}]\n\n${lines.join('\n')}\n\n* 관리자 발급일시: ${new Date().toLocaleString()}`;
     navigator.clipboard.writeText(content);
     showToast('비밀번호 명단이 클립보드에 복사되었습니다.');
@@ -236,7 +247,7 @@ export default function AdminPasswordsPage() {
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = `과천도시공사_${activeTab === 'STAGE_1' ? '1차심사위원' : '0차부서별'}_접속비밀번호_${new Date().toISOString().split('T')[0]}.csv`;
+    link.download = `과천도시공사_${activeTab === 'CONTEST' ? '우수제안발표대회심사위원' : activeTab === 'STAGE_1' ? '1차심사위원' : '0차부서별'}_접속비밀번호_${new Date().toISOString().split('T')[0]}.csv`;
     link.click();
     URL.revokeObjectURL(url);
     showToast('비밀번호 명단 CSV가 다운로드되었습니다.');
@@ -329,6 +340,18 @@ export default function AdminPasswordsPage() {
         >
           <Sparkles className="w-4 h-4" />
           <span>1차 제안심사 평가자 비밀번호 ({judges.length}명 심사위원)</span>
+        </button>
+        <button
+          type="button"
+          onClick={() => setActiveTab('CONTEST')}
+          className={`flex-1 sm:flex-none px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 ${
+            activeTab === 'CONTEST'
+              ? 'bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-sm'
+              : 'bg-indigo-50/60 text-indigo-900 hover:bg-indigo-100/70 border border-indigo-200'
+          }`}
+        >
+          <Sparkles className="w-4 h-4" />
+          <span>우수제안발표대회 심사위원 ({contestJudges.length}명)</span>
         </button>
       </div>
 

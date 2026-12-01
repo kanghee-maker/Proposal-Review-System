@@ -22,7 +22,7 @@ function EvaluatorDashboardContent() {
       .then(res => res.json())
       .then((sessionList: EvaluationSession[]) => {
         const stage0Sessions = Array.isArray(sessionList)
-          ? sessionList.filter(s => s.stage !== 'STAGE_1')
+          ? sessionList.filter(s => !s.stage || s.stage === 'STAGE_0')
           : [];
         setSessions(stage0Sessions);
 

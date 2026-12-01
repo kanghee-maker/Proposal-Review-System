@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { Layers, FileText, Network, DownloadCloud, LogOut, Shield, Menu, X, ExternalLink, Award, KeyRound } from 'lucide-react';
+import { Layers, FileText, Network, DownloadCloud, LogOut, Shield, Menu, X, ExternalLink, Award, KeyRound, Sparkles } from 'lucide-react';
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -29,6 +29,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     { href: '/admin/stage1-stats', label: '1차 전체 통계', icon: Award },
     { href: '/admin/stage1-designated-stats', label: '1차 지정제안 통계', icon: Award },
     { href: '/admin/stage1', label: '제안 심사(1차)', icon: Award },
+    { href: '/admin/contest', label: '우수제안발표대회', icon: Sparkles },
     { href: '/admin/organization', label: '2026 조직도', icon: Network },
     { href: '/admin/passwords', label: '부서 비밀번호', icon: KeyRound },
   ];

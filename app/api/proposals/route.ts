@@ -32,8 +32,12 @@ export async function GET(req: Request) {
       getProposalsAsync(sessionId || undefined), getProposalTransfers(), getSessionsAsync()
     ]);
     const judgeSessions = new Set(sessions.filter(s => s.stage === 'STAGE_1').map(s => s.id));
-    const visible = proposals.filter(p => (access.role !== 'judge' || judgeSessions.has(p.session_id)) &&
-      (!proposalId || p.id === proposalId)).map(p => ({ ...p, ...transfers[p.id] }));
+    const contestSessions = new Set(sessions.filter(s => s.stage === 'CONTEST').map(s => s.id));
+    const visible = proposals.filter(p => {
+      if (access.role === 'judge' && !judgeSessions.has(p.session_id)) return false;
+      if (access.role === 'contest_judge' && !contestSessions.has(p.session_id)) return false;
+      return !proposalId || p.id === proposalId;
+    }).map(p => ({ ...p, ...transfers[p.id] }));
     list = await attachStage0Reviews(visible, sessions);
   } catch {
     return NextResponse.json({ success: false, error: '제안과 연결된 평가 자료를 불러오지 못했습니다. 다시 시도해 주세요.' }, { status: 503 });

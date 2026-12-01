@@ -444,7 +444,12 @@ export default function AdminDashboardPage() {
                             현재 선택된 평가 건
                           </span>
                         )}
-                        {s.stage === 'STAGE_1' ? (
+                        {s.stage === 'CONTEST' ? (
+                          <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-800 border border-indigo-200 inline-flex shrink-0 whitespace-nowrap items-center gap-1">
+                            <Sparkles className="w-3 h-3 text-indigo-600" />
+                            우수제안발표대회 심사 (번외)
+                          </span>
+                        ) : s.stage === 'STAGE_1' ? (
                           <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200 inline-flex shrink-0 whitespace-nowrap items-center gap-1">
                             <Clock className="w-3 h-3 text-amber-600" />
                             제안 심사(1차 평가) 위원회
@@ -499,10 +504,10 @@ export default function AdminDashboardPage() {
                       </div>
                       <div>
                         <span className="text-slate-400 block mb-0.5 min-h-[2.5rem] sm:min-h-0">
-                          {s.stage === 'STAGE_1' ? '1차 심사 배점 항목' : '부서 평가(0차) 항목'}
+                          {s.stage === 'CONTEST' ? '발표대회 심사 기준' : s.stage === 'STAGE_1' ? '1차 심사 배점 항목' : '부서 평가(0차) 항목'}
                         </span>
-                        <strong className={`text-base font-bold ${s.stage === 'STAGE_1' ? 'text-amber-700' : 'text-sky-700'}`}>
-                          {s.stage === 'STAGE_1' ? '4대 항목 (100점 만점)' : `${s.criteria ? s.criteria.length : 2}개 항목`}
+                        <strong className={`text-base font-bold ${s.stage === 'CONTEST' ? 'text-indigo-700' : s.stage === 'STAGE_1' ? 'text-amber-700' : 'text-sky-700'}`}>
+                          {s.stage === 'CONTEST' ? '4대 항목 등급제 (120점)' : s.stage === 'STAGE_1' ? '4대 항목 (100점 만점)' : `${s.criteria ? s.criteria.length : 2}개 항목`}
                         </strong>
                       </div>
                     </div>
@@ -519,7 +524,16 @@ export default function AdminDashboardPage() {
                         <span>제안 목록 ({s.proposals_count}건)</span>
                       </Link>
 
-                      {s.stage === 'STAGE_1' ? (
+                      {s.stage === 'CONTEST' ? (
+                        <Link
+                          href={`/admin/contest?session_id=${s.id}`}
+                          onClick={() => handleSelectActiveSession(s.id)}
+                          className="flex-1 py-2.5 px-3 text-center rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white font-semibold text-xs transition flex items-center justify-center gap-1.5 shadow-md shadow-indigo-600/20"
+                        >
+                          <span>우수제안발표대회 관리</span>
+                          <ArrowRight className="w-3.5 h-3.5" />
+                        </Link>
+                      ) : s.stage === 'STAGE_1' ? (
                         <Link
                           href={`/admin/stage1?session_id=${s.id}`}
                           onClick={() => handleSelectActiveSession(s.id)}
@@ -541,7 +555,17 @@ export default function AdminDashboardPage() {
                     </div>
 
                     {/* Flow 강제 연계 버튼 (0차 -> 1차 / 1차 -> 2차) */}
-                    {s.stage === 'STAGE_1' ? (
+                    {s.stage === 'CONTEST' ? (
+                      <div className="w-full py-2 px-3 rounded-xl bg-indigo-50/80 border border-indigo-200/80 text-indigo-900 font-semibold text-[15px] flex flex-wrap items-center justify-between gap-2">
+                        <span className="flex items-center gap-1.5">
+                          <span className="w-2 h-2 rounded-full bg-indigo-500 animate-pulse" />
+                          <span>번외 우수제안발표대회 심사</span>
+                        </span>
+                        <span className="text-indigo-700 font-normal">
+                          (임원 4인 · S/A/B/C 등급제)
+                        </span>
+                      </div>
+                    ) : s.stage === 'STAGE_1' ? (
                       <div className="w-full py-2 px-3 rounded-xl bg-amber-50/80 border border-amber-200/80 text-amber-900 font-semibold text-[15px] flex flex-wrap items-center justify-between gap-2">
                         <span className="flex items-center gap-1.5">
                           <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse" />

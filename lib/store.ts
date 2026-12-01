@@ -1,7 +1,7 @@
 import { applyProposalSource, isExcludedProposal, findSourceAttachment } from './proposalSources';
 import fs from 'fs';
 import path from 'path';
-import { OrganizationChart, EvaluationSession, Proposal, ProposalAttachment, Evaluation, EvaluationCriteria, Department, CommitteeJudge, CommitteeScore, EvaluationStage, DEFAULT_STAGE1_JUDGES } from './types';
+import { OrganizationChart, EvaluationSession, Proposal, ProposalAttachment, Evaluation, EvaluationCriteria, Department, CommitteeJudge, CommitteeScore, EvaluationStage, DEFAULT_STAGE1_JUDGES, DEFAULT_CONTEST_JUDGES, CONTEST_OFFICES, DEFAULT_CONTEST_SESSION_ID } from './types';
 import { supabase } from './supabaseClient';
 import { getStage0ReviewLinks, saveStage0ReviewLinks } from './stage0ReviewLinks';
 
@@ -161,7 +161,52 @@ export function getDefaultCriteria(): EvaluationCriteria[] {
 }
 
 // 2-2. 1차 심사위원 기본 목록 (과천도시공사 1차 심사위원단 12명)
-export { DEFAULT_STAGE1_JUDGES };
+export { DEFAULT_STAGE1_JUDGES, DEFAULT_CONTEST_JUDGES };
+
+export function getDefaultContestCriteria(): EvaluationCriteria[] {
+  return [
+    {
+      id: 'contest-creativity',
+      key: 'creativity',
+      label: '창의성 (S:30 / A:25 / B:20 / C:15)',
+      type: 'RADIO',
+      options: ['S', 'A', 'B', 'C'],
+      required: true,
+      display_order: 1,
+      description: '독창성 및 기존 관행 개선 정도'
+    },
+    {
+      id: 'contest-feasibility',
+      key: 'feasibility',
+      label: '실현성 (S:30 / A:25 / B:20 / C:15)',
+      type: 'RADIO',
+      options: ['S', 'A', 'B', 'C'],
+      required: true,
+      display_order: 2,
+      description: '기술적·행정적 실행 가능성 및 예산 적정성'
+    },
+    {
+      id: 'contest-effectiveness',
+      key: 'effectiveness',
+      label: '효과성 (S:30 / A:25 / B:20 / C:15)',
+      type: 'RADIO',
+      options: ['S', 'A', 'B', 'C'],
+      required: true,
+      display_order: 3,
+      description: '예산 절감, 업무 능률 및 시민 만족도 증진 효과'
+    },
+    {
+      id: 'contest-dissemination',
+      key: 'dissemination',
+      label: '전파성 (S:30 / A:25 / B:20 / C:15)',
+      type: 'RADIO',
+      options: ['S', 'A', 'B', 'C'],
+      required: true,
+      display_order: 4,
+      description: '타 부서 또는 전사적 확산 가능성 및 파급 효과'
+    }
+  ];
+}
 
 export function getDefaultStage1Criteria(): EvaluationCriteria[] {
   return [
@@ -225,12 +270,19 @@ export async function getSessionsAsync(): Promise<EvaluationSession[]> {
         const localMap = new Map(localSessions.map(s => [s.id, s]));
         const synced: EvaluationSession[] = data.map(s => {
           const local = localMap.get(s.id);
+          const isContest =
+            local?.stage === 'CONTEST' ||
+            s.stage === 'CONTEST' ||
+            String(s.id).startsWith('session-contest-') ||
+            (Array.isArray(s.criteria) && s.criteria.some((c: any) => String(c.id || '').startsWith('contest-')));
           const isStage1 =
-            local?.stage === 'STAGE_1' ||
-            s.stage === 'STAGE_1' ||
-            String(s.id).startsWith('session-stage1-') ||
-            (Array.isArray(s.criteria) && s.criteria.some((c: any) => c.key === 'creativity'));
-          const stage: 'STAGE_0' | 'STAGE_1' = isStage1 ? 'STAGE_1' : 'STAGE_0';
+            !isContest && (
+              local?.stage === 'STAGE_1' ||
+              s.stage === 'STAGE_1' ||
+              String(s.id).startsWith('session-stage1-') ||
+              (Array.isArray(s.criteria) && s.criteria.some((c: any) => c.key === 'creativity'))
+            );
+          const stage: EvaluationStage = isContest ? 'CONTEST' : isStage1 ? 'STAGE_1' : 'STAGE_0';
           return {
             id: s.id,
             title: s.title,
@@ -238,11 +290,11 @@ export async function getSessionsAsync(): Promise<EvaluationSession[]> {
             description: s.description,
             stage,
             source_session_id: local?.source_session_id || s.source_session_id,
-            judges: local?.judges || s.judges || (stage === 'STAGE_1' ? DEFAULT_STAGE1_JUDGES : undefined),
+            judges: local?.judges || s.judges || (stage === 'CONTEST' ? DEFAULT_CONTEST_JUDGES : stage === 'STAGE_1' ? DEFAULT_STAGE1_JUDGES : undefined),
             status: s.status,
             created_at: s.created_at,
             proposals_count: s.proposals_count ?? local?.proposals_count ?? 0,
-            criteria: s.criteria || local?.criteria || (stage === 'STAGE_1' ? getDefaultStage1Criteria() : getDefaultCriteria())
+            criteria: s.criteria || local?.criteria || (stage === 'CONTEST' ? getDefaultContestCriteria() : stage === 'STAGE_1' ? getDefaultStage1Criteria() : getDefaultCriteria())
           };
         });
         writeJson('sessions.json', synced);
@@ -282,6 +334,9 @@ export async function saveSessionAsync(session: EvaluationSession): Promise<void
   if (!session.stage) session.stage = 'STAGE_0';
   if (session.stage === 'STAGE_1' && (!session.judges || session.judges.length === 0)) {
     session.judges = DEFAULT_STAGE1_JUDGES;
+  }
+  if (session.stage === 'CONTEST' && (!session.judges || session.judges.length === 0)) {
+    session.judges = DEFAULT_CONTEST_JUDGES;
   }
   saveSession(session);
   try {
@@ -1033,8 +1088,8 @@ export async function getEvaluationsAsync(sessionId?: string): Promise<Evaluatio
 }
 
 export async function attachStage0Reviews(proposals: Proposal[], sessions: EvaluationSession[]): Promise<Proposal[]> {
-  const stage1 = new Map(sessions.filter(s => s.stage === 'STAGE_1').map(s => [s.id, s]));
-  const sourceSessions = sessions.filter(s => s.stage !== 'STAGE_1');
+  const stage1 = new Map(sessions.filter(s => s.stage === 'STAGE_1' || s.stage === 'CONTEST').map(s => [s.id, s]));
+  const sourceSessions = sessions.filter(s => !s.stage || s.stage === 'STAGE_0');
   const targetIds = Array.from(new Set(proposals.map(p => p.session_id).filter(id => stage1.has(id))));
 
   const loadSource = async (sessionId: string) => {
@@ -1146,7 +1201,7 @@ export async function createStage1SessionFromStage0Async(params: {
   // 1) 출처 세션 조회
   const sessions = await getSessionsAsync();
   const sourceSession = sessions.find(s => s.id === sourceSessionId);
-  if (!sourceSession || sourceSession.stage === 'STAGE_1') throw new Error('출처 0차 부서평가 회차를 찾을 수 없습니다.');
+  if (!sourceSession || (sourceSession.stage && sourceSession.stage !== 'STAGE_0')) throw new Error('출처 0차 부서평가 회차를 찾을 수 없습니다.');
   const sourceTitle = sourceSession?.title || '과천도시공사 제안 심사';
 
   // 2) 출처 세션의 제안 및 0차 평가결과 조회
@@ -1244,4 +1299,114 @@ export async function createStage1SessionFromStage0Async(params: {
 
   return { session: newSession, proposalsCount: clonedProposals.length };
 }
+
+// 9. 우수제안발표대회 심사 (번외) 세션 자동 보장 및 대표 제안 관리
+export async function ensureContestSessionAsync(): Promise<EvaluationSession> {
+  const sessions = await getSessionsAsync();
+  const existing = sessions.find(s => s.stage === 'CONTEST');
+  if (existing) {
+    const existingProposals = await getProposalsAsync(existing.id);
+    if (existingProposals.length > 0) {
+      return existing;
+    }
+  }
+
+  const sessionId = existing?.id || DEFAULT_CONTEST_SESSION_ID;
+  const contestSession: EvaluationSession = existing || {
+    id: sessionId,
+    title: '2026년 우수제안발표대회 심사',
+    year: '2026',
+    description: '각 처·실·단(9개) 대표 우수제안 대상 번외 발표대회 심사 (S·A·B·C 등급제, 임원 4인)',
+    stage: 'CONTEST',
+    judges: DEFAULT_CONTEST_JUDGES,
+    status: 'ACTIVE',
+    created_at: new Date().toISOString(),
+    proposals_count: CONTEST_OFFICES.length,
+    criteria: getDefaultContestCriteria()
+  };
+
+  if (!existing) {
+    await saveSessionAsync(contestSession);
+  }
+
+  const placeholders: Proposal[] = CONTEST_OFFICES.map((item, idx) => ({
+    id: `${sessionId}-slot-${idx + 1}`,
+    session_id: sessionId,
+    seq_no: idx + 1,
+    board_no: `대표-${idx + 1}`,
+    proposer_name: `${item.office} 대표`,
+    proposer_rank: '-',
+    proposer_division: item.division,
+    proposer_office: item.office,
+    proposer_department: item.office,
+    proposer_raw_dept: `${item.division} ${item.office}`,
+    proposal_type: '우수제안발표',
+    category: item.office,
+    assigned_division: item.division,
+    assigned_office: item.office,
+    assigned_department: item.office,
+    assigned_raw_dept: item.office,
+    submitted_at: new Date().toISOString().split('T')[0],
+    title: `${item.office} (임시)`,
+    background: `${item.office} 대표 우수제안 임시 등록 항목입니다.\n추후 대표 제안 확정 시 실제 제안 내용으로 연결·교체됩니다.`,
+    content: '',
+    expected_effect: '',
+    is_duplicate: '',
+    duplicate_title: '',
+    status: '미평가'
+  }));
+
+  let currentStore = readJson<Proposal[]>('proposals_store.json', []);
+  const existingIds = new Set(currentStore.map(p => p.id));
+  const toAppend = placeholders.filter(p => !existingIds.has(p.id));
+  if (toAppend.length > 0) {
+    currentStore.push(...toAppend);
+    writeJson('proposals_store.json', currentStore);
+  }
+
+  try {
+    await supabase.from('proposals').upsert(placeholders.map(toSupabaseProposal));
+  } catch (err) {}
+
+  return contestSession;
+}
+
+export async function assignContestProposalFromSourceAsync(
+  contestProposalId: string,
+  sourceProposalId: string
+): Promise<Proposal | null> {
+  const allProposals = await getProposalsAsync();
+  const slot = allProposals.find(p => p.id === contestProposalId);
+  const source = allProposals.find(p => p.id === sourceProposalId);
+  if (!slot || !source) return null;
+
+  const updated: Proposal = {
+    ...source,
+    id: slot.id,
+    session_id: slot.session_id,
+    seq_no: slot.seq_no,
+    assigned_division: slot.assigned_division || source.assigned_division,
+    assigned_office: slot.assigned_office || source.assigned_office,
+    proposal_type: source.proposal_type || '우수제안발표',
+    stage1_avg_score: slot.stage1_avg_score,
+    stage1_decision: slot.stage1_decision,
+    stage1_is_closed: slot.stage1_is_closed,
+    status: slot.status
+  };
+
+  await updateProposalAsync(updated);
+
+  // 첨부파일 인덱스 연계 복제
+  try {
+    const indexMap = await getAttachmentsIndexAsync();
+    const srcAtts = indexMap[source.id];
+    if (Array.isArray(srcAtts) && srcAtts.length > 0) {
+      indexMap[slot.id] = srcAtts.map(a => ({ ...a, proposal_id: slot.id }));
+      await saveAttachmentsIndexAsync(indexMap);
+    }
+  } catch (err) {}
+
+  return updated;
+}
+
 
