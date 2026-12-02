@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useMemo, Suspense } from 'react';
 import Link from 'next/link';
+import { buildContestWorkbook } from '@/lib/contestWorkbook';
 import * as XLSX from 'xlsx';
 import {
   Sparkles,
@@ -254,36 +255,25 @@ function AdminContestContent() {
     }
   };
 
-  const handleExportExcel = () => {
-    const rows = proposals.map((p) => {
-      const byJudge = scoresByProposal.get(p.id);
-      const submitted = byJudge ? Array.from(byJudge.values()) : [];
-      const avg = submitted.length > 0
-        ? Math.round((submitted.reduce((s, v) => s + v.total_score, 0) / submitted.length) * 10) / 10
-        : '';
-      const row: Record<string, string | number> = {
-        '순번': p.seq_no,
-        '순위': rankingMap.get(p.id) ?? '-',
-        '대표 처/실/단': p.assigned_office || '',
-        '실행부서': p.assigned_department || '',
-        '제안 제목': p.title,
-        '완료 인원': `${submitted.length}/${judges.length}`,
-        '평균 총점 (100점 만점)': avg
-      };
-      judges.forEach(j => {
-        const sc = byJudge?.get(j.name);
-        row[`${j.name} 총점`] = sc ? sc.total_score : '';
-        row[`${j.name} 등급(창/실/효/전)`] = sc
-          ? `${gradeLabel(sc.creativity, sc.creativity_grade)} / ${gradeLabel(sc.feasibility, sc.feasibility_grade)} / ${gradeLabel(sc.effectiveness, sc.effectiveness_grade)} / ${gradeLabel(sc.dissemination, sc.dissemination_grade)}`
-          : '';
-      });
-      return row;
-    });
-
-    const wb = XLSX.utils.book_new();
-    const ws = XLSX.utils.json_to_sheet(rows);
-    XLSX.utils.book_append_sheet(wb, ws, '우수제안발표대회_집계');
-    XLSX.writeFile(wb, `과천도시공사_우수제안발표대회_심사결과_${new Date().toISOString().split('T')[0]}.xlsx`);
+  const [exporting, setExporting] = useState(false);
+  const handleExportExcel = async () => {
+    if (!session || exporting) return;
+    setExporting(true);
+    try {
+      const options = { cache: 'no-store' as const };
+      const [pr, sr] = await Promise.all([
+        fetch('/api/proposals?session_id=' + encodeURIComponent(session.id), options),
+        fetch('/api/contest/scores?session_id=' + encodeURIComponent(session.id), options)
+      ]);
+      if (!pr.ok || !sr.ok) throw new Error('최신 심사자료 조회 실패');
+      const [latestProposals, latestScores] = await Promise.all([pr.json(), sr.json()]);
+      if (!Array.isArray(latestProposals) || !Array.isArray(latestScores)) throw new Error('잘못된 심사자료');
+      const wb = buildContestWorkbook(latestProposals, latestScores, session.id);
+      setProposals(latestProposals); setScores(latestScores);
+      const date = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Seoul' }).format(new Date());
+      XLSX.writeFile(wb, '과천도시공사_우수제안발표대회_임원4인_심사결과_' + date + '.xlsx');
+    } catch { alert('최신 심사자료를 확인하지 못하여 다운로드하지 않았습니다. 다시 시도해 주세요.'); }
+    finally { setExporting(false); }
   };
 
   const filteredCandidates = useMemo(() => {
@@ -339,7 +329,7 @@ function AdminContestContent() {
             className="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white text-xs font-bold shadow-lg flex items-center gap-1.5 transition"
           >
             <DownloadCloud className="w-4 h-4" />
-            <span>결과 엑셀 다운로드</span>
+            <span>{exporting ? '최신 점수 조회 중...' : '결과 엑셀 다운로드'}</span>
           </button>
         </div>
       </div>
