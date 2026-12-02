@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import { RecordingContext } from '@/app/RecordingContext';
 import Link from 'next/link';
 import { useRouter, usePathname } from 'next/navigation';
 import { Building2, User, LogOut, CheckCircle, FileText, ExternalLink, Award, Sparkles } from 'lucide-react';
@@ -14,6 +15,7 @@ export default function EvaluatorLayout({ children }: { children: React.ReactNod
   const [deptName, setDeptName] = useState<string>('');
   const [userName, setUserName] = useState<string>('');
   const [authorized, setAuthorized] = useState<boolean>(false);
+  const [recording, setRecording] = useState(false);
   const [authIssue, setAuthIssue] = useState<'sign-in' | 'connection' | null>(null);
   const [authAttempt, setAuthAttempt] = useState(0);
 
@@ -34,7 +36,12 @@ export default function EvaluatorLayout({ children }: { children: React.ReactNod
         }
         const access = await response.json();
         if (controller.signal.aborted) return;
-        if (access.role === 'admin') {
+        setRecording(access.role === 'recording');
+        if (access.role === 'recording' && !isContest && access.stage === (isStage1 ? 'STAGE_1' : 'STAGE_0')) {
+          setDeptName(access.subject);
+          setUserName('녹화용 시연');
+          localStorage.setItem('gcuc_dept_name', access.subject);
+        } else if (access.role === 'admin') {
           setDeptName('총괄 관리자 (미리보기)');
           setUserName('조회 전용 모드');
         } else if (access.role === 'judge' && isStage1) {
@@ -178,7 +185,8 @@ export default function EvaluatorLayout({ children }: { children: React.ReactNod
 
       {/* 3. Main Content */}
       <main className="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-8">
-        {children}
+        {recording && <p role="status" className="mb-4 rounded-xl border border-violet-200 bg-violet-50 p-3 text-sm font-semibold text-violet-900">녹화 모드 · 입력과 버튼 조작은 시연용이며 실제 점수·의견·제출·이관 기록은 저장되지 않습니다.</p>}
+        <RecordingContext.Provider value={recording}>{children}</RecordingContext.Provider>
       </main>
 
       {/* 4. GCUC Official Style Footer */}

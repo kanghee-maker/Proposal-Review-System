@@ -1,5 +1,7 @@
 'use client';
 
+import { useRecordingMode } from '@/app/RecordingContext';
+
 import React, { useState, useEffect, Suspense } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
@@ -9,6 +11,7 @@ import { removeLocalScore } from '@/lib/stage1LocalScores';
 import AdoptionCriteria from './AdoptionCriteria';
 
 function Stage1EvaluatorDashboardContent() {
+  const recording = useRecordingMode();
   const searchParams = useSearchParams();
   const [judgeName, setJudgeName] = useState<string>('');
   const [judgeDept, setJudgeDept] = useState<string>('');
@@ -126,6 +129,7 @@ function Stage1EvaluatorDashboardContent() {
   const [resettingId, setResettingId] = useState<string>('');
 
   const handleCancelSubmission = async (proposalId: string) => {
+    if (recording) { alert("시연용 동작입니다. 실제 점수와 제출 기록은 변경되지 않습니다. 상세 화면에서 입력 과정을 시연할 수 있습니다."); return; }
     if (!selectedSessionId || !proposalId) return;
     if (!window.confirm('제출 완료 상태를 취소하고 임시저장(작성중) 상태로 되돌리시겠습니까?\n(입력하신 점수와 의견은 그대로 유지됩니다.)')) {
       return;
@@ -163,6 +167,7 @@ function Stage1EvaluatorDashboardContent() {
   };
 
   const handleResetScore = async (proposalId: string) => {
+    if (recording) { alert("시연용 동작입니다. 실제 점수와 제출 기록은 변경되지 않습니다. 상세 화면에서 입력 과정을 시연할 수 있습니다."); return; }
     if (!selectedSessionId || !proposalId) return;
     if (!window.confirm('해당 제안에 입력하신 채점 점수와 검토 의견을 모두 삭제하고 최초 상태(미채점)로 초기화하시겠습니까?')) {
       return;

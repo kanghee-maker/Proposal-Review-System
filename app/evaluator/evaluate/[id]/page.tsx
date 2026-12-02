@@ -1,5 +1,7 @@
 'use client';
 
+import { useRecordingMode } from '@/app/RecordingContext';
+
 import TransferHistory from '@/app/TransferHistory';
 import React, { useState, useEffect, Suspense } from 'react';
 import Link from 'next/link';
@@ -8,6 +10,7 @@ import { ArrowLeft, CheckCircle2, XCircle, Save, Send, AlertCircle, Building2, U
 import { Proposal, Evaluation, Department } from '@/lib/types';
 
 function EvaluateProposalContent() {
+  const recording = useRecordingMode();
   const router = useRouter();
   const params = useParams();
   const searchParams = useSearchParams();
@@ -59,6 +62,7 @@ function EvaluateProposalContent() {
   }, [proposalId]);
 
   const handleSave = async (isSubmit: boolean) => {
+    if (recording) { setSaveToast(isSubmit ? "시연용 제출 완료 · 실제 자료는 변경되지 않았습니다." : "시연용 임시저장 · 실제 자료는 변경되지 않았습니다."); return; }
     if (isReadOnly) return;
     if (isSubmit && !result) {
       alert('부서 평가(0차 평가) 결과(Yes 또는 No)를 선택해 주세요.');
@@ -113,6 +117,7 @@ function EvaluateProposalContent() {
   // 실행 부서 변경 요청 제출
   const handleRequestTransfer = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (recording) { alert("시연용 이관 요청입니다. 실제 배정과 이력은 변경되지 않습니다."); setIsTransferOpen(false); return; }
     if (isReadOnly || !proposal) return;
     if (!transferReason.trim()) {
       alert('실행 부서 변경 요청 사유를 작성해 주세요.');
@@ -152,6 +157,7 @@ function EvaluateProposalContent() {
 
   // 실행 부서 변경 요청 취소
   const handleCancelTransfer = async () => {
+    if (recording) { alert("녹화 모드에서는 기존 이관 기록을 취소하지 않습니다."); return; }
     if (isReadOnly || !proposal) return;
     if (!confirm('실행 부서 변경 요청을 취소하시겠습니까?')) return;
 

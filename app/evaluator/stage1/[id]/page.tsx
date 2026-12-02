@@ -1,5 +1,7 @@
 'use client';
 
+import { useRecordingMode } from '@/app/RecordingContext';
+
 import React, { useState, useEffect, Suspense } from 'react';
 import Link from 'next/link';
 import { useRouter, useParams, useSearchParams } from 'next/navigation';
@@ -9,6 +11,7 @@ import AdoptionCriteria from '../AdoptionCriteria';
 import { readLocalScores, removeLocalScore } from '@/lib/stage1LocalScores';
 
 function Stage1EvaluateProposalContent() {
+  const recording = useRecordingMode();
   const router = useRouter();
   const params = useParams();
   const searchParams = useSearchParams();
@@ -104,6 +107,7 @@ function Stage1EvaluateProposalContent() {
   }, [proposalId, searchParams]);
 
   const handleSaveScore = async (isFinal: boolean) => {
+    if (recording) { setIsSubmitted(isFinal); setSaveToast(isFinal ? "시연용 제출 완료 · 실제 자료는 변경되지 않았습니다." : "시연용 임시저장 · 실제 자료는 변경되지 않았습니다."); return; }
     if (!proposal || !judgeName) return;
 
     setSubmitting(true);
@@ -151,6 +155,7 @@ function Stage1EvaluateProposalContent() {
   };
 
   const handleCancelSubmission = async () => {
+    if (recording) { setIsSubmitted(false); setSaveToast("시연용 수정 상태 · 기존 제출 기록은 유지됩니다."); return; }
     if (!proposal || !judgeName) return;
     if (!window.confirm('제출 완료 상태를 취소하고 임시저장(작성중) 상태로 되돌리시겠습니까?\n(현재 입력된 점수와 검토 의견은 그대로 유지됩니다.)')) {
       return;
@@ -192,6 +197,7 @@ function Stage1EvaluateProposalContent() {
   };
 
   const handleResetScore = async () => {
+    if (recording) { setIsSubmitted(false); setCreativity(15); setFeasibility(15); setEffectiveness(15); setDissemination(5); setOpinion(""); setSaveToast("시연 화면만 초기화했습니다. 실제 점수는 유지됩니다."); return; }
     if (!proposal || !judgeName) return;
     if (!window.confirm('입력하신 채점 점수와 검토 의견을 모두 삭제하고 최초 상태(미채점 기본값)로 초기화하시겠습니까?')) {
       return;

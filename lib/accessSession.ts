@@ -4,6 +4,7 @@ import { cookies } from 'next/headers';
 import { NextResponse } from 'next/server';
 
 type Access =
+  | { role: 'recording'; stage: 'STAGE_0' | 'STAGE_1'; subject: string }
   | { role: 'admin' }
   | { role: 'stats' }
   | { role: 'judge'; judge: string }
@@ -30,6 +31,9 @@ export function getAccess(): Access | null {
   try {
     const access = JSON.parse(Buffer.from(payload, 'base64url').toString('utf8'));
     if (typeof access.expiresAt !== 'number' || access.expiresAt <= Date.now()) return null;
+    if (access.role === 'recording' && ['STAGE_0', 'STAGE_1'].includes(access.stage) && typeof access.subject === 'string' && access.subject) {
+      return { role: 'recording', stage: access.stage, subject: access.subject };
+    }
     if (access.role === 'admin') return { role: 'admin' };
     if (access.role === 'stats') return { role: 'stats' };
     if (access.role === 'judge' && typeof access.judge === 'string' && access.judge) {

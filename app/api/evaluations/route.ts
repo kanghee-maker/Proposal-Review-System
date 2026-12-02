@@ -7,7 +7,7 @@ export const revalidate = 0;
 
 export async function GET(req: Request) {
   const access = getAccess();
-  if (access?.role !== 'admin') return accessDenied(access);
+  if (access?.role !== 'admin' && !(access?.role === 'recording' && access.stage === 'STAGE_0')) return accessDenied(access);
   const { searchParams } = new URL(req.url);
   const hasSessionParam = searchParams.has('session_id');
   const sessionId = searchParams.get('session_id');

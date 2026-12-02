@@ -6,9 +6,6 @@ export function middleware(request: NextRequest) {
     destination.searchParams.set('file', decodeURIComponent(request.nextUrl.pathname));
     return NextResponse.redirect(destination);
   }
-  if (request.nextUrl.pathname.startsWith('/evaluator/stage1')) {
-    return NextResponse.redirect(new URL('/', request.url));
-  }
   if (request.method === 'POST') {
     return NextResponse.json(
       { success: false, error: '1차 제안심사 완료되었습니다.' },

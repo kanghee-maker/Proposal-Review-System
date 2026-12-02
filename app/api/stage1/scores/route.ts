@@ -18,7 +18,7 @@ export async function GET(req: Request) {
   const sessionId = params.get('session_id') || undefined;
   const proposalId = params.get('proposal_id') || undefined;
   try {
-    const judge = access.role === 'judge' ? access.judge : undefined;
+    const judge = access.role === 'judge' ? access.judge : access.role === 'recording' ? access.subject : undefined;
     const includeDrafts = params.get('include_draft') === '1';
     const scores = await getCommitteeScoresAsync(sessionId, proposalId, judge, includeDrafts);
     return NextResponse.json(scores, { headers: noStore });
@@ -50,7 +50,7 @@ function toScore(input: Partial<CommitteeScore>, judge: CommitteeJudge, proposal
 
 export async function POST(req: Request) {
   const access = getAccess();
-  if (!access || access.role === 'stats') return accessDenied(access);
+  if (access?.role !== 'admin' && access?.role !== 'judge') return accessDenied(access);
   try {
     const body = await req.json();
     const { proposal_id: proposalId, session_id: sessionId } = body;
