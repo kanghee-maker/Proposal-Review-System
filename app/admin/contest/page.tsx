@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useMemo, Suspense } from 'react';
 import Link from 'next/link';
-import { buildContestWorkbook } from '@/lib/contestWorkbook';
+import { buildContestWorkbook, serializeContestWorkbook } from '@/lib/contestWorkbook';
 import * as XLSX from 'xlsx';
 import {
   Sparkles,
@@ -271,7 +271,11 @@ function AdminContestContent() {
       const wb = buildContestWorkbook(latestProposals, latestScores, session.id);
       setProposals(latestProposals); setScores(latestScores);
       const date = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Seoul' }).format(new Date());
-      XLSX.writeFile(wb, '과천도시공사_우수제안발표대회_임원4인_심사결과_' + date + '.xlsx');
+      const bytes = serializeContestWorkbook(wb);
+      const url = URL.createObjectURL(new Blob([bytes as BlobPart], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
+      const link = document.createElement('a'); link.href = url;
+      link.download = '과천도시공사_우수제안발표대회_임원4인_심사결과_' + date + '.xlsx';
+      link.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
     } catch { alert('최신 심사자료를 확인하지 못하여 다운로드하지 않았습니다. 다시 시도해 주세요.'); }
     finally { setExporting(false); }
   };
