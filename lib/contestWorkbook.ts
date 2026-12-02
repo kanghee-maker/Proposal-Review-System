@@ -93,7 +93,11 @@ export function serializeContestWorkbook(wb: XLSX.WorkBook): Uint8Array {
   sheet = sheet.replace(/<sheetPr[^>]*\/>/, '').replace('<worksheet ', '<worksheet ');
   const pos = sheet.indexOf('>', sheet.indexOf('<worksheet')) + 1;
   sheet = sheet.slice(0, pos) + '<sheetPr><pageSetUpPr fitToPage="1"/></sheetPr>' + sheet.slice(pos);
-  sheet = sheet.replace('</worksheet>', '<pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="1"/></worksheet>');
+  const pageSetup = '<pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="1"/>';
+  // OOXML requires pageSetup before ignoredErrors, not at the worksheet tail.
+  const laterElement = /<(?:headerFooter|rowBreaks|colBreaks|customProperties|cellWatches|ignoredErrors|smartTags|drawing|legacyDrawing|picture|oleObjects|controls|webPublishItems|tableParts|extLst)\b/;
+  const next = sheet.search(laterElement);
+  sheet = next >= 0 ? sheet.slice(0, next) + pageSetup + sheet.slice(next) : sheet.replace('</worksheet>', pageSetup + '</worksheet>');
   write('xl/worksheets/sheet1.xml', sheet);
   return new Uint8Array(cfb.write(zip, { type: 'array', fileType: 'zip', compression: true }));
 }
