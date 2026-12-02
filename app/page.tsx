@@ -585,7 +585,7 @@ export default function Home() {
 
             <div className="mt-2 p-3 rounded-xl bg-indigo-50/60 border border-indigo-200/80 text-xs text-slate-700 leading-relaxed text-left">
               <p className="text-[14px]">
-                ※ 4개 항목(창의성·실현성·효과성·전파성) <strong className="text-indigo-700 font-bold">등급제(S:30 / A:25 / B:20 / C:15점, 만점 120점)</strong>로 평가합니다.
+                ※ 창의성·실용성·효과성은 각 30점(S 30 / A 25 / B 20 / C 15), 전파성은 10점(S 10 / A 8 / B 6 / C 4)으로 <strong className="text-indigo-700 font-bold">총 100점 만점</strong>으로 평가합니다.
               </p>
             </div>
           </div>
