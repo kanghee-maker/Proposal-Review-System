@@ -15,6 +15,7 @@ import {
 } from '@/lib/types';
 import GradeCriteria from './GradeCriteria';
 import { selectContestSource } from '@/lib/contestPresentations';
+import styles from './ContestScorecard.module.css';
 
 type CriterionKey = 'creativity' | 'feasibility' | 'effectiveness' | 'dissemination';
 type GradeSelection = Record<CriterionKey, ContestGrade | null>;
@@ -332,7 +333,7 @@ function ContestEvaluatorDashboardContent() {
     <div className="space-y-5">
       {/* Toast */}
       {toastMsg && (
-        <div className="fixed bottom-6 right-6 z-50 bg-indigo-950 text-white text-xs font-bold px-4 py-3 rounded-xl shadow-xl border border-indigo-700 flex items-center gap-2">
+        <div className="fixed bottom-6 right-6 z-50 bg-indigo-950 text-white text-lg font-bold px-4 py-3 rounded-xl shadow-xl border border-indigo-700 flex items-center gap-2">
           <Check className="w-4 h-4 text-emerald-400" />
           <span>{toastMsg}</span>
         </div>
@@ -345,11 +346,11 @@ function ContestEvaluatorDashboardContent() {
             <Sparkles className="w-3.5 h-3.5 text-indigo-700" />
             <span>[{judgeDept}] {judgeName} • 우수제안발표대회 심사표</span>
           </div>
-          <h2 className="text-xl font-bold text-slate-900">
+          <h2 className="text-2xl font-bold text-slate-900">
             2026년 우수제안발표대회 실시간 채점표 (9개 처 대표)
           </h2>
-          <p className="text-xs text-slate-600 mt-1">
-            발표를 들으시면서 각 처 대표 제안 우측의 4개 항목 등급(S·A·B·C)을 바로 선택하고 <strong>저장</strong> 버튼을 눌러 채점을 완료해 주십시오.
+          <p className="text-base text-slate-700 mt-2">
+            발표를 들으시면서 각 발표의 4개 항목에서 등급(S·A·B·C)을 선택하고 <strong>채점 제출</strong> 버튼을 눌러 채점을 완료해 주십시오.
           </p>
         </div>
 
@@ -391,7 +392,7 @@ function ContestEvaluatorDashboardContent() {
                 type="button"
                 disabled={bulkSubmitting}
                 onClick={handleBulkSubmit}
-                className="px-3.5 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white font-bold shadow-md shadow-indigo-600/25 flex items-center gap-1.5 transition disabled:opacity-50"
+                className="px-3.5 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-bold shadow-md shadow-indigo-600/25 flex items-center gap-1.5 transition disabled:opacity-50"
               >
                 <Send className="w-3.5 h-3.5" />
                 <span>{bulkSubmitting ? '저장 중...' : `일괄 제출 (${readyToSubmitList.length}건)`}</span>
@@ -405,7 +406,7 @@ function ContestEvaluatorDashboardContent() {
 
       {/* Section Heading */}
       <div className="flex items-center gap-3 px-1" aria-hidden="true">
-        <span className="text-sm font-semibold text-slate-700">각 처 대표 우수제안 목록 (바로 등급 채점)</span>
+        <span className="text-lg font-bold text-slate-800">각 처 대표 우수제안 목록 (바로 등급 채점)</span>
         <div className="h-px flex-1 bg-slate-200" />
       </div>
 
@@ -448,7 +449,7 @@ function ContestEvaluatorDashboardContent() {
               >
                 {/* Left: Office Badge & Proposal Title */}
                 <div className="min-w-0 space-y-1.5">
-                  <div className="flex flex-wrap items-center gap-1.5 text-xs">
+                  <div className="flex flex-wrap items-center gap-1.5 text-base">
                     <span className="font-mono font-bold text-slate-500 bg-slate-100 px-2 py-0.5 rounded">
                       #{p.seq_no}
                     </span>
@@ -456,26 +457,26 @@ function ContestEvaluatorDashboardContent() {
                       {p.assigned_office || p.proposer_office || '미지정'}
                     </span>
                     {isSubmitted && !isDirty && (
-                      <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold text-[11px] inline-flex items-center gap-0.5">
+                      <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold text-base inline-flex items-center gap-0.5">
                         <Check className="w-3 h-3" />
                         제출완료
                       </span>
                     )}
                     {isDirty && (
-                      <span className="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-bold text-[11px]">
+                      <span className="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-bold text-base">
                         수정됨
                       </span>
                     )}
                   </div>
                   <div className="flex flex-wrap items-center gap-2">
-                    <h3 className="text-base font-extrabold text-slate-900 leading-snug break-words">
+                    <h3 className="text-xl sm:text-2xl font-extrabold text-slate-900 leading-snug break-words">
                       {p.title}
                     </h3>
-                    {p.contest_presenter_name && <p className="w-full text-sm text-slate-600">발표자: {p.contest_presenter_rank} {p.contest_presenter_name}</p>}
+                    {p.contest_presenter_name && <p className="w-full text-lg text-slate-700">발표자: {p.contest_presenter_rank} {p.contest_presenter_name}</p>}
                     <button
                       type="button"
                       onClick={() => setDetailModalProposal(p)}
-                      className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white hover:bg-indigo-50 text-indigo-700 border border-indigo-200 hover:border-indigo-400 text-[11px] font-bold shadow-2xs transition"
+                      className="min-h-12 shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-900 border border-sky-300 text-base font-bold transition"
                     >
                       <FileText className="w-3.5 h-3.5" />
                       <span>제안 내용 보기</span>
@@ -484,22 +485,18 @@ function ContestEvaluatorDashboardContent() {
                 </div>
 
                 {/* Middle-Right: 4 Criteria Inline S / A / B / C Selectors */}
-                <div className="w-full flex gap-3 overflow-x-auto pb-2">
+                <div className={styles.criteriaRow}>
                   {CRITERIA.map((crit) => {
                     const currentGrade = g[crit.key];
                     return (
                       <div
                         key={crit.key}
-                        className={`min-w-[210px] flex-1 flex flex-col items-center justify-between gap-3 px-3 py-3 rounded-xl border-2 ${
-                          currentGrade
-                            ? 'bg-white border-indigo-200 shadow-2xs'
-                            : 'bg-slate-50 border-slate-200'
-                        }`}
+                        className={`${styles.criterion} ${styles[crit.key]}`}
                       >
-                        <span className="text-xs font-extrabold text-slate-800 whitespace-nowrap">
+                        <div className={styles.criterionTitle}>
                           {crit.label} ({crit.key === 'dissemination' ? 10 : 30}점)
-                        </span>
-                        <div className="flex items-center gap-1">
+                        </div>
+                        <div className={styles.grades}>
                           {CONTEST_GRADE_OPTIONS.map((base) => {
                             const opt = { ...base, score: contestGradeToScore(base.grade, crit.key === 'dissemination') };
                             const active = currentGrade === opt.grade;
@@ -508,16 +505,14 @@ function ContestEvaluatorDashboardContent() {
                                 key={opt.grade}
                                 type="button"
                                 disabled={isBusy}
+                                aria-pressed={active}
+                                aria-label={`${crit.label} ${opt.grade}등급 ${opt.score}점`}
                                 onClick={() => handleSelectGrade(p.id, crit.key, opt.grade)}
                                 title={`${crit.label} ${opt.grade}등급 (${opt.score}점)`}
-                                className={`w-11 h-12 rounded-lg border-2 text-sm font-extrabold transition flex flex-col items-center justify-center leading-none ${
-                                  active
-                                    ? 'bg-indigo-600 border-indigo-700 text-white shadow-sm scale-[1.04]'
-                                    : 'bg-white border-slate-200 text-slate-600 hover:border-indigo-400 hover:bg-indigo-50 hover:text-indigo-700'
-                                }`}
+                                className={`${styles.grade} ${active ? styles.active : ''}`}
                               >
-                                <span className="text-base">{opt.grade}</span>
-                                <span className={`text-xs mt-1 font-semibold ${active ? 'text-indigo-100' : 'text-slate-400'}`}>
+                                <span className={styles.letter}>{opt.grade}</span>
+                                <span className={styles.points}>
                                   {opt.score}
                                 </span>
                               </button>
@@ -530,31 +525,31 @@ function ContestEvaluatorDashboardContent() {
                 </div>
 
                 {/* Far-Right: Total Score & Instant Submit / Reset */}
-                <div className="shrink-0 flex flex-row items-center justify-between gap-2 pt-3 border-t border-slate-200/80">
-                  <div className="text-left lg:text-center">
-                    <span className="text-[11px] text-slate-400 font-semibold block">
+                <div className={styles.totalRow}>
+                  <div className={styles.total}>
+                    <span className={styles.totalLabel}>
                       최종 총점 ({selectedCount}/4)
                     </span>
-                    <div className="flex items-baseline lg:justify-center gap-0.5">
-                      <strong className={`text-2xl font-extrabold ${allSelected ? 'text-indigo-700' : 'text-slate-400'}`}>
+                    <div className={styles.totalNumber}>
+                      <strong className={allSelected ? 'text-slate-900' : 'text-slate-500'}>
                         {totalScore}
                       </strong>
-                      <span className="text-xs font-bold text-slate-400">/ 100</span>
+                      <span>/ 100점</span>
                     </div>
                   </div>
 
-                  <div className="flex items-center lg:flex-col gap-1.5 lg:w-full">
+                  <div className={styles.actions}>
                     <button
                       type="button"
                       disabled={isBusy || !allSelected || (isSubmitted && !isDirty)}
                       onClick={() => submitSingleProposal(p)}
-                      className={`px-3.5 py-2 lg:w-full rounded-xl font-bold text-xs transition flex items-center justify-center gap-1 whitespace-nowrap ${
+                      className={`${styles.submit} transition whitespace-nowrap ${
                         isSubmitted && !isDirty
                           ? 'bg-emerald-50 text-emerald-700 border border-emerald-200 cursor-default'
                           : isDirty
                             ? 'bg-amber-600 hover:bg-amber-500 text-white shadow-sm'
                             : allSelected
-                              ? 'bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white shadow-sm'
+                              ? 'bg-blue-700 hover:bg-blue-800 text-white shadow-sm'
                               : 'bg-slate-100 text-slate-400 border border-slate-200 cursor-not-allowed'
                       }`}
                     >
@@ -583,7 +578,7 @@ function ContestEvaluatorDashboardContent() {
                         type="button"
                         disabled={isBusy}
                         onClick={() => handleResetScore(p)}
-                        className="px-2.5 py-1.5 lg:w-full rounded-lg text-[11px] font-semibold text-slate-500 hover:text-rose-600 hover:bg-rose-50 transition inline-flex items-center justify-center gap-1"
+                        className={`${styles.reset} hover:text-rose-700 hover:bg-rose-50`}
                       >
                         <RotateCcw className="w-3 h-3" />
                         <span>초기화</span>
@@ -599,15 +594,15 @@ function ContestEvaluatorDashboardContent() {
 
       {/* Bottom Bulk Submit Bar */}
       {!loading && !loadError && readyToSubmitList.length > 0 && (
-        <div className="sticky bottom-4 z-30 bg-indigo-950/95 backdrop-blur text-white rounded-2xl px-5 py-3.5 shadow-2xl border border-indigo-700 flex flex-wrap items-center justify-between gap-3">
-          <div className="text-xs sm:text-sm">
+        <div className="sticky bottom-4 z-30 bg-slate-900/95 backdrop-blur text-white rounded-2xl px-5 py-3.5 shadow-2xl border border-indigo-700 flex flex-wrap items-center justify-between gap-3">
+          <div className="text-base">
             <strong className="text-amber-300">{readyToSubmitList.length}건</strong>의 채점이 선택 완료되었습니다. 한 번에 모두 제출할 수 있습니다.
           </div>
           <button
             type="button"
             disabled={bulkSubmitting}
             onClick={handleBulkSubmit}
-            className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-500 to-violet-500 hover:from-indigo-400 hover:to-violet-400 text-white font-bold text-xs sm:text-sm shadow-lg flex items-center gap-1.5 transition disabled:opacity-50"
+            className="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm shadow-lg flex items-center gap-1.5 transition disabled:opacity-50"
           >
             <Send className="w-4 h-4" />
             <span>{bulkSubmitting ? '일괄 제출 중...' : `${readyToSubmitList.length}건 일괄 제출하기`}</span>
@@ -663,7 +658,7 @@ function ContestEvaluatorDashboardContent() {
             </div>
 
             {/* Modal Body (Read-only details) */}
-            <div className="p-5 sm:p-6 overflow-y-auto space-y-4 text-xs flex-1">
+            <div className="p-5 sm:p-6 overflow-y-auto space-y-4 text-base flex-1">
               {detailModalProposal.contest_sources && (
                 <div className="rounded-xl border border-indigo-200 bg-indigo-50 p-4 space-y-3">
                   <p className="text-sm font-bold">발표자: {detailModalProposal.contest_presenter_rank} {detailModalProposal.contest_presenter_name}</p>

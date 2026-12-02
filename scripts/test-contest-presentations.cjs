@@ -33,11 +33,12 @@ for (const [g, n] of Object.entries({ S: 10, A: 8, B: 6, C: 4 })) {
   assert.equal(types.scoreToContestGrade(n, true), g);
 }
 let saved;
+let loseReadback = false;
 const route = load('app/api/contest/scores/route.ts', {
   '@/lib/types': types,
   '@/lib/accessSession': { getAccess: () => ({ role: 'contest_judge', judge: '사장' }) },
   '@/lib/store': { getSessionsAsync: async () => [session], getProposalsAsync: async () => slots, updateProposalAsync: async () => {} },
-  '@/lib/contestScores': { saveContestScoresAsync: async a => { saved = a[0]; }, getContestScoresAsync: async () => [] }
+  '@/lib/contestScores': { saveContestScoresAsync: async a => { saved = a[0]; }, getContestScoresAsync: async () => !loseReadback && saved ? [saved] : [] }
 });
 async function main() {
   const request = body => new Request('http://localhost/api/contest/scores', { method: 'POST', body: JSON.stringify({ session_id: session.id, proposal_id: slots[0].id, ...body }) });
@@ -48,6 +49,8 @@ async function main() {
   saved = undefined;
   assert.equal((await route.POST(request({ creativity: 30, feasibility: 30, effectiveness: 30, dissemination: 30 }))).status, 400);
   assert.equal(saved, undefined);
+  loseReadback = true;
+  assert.equal((await route.POST(request({ creativity_grade: 'S', feasibility_grade: 'S', effectiveness_grade: 'S', dissemination_grade: 'S' }))).status, 503);
   console.log('PASS: 9 entries, 10 original links, source switching, immutable originals, server-calculated 100-point total, invalid dissemination rejected (mock storage only)');
 }
 main().catch(e => { console.error(e); process.exitCode = 1; });

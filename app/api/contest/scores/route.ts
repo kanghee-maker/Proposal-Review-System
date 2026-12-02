@@ -161,6 +161,15 @@ export async function POST(req: Request) {
 
     await saveContestScoresAsync([score]);
 
+    const confirmed = (await getContestScoresAsync(sessionId, proposalId, judge.name, true))
+      .find(s => Boolean(s.is_draft) === isDraft);
+    if (!confirmed || confirmed.submitted_at !== score.submitted_at ||
+      confirmed.total_score !== score.total_score ||
+      confirmed.creativity !== score.creativity || confirmed.feasibility !== score.feasibility ||
+      confirmed.effectiveness !== score.effectiveness || confirmed.dissemination !== score.dissemination) {
+      return failure('DB 재조회에서 저장 결과를 확인하지 못했습니다. 입력 내용을 유지한 채 다시 확인해 주세요.', 503);
+    }
+
     const saved = await getContestScoresAsync(sessionId, proposalId);
     const totalAvg = saved.length
       ? Math.round((saved.reduce((sum, s) => sum + s.total_score, 0) / saved.length) * 10) / 10
@@ -171,7 +180,7 @@ export async function POST(req: Request) {
       status: saved.length >= DEFAULT_CONTEST_JUDGES.length ? '평가완료' : saved.length > 0 ? '평가작성중' : '미평가'
     });
 
-    return NextResponse.json({ success: true, score }, { headers: noStore });
+    return NextResponse.json({ success: true, score: confirmed }, { headers: noStore });
   } catch (error) {
     console.error('Contest score write failed:', error);
     return failure('점수 저장을 확인하지 못했습니다. 입력 내용을 유지한 채 다시 시도해 주세요.', 503);

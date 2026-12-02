@@ -1,0 +1,25 @@
+.criteriaRow { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
+.criterion { --tone:#1d4ed8; --light:#eff6ff; --line:#93c5fd; background:var(--light); border:2px solid var(--line); border-top:6px solid var(--tone); border-radius:14px; padding:14px 8px; text-align:center; }
+.creativity { --tone:#1d4ed8; --light:#eff6ff; --line:#93c5fd; }
+.feasibility { --tone:#047857; --light:#ecfdf5; --line:#6ee7b7; }
+.effectiveness { --tone:#b45309; --light:#fffbeb; --line:#fcd34d; }
+.dissemination { --tone:#0e7490; --light:#ecfeff; --line:#67e8f9; }
+.criterionTitle { color:var(--tone); font-size:18px; font-weight:800; white-space:nowrap; margin-bottom:14px; }
+.grades { display:flex; gap:5px; justify-content:center; }
+.grade { min-width:44px; min-height:60px; flex:1; max-width:58px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:7px; border:2px solid var(--line); border-radius:10px; background:white; color:#334155; font-weight:800; touch-action:manipulation; }
+.grade:hover { border-color:var(--tone); }
+.grade:focus-visible { outline:3px solid #0f172a; outline-offset:3px; }
+.active { background:var(--tone); border-color:var(--tone); color:white; box-shadow:0 0 0 2px white,0 0 0 4px var(--tone); }
+.letter { font-size:23px; line-height:1; }
+.points { font-size:18px; line-height:1; }
+.totalRow { display:flex; align-items:center; justify-content:space-between; gap:20px; border-top:1px solid #cbd5e1; padding-top:16px; }
+.total { flex:0 0 160px; white-space:nowrap; }
+.totalLabel { font-size:16px; color:#475569; font-weight:700; }
+.totalNumber { display:flex; align-items:baseline; gap:8px; white-space:nowrap; }
+.totalNumber strong { font-size:36px; line-height:1.3; }
+.totalNumber span { font-size:19px; color:#475569; font-weight:700; }
+.actions { display:flex; align-items:center; justify-content:flex-end; gap:12px; flex:1; }
+.submit { min-height:54px; min-width:180px; padding:12px 24px; border-radius:12px; font-size:19px; font-weight:800; display:inline-flex; align-items:center; justify-content:center; gap:8px; touch-action:manipulation; }
+.reset { min-height:48px; padding:10px 14px; font-size:16px; border:1px solid #cbd5e1; border-radius:10px; color:#475569; background:white; display:inline-flex; align-items:center; justify-content:center; gap:6px; }
+@media(max-width:950px) { .criteriaRow { grid-template-columns:repeat(2,minmax(0,1fr)); } .criterion { padding:16px 12px; } .grade { max-width:72px; min-height:64px; } }
+@media(max-width:540px) { .totalRow { align-items:flex-start; flex-direction:column; gap:12px; } .total { flex:auto; } .actions { width:100%; justify-content:space-between; } .submit { flex:1; min-width:0; } .criterionTitle { font-size:16px; } .criterion { padding:12px 5px; } .grades { gap:3px; } .grade { min-width:32px; } }
