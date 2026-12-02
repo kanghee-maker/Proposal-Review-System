@@ -206,7 +206,7 @@ function ContestEvaluatorDashboardContent() {
     const g = draftGradesMap[proposal.id] || EMPTY_GRADES;
     if (!g.creativity || !g.feasibility || !g.effectiveness || !g.dissemination) {
       if (!silent) {
-        alert(`[${proposal.title}] 4개 항목(창의성·실용성·효과성·전파성) 모두 등급을 선택해 주세요.`);
+        alert(`[${proposal.title}]\n미선택 항목: ${CRITERIA.filter(c => !g[c.key]).map(c => c.label).join(', ')}\n네 항목을 모두 선택해야 제출할 수 있습니다.`);
       }
       return false;
     }
@@ -317,6 +317,12 @@ function ContestEvaluatorDashboardContent() {
 
   const handleBulkSubmit = async () => {
     if (readyToSubmitList.length === 0) return;
+    const missing = proposals.flatMap(p => {
+      const g = draftGradesMap[p.id] || EMPTY_GRADES;
+      const labels = CRITERIA.filter(c => !g[c.key]).map(c => c.label);
+      return labels.length ? [`${p.seq_no}번 ${p.assigned_office}: ${labels.join(', ')}`] : [];
+    });
+    if (missing.length && !window.confirm(`아직 선택하지 않은 심사항목이 있습니다.\n\n${missing.join('\n')}\n\n완료된 ${readyToSubmitList.length}건만 먼저 제출하시겠습니까?\n미완료 발표는 제출되지 않습니다.`)) return;
     setBulkSubmitting(true);
     let successCount = 0;
     for (const prop of readyToSubmitList) {
@@ -525,6 +531,12 @@ function ContestEvaluatorDashboardContent() {
                 </div>
 
                 {/* Far-Right: Total Score & Instant Submit / Reset */}
+                {!allSelected && (
+                  <p role="status" aria-live="polite" className="rounded-xl border-2 border-red-300 bg-red-50 px-4 py-3 text-lg font-bold text-red-800">
+                    미선택: {CRITERIA.filter(c => !g[c.key]).map(c => c.label).join(' · ')}
+                    <span className="block mt-1 text-base">네 항목을 모두 선택해야 채점 제출이 가능합니다. ({selectedCount}/4 선택)</span>
+                  </p>
+                )}
                 <div className={styles.totalRow}>
                   <div className={styles.total}>
                     <span className={styles.totalLabel}>
