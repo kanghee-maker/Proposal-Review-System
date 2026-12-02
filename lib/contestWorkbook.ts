@@ -48,19 +48,19 @@ export function buildContestWorkbook(proposals: Proposal[], scores: CommitteeSco
     ...judges.map(j => r[j.name + ' 총점(100)']), r['제출자 평균(100)'], r['4인 최종평균(100)'], r['순위(4인 제출 완료 기준)']]);
   const ws = XLSX.utils.aoa_to_sheet([['2026년 우수제안발표대회 심사 결과'], [], headers, ...values]);
   const footer = values.length + 6;
-  XLSX.utils.sheet_add_aoa(ws, [['2026년 12월 4일'], ...judges.map(j => ['평가자: ' + j.name + '  (서명)'])], { origin: { r: footer - 1, c: 7 } });
-  XLSX.utils.sheet_add_aoa(ws, [['과천도시공사사장 귀하']], { origin: { r: footer + 3, c: 0 } });
-  ws['!merges'] = [XLSX.utils.decode_range('A1:L1'), ...Array.from({ length: 5 }, (_, i) => ({ s: { r: footer - 1 + i, c: 7 }, e: { r: footer - 1 + i, c: 11 } })),
-    { s: { r: footer + 3, c: 0 }, e: { r: footer + 3, c: 4 } }];
+  XLSX.utils.sheet_add_aoa(ws, [['2026년 12월 4일'], ['평가자:                         (서명)']], { origin: { r: footer - 1, c: 7 } });
+  XLSX.utils.sheet_add_aoa(ws, [['과천도시공사사장 귀하']], { origin: { r: footer, c: 0 } });
+  ws['!merges'] = [XLSX.utils.decode_range('A1:L1'), ...Array.from({ length: 2 }, (_, i) => ({ s: { r: footer - 1 + i, c: 7 }, e: { r: footer - 1 + i, c: 11 } })),
+    { s: { r: footer + 3, c: 0 }, e: { r: footer, c: 4 } }];
   ws['!cols'] = [7, 17, 10, 10, 45, 11, 14, 14, 12, 12, 15, 7].map(wch => ({ wch }));
-  ws['!rows'] = Array.from({ length: footer + 4 }, (_, i) => ({ hpt: i === 0 ? 30 : i === 2 ? 40 : i >= 3 && i < values.length + 3 ? 43 : i >= footer - 1 ? 23 : 12 }));
+  ws['!rows'] = Array.from({ length: footer + 1 }, (_, i) => ({ hpt: i === 0 ? 30 : i === 2 ? 40 : i >= 3 && i < values.length + 3 ? 43 : i >= footer - 1 ? 23 : 12 }));
   ws['!margins'] = { left: 0.25, right: 0.25, top: 0.3, bottom: 0.3, header: 0.1, footer: 0.1 };
   XLSX.utils.book_append_sheet(wb, ws, '종합 집계');
   const detail = XLSX.utils.json_to_sheet(details);
   detail['!cols'] = Object.keys(details[0] || {}).map(k => ({ wch: k.includes('제목') ? 65 : k.includes(' ID') ? 40 : k.includes('의견') ? 35 : 22 }));
   detail['!autofilter'] = { ref: detail['!ref'] || 'A1:A1' };
   XLSX.utils.book_append_sheet(wb, detail, '임원별 채점 상세');
-  wb.Workbook = { Names: [{ Name: '_xlnm.Print_Area', Sheet: 0, Ref: "'종합 집계'!$A$1:$L$" + (footer + 4) }] };
+  wb.Workbook = { Names: [{ Name: '_xlnm.Print_Area', Sheet: 0, Ref: "'종합 집계'!$A$1:$L$" + (footer + 1) }] };
   return wb;
 }
 
