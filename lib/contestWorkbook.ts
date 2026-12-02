@@ -42,15 +42,19 @@ export function buildContestWorkbook(proposals: Proposal[], scores: CommitteeSco
     const signature = XLSX.utils.encode_col(printColumns - 5);
     const ws = XLSX.utils.aoa_to_sheet([[title], [], headers, ...values]);
     const footer = values.length + 6;
-    XLSX.utils.sheet_add_aoa(ws, [['2026년 12월 4일'], ['평가자:                         (서명)']], { origin: { r: footer - 1, c: printColumns - 5 } });
-    XLSX.utils.sheet_add_aoa(ws, [['과천도시공사사장 귀하']], { origin: { r: footer, c: 0 } });
-    ws['!merges'] = ['A1:' + end + '1', signature + footer + ':' + end + footer, signature + (footer + 1) + ':' + end + (footer + 1), 'A' + (footer + 1) + ':' + XLSX.utils.encode_col(printColumns - 6) + (footer + 1)].map(XLSX.utils.decode_range);
+    const signatures = name === '종합 집계'
+      ? [['2026년 12월 4일'], ...judges.map(j => ['평가자: ' + j.name + '  (서명)'])]
+      : [['2026년 12월 4일'], ['평가자:                         (서명)']];
+    const footerEnd = footer + signatures.length - 1;
+    XLSX.utils.sheet_add_aoa(ws, signatures, { origin: { r: footer - 1, c: printColumns - 5 } });
+    XLSX.utils.sheet_add_aoa(ws, [['과천도시공사사장 귀하']], { origin: { r: footerEnd - 1, c: 0 } });
+    ws['!merges'] = ['A1:' + end + '1', ...signatures.map((_, i) => signature + (footer + i) + ':' + end + (footer + i)), 'A' + footerEnd + ':' + XLSX.utils.encode_col(printColumns - 6) + footerEnd].map(XLSX.utils.decode_range);
     ws['!cols'] = widths.map((wch, i) => ({ wch, hidden: i >= printColumns }));
-    ws['!rows'] = Array.from({ length: footer + 1 }, (_, i) => ({ hpt: i === 0 ? 30 : i === 2 ? 40 : i >= 3 && i < values.length + 3 ? 43 : i >= footer - 1 ? 23 : 12 }));
+    ws['!rows'] = Array.from({ length: footerEnd }, (_, i) => ({ hpt: i === 0 ? 30 : i === 2 ? 40 : i >= 3 && i < values.length + 3 ? 43 : i >= footer - 1 ? 23 : 12 }));
     ws['!margins'] = { left: 0.25, right: 0.25, top: 0.3, bottom: 0.3, header: 0.1, footer: 0.1 };
     const index = wb.SheetNames.length;
     XLSX.utils.book_append_sheet(wb, ws, name);
-    printAreas.push({ Name: '_xlnm.Print_Area', Sheet: index, Ref: "'" + name + "'!$A$1:$" + end + "$" + (footer + 1) });
+    printAreas.push({ Name: '_xlnm.Print_Area', Sheet: index, Ref: "'" + name + "'!$A$1:$" + end + "$" + footerEnd });
   };
   const headers = ['발표순서', '처·실·단', '발표자', '직급', '제안제목', '사장 총점', '개발사업본부장 총점', '대행사업본부장 총점', '경영부문장 총점', '제출자 평균', '4인 최종평균(100)', '순위'];
   const values = rows.map((r, i) => [r['발표순서'], r['처·실·단'], r['발표자'], list[i].contest_presenter_rank || '', r['제안 제목'],
