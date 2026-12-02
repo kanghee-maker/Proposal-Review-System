@@ -268,7 +268,7 @@ function AdminContestContent() {
         '실행부서': p.assigned_department || '',
         '제안 제목': p.title,
         '완료 인원': `${submitted.length}/${judges.length}`,
-        '평균 총점 (120점 만점)': avg
+        '평균 총점 (100점 만점)': avg
       };
       judges.forEach(j => {
         const sc = byJudge?.get(j.name);
@@ -379,7 +379,7 @@ function AdminContestContent() {
             <h3 className="font-bold text-sm text-slate-900">각 처(9개) 대표 우수제안 심사 집계표</h3>
           </div>
           <span className="text-xs text-slate-500">
-            등급 기준: <strong>S=30점 · A=25점 · B=20점 · C=15점</strong> (4개 항목 합계 만점 120점)
+            창의성·실용성·효과성: <strong>S=30 · A=25 · B=20 · C=15점</strong> / 전파성: <strong>S=10 · A=8 · B=6 · C=4점</strong> (4개 항목 합계 만점 100점)
           </span>
         </div>
 
@@ -400,7 +400,7 @@ function AdminContestContent() {
                     <th key={j.id} className="px-3 py-3 text-center whitespace-nowrap">{j.name}</th>
                   ))}
                   <th className="px-3 py-3 text-center whitespace-nowrap">진행</th>
-                  <th className="px-3 py-3 text-center whitespace-nowrap">평균(120)</th>
+                  <th className="px-3 py-3 text-center whitespace-nowrap">평균(100)</th>
                   <th className="px-3 py-3 text-center whitespace-nowrap">관리</th>
                 </tr>
               </thead>
@@ -441,7 +441,7 @@ function AdminContestContent() {
                               <span className="inline-flex flex-col items-center">
                                 <strong className="text-indigo-700 font-extrabold">{sc.total_score}점</strong>
                                 <span className="text-[10px] text-slate-500">
-                                  {scoreToContestGrade(sc.creativity) || '-'}·{scoreToContestGrade(sc.feasibility) || '-'}·{scoreToContestGrade(sc.effectiveness) || '-'}·{scoreToContestGrade(sc.dissemination) || '-'}
+                                  {scoreToContestGrade(sc.creativity) || '-'}·{scoreToContestGrade(sc.feasibility) || '-'}·{scoreToContestGrade(sc.effectiveness) || '-'}·{scoreToContestGrade(sc.dissemination, true) || '-'}
                                 </span>
                               </span>
                             ) : (
@@ -517,7 +517,7 @@ function AdminContestContent() {
                         <span className="text-slate-500">({j.dept})</span>
                         {sc ? (
                           <span className="px-2 py-0.5 rounded-full bg-indigo-600 text-white font-bold">
-                            총점 {sc.total_score}점 / 120점
+                            총점 {sc.total_score}점 / 100점
                           </span>
                         ) : (
                           <span className="px-2 py-0.5 rounded-full bg-slate-200 text-slate-600 font-semibold">미제출</span>
@@ -553,7 +553,7 @@ function AdminContestContent() {
                             <strong className="text-indigo-700">{gradeLabel(sc.creativity, sc.creativity_grade)}</strong>
                           </div>
                           <div className="bg-white rounded-lg p-2 border border-slate-200 text-center">
-                            <span className="text-slate-400 block">실현성</span>
+                            <span className="text-slate-400 block">실용성</span>
                             <strong className="text-indigo-700">{gradeLabel(sc.feasibility, sc.feasibility_grade)}</strong>
                           </div>
                           <div className="bg-white rounded-lg p-2 border border-slate-200 text-center">

@@ -52,11 +52,12 @@ export const CONTEST_GRADE_SCORE_MAP: Record<ContestGrade, number> = {
   C: 15
 };
 
-export function contestGradeToScore(grade: ContestGrade): number {
-  return CONTEST_GRADE_SCORE_MAP[grade];
+export function contestGradeToScore(grade: ContestGrade, dissemination = false): number {
+  return dissemination ? ({ S: 10, A: 8, B: 6, C: 4 })[grade] : CONTEST_GRADE_SCORE_MAP[grade];
 }
 
-export function scoreToContestGrade(score?: number | null): ContestGrade | null {
+export function scoreToContestGrade(score?: number | null, dissemination = false): ContestGrade | null {
+  if (dissemination) return score === 10 ? 'S' : score === 8 ? 'A' : score === 6 ? 'B' : score === 4 ? 'C' : null;
   if (score === 30) return 'S';
   if (score === 25) return 'A';
   if (score === 20) return 'B';
@@ -165,6 +166,10 @@ export interface ProposalExtraSheet {
 }
 
 export interface Proposal {
+  contest_presenter_name?: string;
+  contest_presenter_rank?: string;
+  contest_sources?: Proposal[];
+  contest_selected_source_id?: string;
   id: string;
   session_id: string;
   seq_no: number;

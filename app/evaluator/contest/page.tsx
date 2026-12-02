@@ -14,13 +14,14 @@ import {
   scoreToContestGrade
 } from '@/lib/types';
 import GradeCriteria from './GradeCriteria';
+import { selectContestSource } from '@/lib/contestPresentations';
 
 type CriterionKey = 'creativity' | 'feasibility' | 'effectiveness' | 'dissemination';
 type GradeSelection = Record<CriterionKey, ContestGrade | null>;
 
 const CRITERIA: { key: CriterionKey; label: string }[] = [
   { key: 'creativity', label: '창의성' },
-  { key: 'feasibility', label: '실현성' },
+  { key: 'feasibility', label: '실용성' },
   { key: 'effectiveness', label: '효과성' },
   { key: 'dissemination', label: '전파성' }
 ];
@@ -38,7 +39,7 @@ function gradesFromScore(sc?: CommitteeScore): GradeSelection {
     creativity: sc.creativity_grade ?? scoreToContestGrade(sc.creativity),
     feasibility: sc.feasibility_grade ?? scoreToContestGrade(sc.feasibility),
     effectiveness: sc.effectiveness_grade ?? scoreToContestGrade(sc.effectiveness),
-    dissemination: sc.dissemination_grade ?? scoreToContestGrade(sc.dissemination)
+    dissemination: sc.dissemination_grade ?? scoreToContestGrade(sc.dissemination, true)
   };
 }
 
@@ -47,7 +48,7 @@ function calcTotal(g: GradeSelection): number {
     (g.creativity ? contestGradeToScore(g.creativity) : 0) +
     (g.feasibility ? contestGradeToScore(g.feasibility) : 0) +
     (g.effectiveness ? contestGradeToScore(g.effectiveness) : 0) +
-    (g.dissemination ? contestGradeToScore(g.dissemination) : 0)
+    (g.dissemination ? contestGradeToScore(g.dissemination, true) : 0)
   );
 }
 
@@ -204,7 +205,7 @@ function ContestEvaluatorDashboardContent() {
     const g = draftGradesMap[proposal.id] || EMPTY_GRADES;
     if (!g.creativity || !g.feasibility || !g.effectiveness || !g.dissemination) {
       if (!silent) {
-        alert(`[${proposal.title}] 4개 항목(창의성·실현성·효과성·전파성) 모두 등급을 선택해 주세요.`);
+        alert(`[${proposal.title}] 4개 항목(창의성·실용성·효과성·전파성) 모두 등급을 선택해 주세요.`);
       }
       return false;
     }
@@ -220,7 +221,7 @@ function ContestEvaluatorDashboardContent() {
         creativity: contestGradeToScore(g.creativity),
         feasibility: contestGradeToScore(g.feasibility),
         effectiveness: contestGradeToScore(g.effectiveness),
-        dissemination: contestGradeToScore(g.dissemination),
+        dissemination: contestGradeToScore(g.dissemination, true),
         creativity_grade: g.creativity,
         feasibility_grade: g.feasibility,
         effectiveness_grade: g.effectiveness,
@@ -437,7 +438,7 @@ function ContestEvaluatorDashboardContent() {
             return (
               <div
                 key={p.id}
-                className={`rounded-2xl border-2 p-4 sm:p-5 shadow-sm transition flex flex-col lg:flex-row lg:items-center gap-4 ${
+                className={`rounded-2xl border-2 p-4 sm:p-5 shadow-sm transition flex flex-col gap-4 ${
                   isSubmitted && !isDirty
                     ? 'bg-indigo-50/35 border-indigo-300'
                     : isDirty
@@ -446,7 +447,7 @@ function ContestEvaluatorDashboardContent() {
                 }`}
               >
                 {/* Left: Office Badge & Proposal Title */}
-                <div className="lg:w-[29%] min-w-0 space-y-1.5">
+                <div className="min-w-0 space-y-1.5">
                   <div className="flex flex-wrap items-center gap-1.5 text-xs">
                     <span className="font-mono font-bold text-slate-500 bg-slate-100 px-2 py-0.5 rounded">
                       #{p.seq_no}
@@ -470,6 +471,7 @@ function ContestEvaluatorDashboardContent() {
                     <h3 className="text-base font-extrabold text-slate-900 leading-snug break-words">
                       {p.title}
                     </h3>
+                    {p.contest_presenter_name && <p className="w-full text-sm text-slate-600">발표자: {p.contest_presenter_rank} {p.contest_presenter_name}</p>}
                     <button
                       type="button"
                       onClick={() => setDetailModalProposal(p)}
@@ -482,23 +484,24 @@ function ContestEvaluatorDashboardContent() {
                 </div>
 
                 {/* Middle-Right: 4 Criteria Inline S / A / B / C Selectors */}
-                <div className="flex-1 grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <div className="w-full flex gap-3 overflow-x-auto pb-2">
                   {CRITERIA.map((crit) => {
                     const currentGrade = g[crit.key];
                     return (
                       <div
                         key={crit.key}
-                        className={`flex items-center justify-between gap-2 px-3 py-2 rounded-xl border ${
+                        className={`min-w-[210px] flex-1 flex flex-col items-center justify-between gap-3 px-3 py-3 rounded-xl border-2 ${
                           currentGrade
                             ? 'bg-white border-indigo-200 shadow-2xs'
                             : 'bg-slate-50 border-slate-200'
                         }`}
                       >
                         <span className="text-xs font-extrabold text-slate-800 whitespace-nowrap">
-                          {crit.label}
+                          {crit.label} ({crit.key === 'dissemination' ? 10 : 30}점)
                         </span>
                         <div className="flex items-center gap-1">
-                          {CONTEST_GRADE_OPTIONS.map((opt) => {
+                          {CONTEST_GRADE_OPTIONS.map((base) => {
+                            const opt = { ...base, score: contestGradeToScore(base.grade, crit.key === 'dissemination') };
                             const active = currentGrade === opt.grade;
                             return (
                               <button
@@ -507,14 +510,14 @@ function ContestEvaluatorDashboardContent() {
                                 disabled={isBusy}
                                 onClick={() => handleSelectGrade(p.id, crit.key, opt.grade)}
                                 title={`${crit.label} ${opt.grade}등급 (${opt.score}점)`}
-                                className={`w-9 h-9 rounded-lg border text-xs font-extrabold transition flex flex-col items-center justify-center leading-none ${
+                                className={`w-11 h-12 rounded-lg border-2 text-sm font-extrabold transition flex flex-col items-center justify-center leading-none ${
                                   active
                                     ? 'bg-indigo-600 border-indigo-700 text-white shadow-sm scale-[1.04]'
                                     : 'bg-white border-slate-200 text-slate-600 hover:border-indigo-400 hover:bg-indigo-50 hover:text-indigo-700'
                                 }`}
                               >
-                                <span className="text-[13px]">{opt.grade}</span>
-                                <span className={`text-[9px] mt-0.5 font-semibold ${active ? 'text-indigo-100' : 'text-slate-400'}`}>
+                                <span className="text-base">{opt.grade}</span>
+                                <span className={`text-xs mt-1 font-semibold ${active ? 'text-indigo-100' : 'text-slate-400'}`}>
                                   {opt.score}
                                 </span>
                               </button>
@@ -527,7 +530,7 @@ function ContestEvaluatorDashboardContent() {
                 </div>
 
                 {/* Far-Right: Total Score & Instant Submit / Reset */}
-                <div className="lg:w-36 shrink-0 flex flex-row lg:flex-col items-center justify-between lg:justify-center gap-2 pt-2 lg:pt-0 border-t lg:border-t-0 lg:border-l border-slate-200/80 lg:pl-4">
+                <div className="shrink-0 flex flex-row items-center justify-between gap-2 pt-3 border-t border-slate-200/80">
                   <div className="text-left lg:text-center">
                     <span className="text-[11px] text-slate-400 font-semibold block">
                       최종 총점 ({selectedCount}/4)
@@ -536,7 +539,7 @@ function ContestEvaluatorDashboardContent() {
                       <strong className={`text-2xl font-extrabold ${allSelected ? 'text-indigo-700' : 'text-slate-400'}`}>
                         {totalScore}
                       </strong>
-                      <span className="text-xs font-bold text-slate-400">/ 120</span>
+                      <span className="text-xs font-bold text-slate-400">/ 100</span>
                     </div>
                   </div>
 
@@ -661,6 +664,22 @@ function ContestEvaluatorDashboardContent() {
 
             {/* Modal Body (Read-only details) */}
             <div className="p-5 sm:p-6 overflow-y-auto space-y-4 text-xs flex-1">
+              {detailModalProposal.contest_sources && (
+                <div className="rounded-xl border border-indigo-200 bg-indigo-50 p-4 space-y-3">
+                  <p className="text-sm font-bold">발표자: {detailModalProposal.contest_presenter_rank} {detailModalProposal.contest_presenter_name}</p>
+                  <p>연결된 원본 제안 · 제안자와 발표자는 다를 수 있습니다.</p>
+                  <div className="flex flex-wrap gap-2">
+                    {detailModalProposal.contest_sources.map(source => (
+                      <button type="button" key={source.id}
+                        onClick={() => setDetailModalProposal(selectContestSource(detailModalProposal, source))}
+                        aria-pressed={detailModalProposal.contest_selected_source_id === source.id}
+                        className={`rounded-lg border px-3 py-2 text-left ${detailModalProposal.contest_selected_source_id === source.id ? 'bg-indigo-700 text-white' : 'bg-white text-indigo-800'}`}>
+                        게시판 #{source.board_no} · {source.title} (제안자: {source.proposer_name})
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
               {/* 메타 정보 */}
               <div className="bg-slate-50 rounded-xl p-3.5 border border-slate-200/80 grid sm:grid-cols-3 gap-3">
                 <div>
@@ -830,7 +849,7 @@ function ContestEvaluatorDashboardContent() {
                           <span className="font-medium text-slate-800 truncate">{att.name}</span>
                         </div>
                         <a
-                          href={att.static_url || `/api/proposals/attachments?attachment_id=${encodeURIComponent(att.id)}`}
+                          href={att.static_url || `/api/proposals/attachments?id=${encodeURIComponent(att.id)}&download=1`}
                           download={att.name}
                           className="px-3 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 font-semibold inline-flex items-center gap-1 shrink-0 transition"
                         >

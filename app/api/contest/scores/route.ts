@@ -48,18 +48,19 @@ export async function GET(req: Request) {
 function resolveField(
   rawScore: unknown,
   rawGrade: unknown,
-  isDraft: boolean
+  isDraft: boolean,
+  dissemination = false
 ): { score: number; grade: ContestGrade | null } | null {
   if (rawGrade === 'S' || rawGrade === 'A' || rawGrade === 'B' || rawGrade === 'C') {
-    return { score: contestGradeToScore(rawGrade), grade: rawGrade };
+    return { score: contestGradeToScore(rawGrade, dissemination), grade: rawGrade };
   }
   if (rawScore === null || rawScore === undefined || rawScore === '' || Number(rawScore) === 0) {
     if (isDraft) return { score: 0, grade: null };
     return null;
   }
   const num = Number(rawScore);
-  if (!VALID_CONTEST_SCORES.has(num)) return null;
-  return { score: num, grade: scoreToContestGrade(num) };
+  if (!(dissemination ? new Set([10, 8, 6, 4]) : VALID_CONTEST_SCORES).has(num)) return null;
+  return { score: num, grade: scoreToContestGrade(num, dissemination) };
 }
 
 function toContestScore(
@@ -72,7 +73,7 @@ function toContestScore(
   const c = resolveField(input.creativity, input.creativity_grade, isDraft);
   const f = resolveField(input.feasibility, input.feasibility_grade, isDraft);
   const e = resolveField(input.effectiveness, input.effectiveness_grade, isDraft);
-  const d = resolveField(input.dissemination, input.dissemination_grade, isDraft);
+  const d = resolveField(input.dissemination, input.dissemination_grade, isDraft, true);
   if (!c || !f || !e || !d) return null;
 
   return {
@@ -155,7 +156,7 @@ export async function POST(req: Request) {
     const isDraft = body.is_draft === true;
     const score = toContestScore(body, judge, proposalId, sessionId, isDraft);
     if (!score) {
-      return failure('4개 평가 항목 모두 S(30점), A(25점), B(20점), C(15점) 중 하나의 등급을 선택해 주세요.', 400);
+      return failure('4개 항목의 등급을 모두 선택해 주세요. 창의성·실용성·효과성은 30/25/20/15점, 전파성은 10/8/6/4점입니다.', 400);
     }
 
     await saveContestScoresAsync([score]);

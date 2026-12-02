@@ -3,6 +3,7 @@ import { accessDenied, getAccess } from '@/lib/accessSession';
 import {
   assignContestProposalFromSourceAsync,
   ensureContestSessionAsync,
+  getDefaultContestCriteria,
   getProposalsAsync,
   getSessionsAsync,
   updateProposalAsync
@@ -21,7 +22,7 @@ export async function GET() {
     const ensured = await ensureContestSessionAsync();
     const sessions = (await getSessionsAsync()).filter(s => s.stage === 'CONTEST');
     const list = sessions.length > 0 ? sessions : [ensured];
-    return NextResponse.json(list, { headers: noStore });
+    return NextResponse.json(list.map(s => ({ ...s, criteria: getDefaultContestCriteria() })), { headers: noStore });
   } catch (error) {
     console.error('Contest session load failed:', error);
     return NextResponse.json(

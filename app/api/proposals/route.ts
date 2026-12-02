@@ -2,6 +2,7 @@ import { getProposalTransfers, saveProposalTransfer } from '@/lib/proposalTransf
 import { NextResponse } from 'next/server';
 import { attachStage0Reviews, getProposalsAsync, getSessionsAsync, updateProposalAsync } from '@/lib/store';
 import { accessDenied, getAccess } from '@/lib/accessSession';
+import { attachContestPresentations } from '@/lib/contestPresentations';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -39,6 +40,10 @@ export async function GET(req: Request) {
       return !proposalId || p.id === proposalId;
     }).map(p => ({ ...p, ...transfers[p.id] }));
     list = await attachStage0Reviews(visible, sessions);
+    if (visible.some(p => contestSessions.has(p.session_id))) {
+      const originals = await attachStage0Reviews(await getProposalsAsync('session-1793120018279'), sessions);
+      list = attachContestPresentations(list, originals, sessions);
+    }
   } catch {
     return NextResponse.json({ success: false, error: '제안과 연결된 평가 자료를 불러오지 못했습니다. 다시 시도해 주세요.' }, { status: 503 });
   }

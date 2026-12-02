@@ -178,7 +178,7 @@ export function getDefaultContestCriteria(): EvaluationCriteria[] {
     {
       id: 'contest-feasibility',
       key: 'feasibility',
-      label: '실현성 (S:30 / A:25 / B:20 / C:15)',
+      label: '실용성 (S:30 / A:25 / B:20 / C:15)',
       type: 'RADIO',
       options: ['S', 'A', 'B', 'C'],
       required: true,
@@ -198,7 +198,7 @@ export function getDefaultContestCriteria(): EvaluationCriteria[] {
     {
       id: 'contest-dissemination',
       key: 'dissemination',
-      label: '전파성 (S:30 / A:25 / B:20 / C:15)',
+      label: '전파성 (S:10 / A:8 / B:6 / C:4)',
       type: 'RADIO',
       options: ['S', 'A', 'B', 'C'],
       required: true,
