@@ -43,8 +43,8 @@ export function buildContestWorkbook(proposals: Proposal[], scores: CommitteeSco
     const ws = XLSX.utils.aoa_to_sheet([[title], [], headers, ...values]);
     const footer = values.length + 6;
     const signatures = name === '종합 집계'
-      ? [['2026년 12월 4일'], ...judges.map(j => ['평가자: ' + j.name + '  (서명)'])]
-      : [['2026년 12월 4일'], ['평가자:                         (서명)']];
+      ? [['2026년 12월 3일(목)'], ...judges.map(j => ['평가자: ' + j.name + '  (서명)'])]
+      : [['2026년 12월 3일(목)'], ['평가자:                         (서명)']];
     const footerEnd = footer + signatures.length - 1;
     XLSX.utils.sheet_add_aoa(ws, signatures, { origin: { r: footer - 1, c: printColumns - 5 } });
     XLSX.utils.sheet_add_aoa(ws, [['과천도시공사사장 귀하']], { origin: { r: footerEnd - 1, c: 0 } });
