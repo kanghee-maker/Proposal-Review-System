@@ -77,6 +77,8 @@ function ContestEvaluatorDashboardContent() {
   const [savingId, setSavingId] = useState<string>('');
   const [bulkSubmitting, setBulkSubmitting] = useState<boolean>(false);
   const [toastMsg, setToastMsg] = useState<string>('');
+  const [submitError, setSubmitError] = useState('');
+  const lastSubmitError = React.useRef('');
   const [detailModalProposal, setDetailModalProposal] = useState<Proposal | null>(null);
 
   useEffect(() => {
@@ -202,6 +204,8 @@ function ContestEvaluatorDashboardContent() {
   };
 
   const submitSingleProposal = async (proposal: Proposal, silent = false): Promise<boolean> => {
+    lastSubmitError.current = '';
+    setSubmitError('');
     if (!selectedSessionId || !judgeName) return false;
     const g = draftGradesMap[proposal.id] || EMPTY_GRADES;
     if (!g.creativity || !g.feasibility || !g.effectiveness || !g.dissemination) {
@@ -248,11 +252,18 @@ function ContestEvaluatorDashboardContent() {
         }
         return true;
       } else {
-        if (!silent) alert(data.error || '채점 저장에 실패했습니다.');
+        const message = [401, 403, 409].includes(res.status)
+          ? `${data.error || '로그인 정보를 확인해 주세요.'} 새 탭에서 ${judgeName} 계정으로 다시 로그인한 뒤 이 화면으로 돌아와 제출해 주세요. 이 화면은 새로고침하지 마세요.`
+          : (data.error || '채점 저장에 실패했습니다. 입력 내용은 유지됩니다.');
+        lastSubmitError.current = message;
+        setSubmitError(message);
+        if (!silent) alert(message);
         return false;
       }
     } catch {
-      if (!silent) alert('서버 통신 중 오류가 발생했습니다.');
+      lastSubmitError.current = '서버 통신 중 오류가 발생했습니다. 입력 내용은 유지됩니다. 다시 제출해 주세요.';
+      setSubmitError(lastSubmitError.current);
+      if (!silent) alert(lastSubmitError.current);
       return false;
     } finally {
       setSavingId('');
@@ -325,11 +336,18 @@ function ContestEvaluatorDashboardContent() {
     if (missing.length && !window.confirm(`아직 선택하지 않은 심사항목이 있습니다.\n\n${missing.join('\n')}\n\n완료된 ${readyToSubmitList.length}건만 먼저 제출하시겠습니까?\n미완료 발표는 제출되지 않습니다.`)) return;
     setBulkSubmitting(true);
     let successCount = 0;
+    let failureMessage = '';
     for (const prop of readyToSubmitList) {
       const ok = await submitSingleProposal(prop, true);
       if (ok) successCount++;
+      else { failureMessage = lastSubmitError.current || '채점 저장을 확인하지 못했습니다.'; break; }
     }
     setBulkSubmitting(false);
+    if (failureMessage) {
+      const message = `${readyToSubmitList.length}건 중 ${successCount}건 저장 완료. 나머지는 제출되지 않았거나 저장 확인이 필요합니다.\n${failureMessage}`;
+      setSubmitError(message);
+      alert(message);
+    }
     if (successCount > 0) {
       showToast(`총 ${successCount}건의 채점이 일괄 저장되었습니다!`);
     }
@@ -337,6 +355,7 @@ function ContestEvaluatorDashboardContent() {
 
   return (
     <div className="space-y-5">
+      {submitError && <div role="alert" className="sticky top-20 z-40 rounded-xl border-2 border-red-400 bg-red-50 p-5 text-lg font-bold text-red-900 whitespace-pre-wrap">{submitError}</div>}
       {/* Toast */}
       {toastMsg && (
         <div className="fixed bottom-6 right-6 z-50 bg-indigo-950 text-white text-lg font-bold px-4 py-3 rounded-xl shadow-xl border border-indigo-700 flex items-center gap-2">

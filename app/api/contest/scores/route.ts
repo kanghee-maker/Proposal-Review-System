@@ -106,6 +106,9 @@ export async function POST(req: Request) {
   }
   try {
     const body = await req.json();
+    if (access.role === 'contest_judge' && typeof body.judge_name === 'string' && body.judge_name !== access.judge) {
+      return failure('화면의 심사위원과 현재 로그인 계정이 다릅니다. 해당 심사위원으로 다시 로그인해 주세요.', 409);
+    }
     const { proposal_id: proposalId, session_id: sessionId } = body;
     if (typeof proposalId !== 'string' || typeof sessionId !== 'string') {
       return failure('심사 회차와 제안 정보를 확인해 주세요.', 400);
