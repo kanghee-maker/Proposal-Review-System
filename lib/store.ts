@@ -1147,8 +1147,7 @@ export function getEvaluations(sessionId?: string): Evaluation[] {
 }
 
 export async function saveEvaluationAsync(evaluation: Evaluation): Promise<void> {
-  try {
-    await supabase.from('evaluations').upsert({
+    const saved = await supabase.from('evaluations').upsert({
       id: evaluation.id,
       proposal_id: evaluation.proposal_id,
       session_id: evaluation.session_id,
@@ -1158,12 +1157,13 @@ export async function saveEvaluationAsync(evaluation: Evaluation): Promise<void>
       is_submitted: evaluation.is_submitted,
       submitted_at: evaluation.submitted_at,
       updated_at: evaluation.updated_at
-    });
+    }).select('id');
+    if (saved.error || saved.data?.length !== 1) throw saved.error ?? new Error('부서평가 저장을 확인하지 못했습니다.');
     // 제안 상태 업데이트
-    await supabase.from('proposals').update({
+    const updated = await supabase.from('proposals').update({
       status: evaluation.is_submitted ? '평가완료' : '평가작성중'
-    }).eq('id', evaluation.proposal_id);
-  } catch (err) {}
+    }).eq('id', evaluation.proposal_id).eq('session_id', evaluation.session_id).select('id');
+    if (updated.error || updated.data?.length !== 1) throw updated.error ?? new Error('부서평가 제출 상태를 확인하지 못했습니다.');
   saveEvaluation(evaluation);
 }
 

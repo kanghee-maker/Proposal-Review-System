@@ -1,6 +1,7 @@
 import { accessDenied, getAccess } from '@/lib/accessSession';
 import { reportProposals, reportSessions } from '@/lib/resultReportData';
 import { getStage0ReviewLinks } from '@/lib/stage0ReviewLinks';
+import { isAssignedDepartment } from '@/lib/reviewAccess';
 import fs from 'fs';
 import path from 'path';
 import { NextResponse } from 'next/server';
@@ -25,6 +26,12 @@ export async function GET(req: Request) {
       return NextResponse.json({ success: false, error: 'Attachment ID is required' }, { status: 400 });
     }
 
+    if (access.role === 'department') {
+      const [proposals, sessions] = await Promise.all([reportProposals(), reportSessions()]);
+      if (!proposals.some(p => isAssignedDepartment(p, access.department) &&
+          sessions.some(s => s.id === p.session_id && (!s.stage || s.stage === 'STAGE_0')) &&
+          p.attachments?.some(a => a.id === id))) return accessDenied(access);
+    }
     if (access.role === 'judge') {
       const [proposals, sessions] = await Promise.all([reportProposals(), reportSessions()]);
       const allowedIds = new Set<string>();

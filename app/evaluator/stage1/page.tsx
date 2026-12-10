@@ -9,6 +9,7 @@ import { Award, CheckCircle2, Clock, ChevronRight, Layers, Building2 } from 'luc
 import { Proposal, EvaluationSession, CommitteeScore, DEFAULT_STAGE1_JUDGES } from '@/lib/types';
 import { removeLocalScore } from '@/lib/stage1LocalScores';
 import AdoptionCriteria from './AdoptionCriteria';
+import { canReviewSession, sortReviewSessions } from '@/lib/reviewAccess';
 
 function Stage1EvaluatorDashboardContent() {
   const recording = useRecordingMode();
@@ -31,7 +32,7 @@ function Stage1EvaluatorDashboardContent() {
       })
       .then((sessionList: EvaluationSession[]) => {
         const stage1Sessions = Array.isArray(sessionList)
-          ? sessionList.filter(s => s.stage === 'STAGE_1')
+          ? sortReviewSessions(sessionList.filter(s => s.stage === 'STAGE_1'))
           : [];
         setSessions(stage1Sessions);
 
@@ -49,8 +50,9 @@ function Stage1EvaluatorDashboardContent() {
           initialId = localStorage.getItem('gcuc_active_stage1_session_id') || '';
         }
 
-        if (!initialId || !stage1Sessions.some(s => s.id === initialId)) {
-          initialId = stage1Sessions[0]?.id || '';
+        if (!initialId || !stage1Sessions.some(s => s.id === initialId) ||
+            (!urlSessionId && !canReviewSession(stage1Sessions.find(s => s.id === initialId)))) {
+          initialId = stage1Sessions.find(canReviewSession)?.id || stage1Sessions[0]?.id || '';
         }
 
         setSelectedSessionId(initialId);
@@ -130,7 +132,7 @@ function Stage1EvaluatorDashboardContent() {
 
   const handleCancelSubmission = async (proposalId: string) => {
     if (recording) { alert("시연용 동작입니다. 실제 점수와 제출 기록은 변경되지 않습니다. 상세 화면에서 입력 과정을 시연할 수 있습니다."); return; }
-    if (!selectedSessionId || !proposalId) return;
+    if (!selectedSessionId || !proposalId || proposals.find(p => p.id === proposalId)?.review_read_only) return;
     if (!window.confirm('제출 완료 상태를 취소하고 임시저장(작성중) 상태로 되돌리시겠습니까?\n(입력하신 점수와 의견은 그대로 유지됩니다.)')) {
       return;
     }
@@ -168,7 +170,7 @@ function Stage1EvaluatorDashboardContent() {
 
   const handleResetScore = async (proposalId: string) => {
     if (recording) { alert("시연용 동작입니다. 실제 점수와 제출 기록은 변경되지 않습니다. 상세 화면에서 입력 과정을 시연할 수 있습니다."); return; }
-    if (!selectedSessionId || !proposalId) return;
+    if (!selectedSessionId || !proposalId || proposals.find(p => p.id === proposalId)?.review_read_only) return;
     if (!window.confirm('해당 제안에 입력하신 채점 점수와 검토 의견을 모두 삭제하고 최초 상태(미채점)로 초기화하시겠습니까?')) {
       return;
     }
@@ -236,7 +238,7 @@ function Stage1EvaluatorDashboardContent() {
               >
                 {sessions.map(s => (
                   <option key={s.id} value={s.id}>
-                    [{s.year}년] {s.title}
+                    [{s.year}년] {s.title}{canReviewSession(s) ? '' : ' (조회 전용)'}
                   </option>
                 ))}
               </select>
@@ -360,7 +362,7 @@ function Stage1EvaluatorDashboardContent() {
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2 flex-shrink-0 self-end md:self-center">
-                  {isCompleted && (
+                  {isCompleted && !p.review_read_only && (
                     <button
                       type="button"
                       disabled={unsubmittingId === p.id || resettingId === p.id}
@@ -370,7 +372,7 @@ function Stage1EvaluatorDashboardContent() {
                       {unsubmittingId === p.id ? '취소 중...' : '제출 취소'}
                     </button>
                   )}
-                  {(isCompleted || isDraft) && (
+                  {(isCompleted || isDraft) && !p.review_read_only && (
                     <button
                       type="button"
                       disabled={unsubmittingId === p.id || resettingId === p.id}
@@ -391,7 +393,9 @@ function Stage1EvaluatorDashboardContent() {
                     }`}
                   >
                     <span>
-                      {isCompleted
+                      {p.review_read_only
+                        ? '1차 채점내용 조회'
+                        : isCompleted
                         ? '1차 채점내용 수정'
                         : isDraft
                           ? '임시저장 이어서 채점'

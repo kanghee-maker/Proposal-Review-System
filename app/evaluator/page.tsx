@@ -6,6 +6,7 @@ import { useSearchParams } from 'next/navigation';
 import { Building2, CheckCircle2, Clock, AlertCircle, ChevronRight, FileText, Check } from 'lucide-react';
 import { Proposal, Evaluation, EvaluationSession } from '@/lib/types';
 import { Layers } from 'lucide-react';
+import { canReviewSession, sortReviewSessions } from '@/lib/reviewAccess';
 
 function EvaluatorDashboardContent() {
   const searchParams = useSearchParams();
@@ -22,7 +23,7 @@ function EvaluatorDashboardContent() {
       .then(res => res.json())
       .then((sessionList: EvaluationSession[]) => {
         const stage0Sessions = Array.isArray(sessionList)
-          ? sessionList.filter(s => !s.stage || s.stage === 'STAGE_0')
+          ? sortReviewSessions(sessionList.filter(s => !s.stage || s.stage === 'STAGE_0'))
           : [];
         setSessions(stage0Sessions);
 
@@ -41,8 +42,9 @@ function EvaluatorDashboardContent() {
           initialId = localStorage.getItem('gcuc_active_session_id') || '';
         }
 
-        if (!initialId || !stage0Sessions.some(s => s.id === initialId)) {
-          initialId = stage0Sessions[0]?.id || '';
+        if (!initialId || !stage0Sessions.some(s => s.id === initialId) ||
+            (!urlSessionId && !canReviewSession(stage0Sessions.find(s => s.id === initialId)))) {
+          initialId = stage0Sessions.find(canReviewSession)?.id || stage0Sessions[0]?.id || '';
         }
 
         setSelectedSessionId(initialId);
@@ -123,7 +125,7 @@ function EvaluatorDashboardContent() {
               >
                 {sessions.map(s => (
                   <option key={s.id} value={s.id}>
-                    [{s.year}년] {s.title}
+                    [{s.year}년] {s.title}{canReviewSession(s) ? '' : ' (조회 전용)'}
                   </option>
                 ))}
               </select>
@@ -241,7 +243,7 @@ function EvaluatorDashboardContent() {
                         : 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-emerald-600/20'
                     }`}
                   >
-                    <span>{isCompleted ? '평가내용 수정' : '부서 평가(0차 평가) 작성'}</span>
+                    <span>{p.review_read_only ? '평가내용 조회' : isCompleted ? '평가내용 수정' : '부서 평가(0차 평가) 작성'}</span>
                     <ChevronRight className="w-4 h-4" />
                   </Link>
                 </div>

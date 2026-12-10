@@ -166,6 +166,7 @@ export interface ProposalExtraSheet {
 }
 
 export interface Proposal {
+  review_read_only?: boolean; // 조회 응답에서 계산하며 원본 DB에는 저장하지 않음
   contest_presenter_name?: string;
   contest_presenter_rank?: string;
   contest_sources?: Proposal[];

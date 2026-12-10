@@ -15,9 +15,10 @@ function EvaluateProposalContent() {
   const params = useParams();
   const searchParams = useSearchParams();
   const proposalId = params.id as string;
-  const isReadOnly = searchParams.get('readonly') === '1';
+  const adminPreview = searchParams.get('readonly') === '1';
 
   const [proposal, setProposal] = useState<Proposal | null>(null);
+  const isReadOnly = adminPreview || Boolean(proposal?.review_read_only && !recording);
   const [evaluation, setEvaluation] = useState<Evaluation | null>(null);
   const [departments, setDepartments] = useState<Department[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
@@ -105,6 +106,8 @@ function EvaluateProposalContent() {
           setSaveToast('임시저장 완료되었습니다.');
           setTimeout(() => setSaveToast(''), 2500);
         }
+      } else {
+        alert(data.error || '평가가 저장되지 않았습니다. 입력 내용을 확인한 뒤 다시 시도해 주세요.');
       }
     } catch (err) {
       console.error(err);
@@ -196,7 +199,7 @@ function EvaluateProposalContent() {
     return (
       <div className="bg-white rounded-2xl p-8 text-center border border-slate-200">
         <p className="text-sm text-slate-600 mb-4">해당 제안을 찾을 수 없습니다.</p>
-        <Link href={isReadOnly ? `/admin/proposals?session_id=${encodeURIComponent('')}` : '/evaluator'} className="text-xs text-sky-600 font-semibold underline">
+        <Link href={adminPreview ? `/admin/proposals?session_id=${encodeURIComponent('')}` : '/evaluator'} className="text-xs text-sky-600 font-semibold underline">
           목록으로 돌아가기
         </Link>
       </div>
@@ -208,17 +211,17 @@ function EvaluateProposalContent() {
       {/* Top Bar */}
       <div className="flex flex-wrap items-center justify-between gap-2">
         <Link
-          href={isReadOnly ? `/admin/proposals?session_id=${encodeURIComponent(proposal.session_id || '')}` : '/evaluator'}
+          href={adminPreview ? `/admin/proposals?session_id=${encodeURIComponent(proposal.session_id || '')}` : '/evaluator'}
           className="inline-flex items-center gap-1.5 text-xs text-slate-600 hover:text-slate-900 bg-white border border-slate-200 px-3.5 py-2 rounded-xl transition shadow-sm font-semibold"
         >
           <ArrowLeft className="w-4 h-4" />
-          <span>{isReadOnly ? '관리자 제안 목록/배정으로 돌아가기' : '담당 제안 목록으로 돌아가기'}</span>
+          <span>{adminPreview ? '관리자 제안 목록/배정으로 돌아가기' : '담당 제안 목록으로 돌아가기'}</span>
         </Link>
 
         {isReadOnly && (
           <div className="inline-flex items-center gap-1.5 text-xs text-sky-800 bg-sky-50 border border-sky-200 px-3.5 py-2 rounded-xl font-bold shadow-xs">
             <Eye className="w-4 h-4 text-sky-600" />
-            <span>관리자 조회 전용 모드 (평가자 화면 미리보기 — 항목 수정 불가)</span>
+            <span>{adminPreview ? '관리자 조회 전용 모드' : '마감된 회차 · 조회 전용'}</span>
           </div>
         )}
 
@@ -316,7 +319,7 @@ function EvaluateProposalContent() {
                     <button
                       type="button"
                       onClick={handleCancelTransfer}
-                      disabled={transferSaving}
+                      disabled={transferSaving || isReadOnly}
                       className="text-[14px] text-red-600 hover:text-red-700 underline font-medium"
                     >
                       {transferSaving ? '취소 처리 중...' : '변경 요청 취소'}
@@ -367,7 +370,7 @@ function EvaluateProposalContent() {
                   </button>
                   <button
                     type="submit"
-                    disabled={transferSaving}
+                    disabled={transferSaving || isReadOnly}
                     className="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-white font-bold text-[15px] shadow-sm transition disabled:opacity-50"
                   >
                     {transferSaving ? '요청 제출 중...' : '변경 요청 제출'}
@@ -649,7 +652,7 @@ function EvaluateProposalContent() {
               <button
                 type="button"
                 onClick={() => handleSave(false)}
-                disabled={submitting}
+                disabled={submitting || isReadOnly}
                 className="flex-1 py-3 px-4 rounded-xl border border-slate-200 hover:bg-slate-100 text-slate-700 font-semibold transition flex items-center justify-center gap-1.5"
               >
                 <Save className="w-4 h-4" />
@@ -659,7 +662,7 @@ function EvaluateProposalContent() {
               <button
                 type="button"
                 onClick={() => handleSave(true)}
-                disabled={submitting}
+                disabled={submitting || isReadOnly}
                 className="flex-1 py-3 px-4 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold transition shadow-lg shadow-emerald-600/25 flex items-center justify-center gap-1.5"
               >
                 <Send className="w-4 h-4" />

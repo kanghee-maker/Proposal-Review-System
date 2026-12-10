@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { Shield, Users, CheckCircle, Award, ChevronRight, KeyRound, Lock, AlertCircle, X, Check, Building2, ExternalLink, ArrowRight, Sparkles } from 'lucide-react';
 import { Department, DEFAULT_STAGE1_JUDGES, DEFAULT_CONTEST_JUDGES } from '@/lib/types';
+import ReviewRoadmap from './ReviewRoadmap';
 
 export default function Home() {
   const router = useRouter();
@@ -94,7 +95,7 @@ export default function Home() {
     }
   };
 
-  // 2. 종료된 0차 평가를 원본 변경 없이 녹화하는 관리자 인증
+  // 2. 추가제안 부서평가 로그인
   const handleEvaluatorCheck = (e: React.FormEvent) => {
     e.preventDefault();
     setDeptPassword('');
@@ -114,7 +115,7 @@ export default function Home() {
     setDeptError('');
 
     try {
-      const res = await fetch('/api/auth/recording', {
+      const res = await fetch('/api/auth/department', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -134,6 +135,7 @@ export default function Home() {
         if (typeof window !== 'undefined') {
           localStorage.setItem('gcuc_user_role', 'EVALUATOR');
           localStorage.setItem('gcuc_evaluator_stage', 'STAGE_0');
+          localStorage.removeItem('gcuc_admin_auth');
           localStorage.setItem('gcuc_dept_name', selectedDept);
           localStorage.setItem(`gcuc_dept_auth_${selectedDept}`, 'true');
           localStorage.setItem('gcuc_user_name', name);
@@ -172,7 +174,7 @@ export default function Home() {
     setStage1Error('');
 
     try {
-      const res = await fetch('/api/auth/recording', {
+      const res = await fetch('/api/auth/department', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -305,83 +307,26 @@ export default function Home() {
               </p>
             </div>
           </div>
-          <div className="text-xs font-bold text-amber-800 bg-amber-50 px-3.5 py-1.5 rounded-full border border-amber-300 hidden sm:flex items-center gap-1.5 shadow-xs">
-            <Award className="w-3.5 h-3.5 text-amber-600" />
-            <span>2026년도 1차 제안심사 완료</span>
-          </div>
+
         </div>
       </header>
 
       {/* 3. Main Content (Clean White Background) */}
       <main className="max-w-6xl mx-auto w-full px-4 sm:px-6 py-8 sm:py-12 flex-1 flex flex-col justify-center">
         <div className="text-center mb-8">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-50 border border-amber-300 text-amber-800 text-xs font-bold mb-3 shadow-sm">
-            <Award className="w-4 h-4 text-amber-600" />
-            2026년도 1차 제안심사 완료
-          </div>
+
           <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 mb-3 text-balance">
             과천도시공사 <span className="text-[#1768d5]">제안 평가 시스템</span>
           </h2>
           <p className="text-slate-600 text-sm sm:text-base max-w-3xl mx-auto leading-7 font-medium text-balance">
-            공사 임직원이 제출한 혁신 제안에 대해 각 부서의 타당성 평가 및 제안심사위원회 1차 심사를 신속히 수행하고, 전체 평가 현황을 체계적으로 총괄 관리합니다.
+            제안 검토와 심사, 결과 관리를 한곳에서 진행합니다.
           </p>
           <p className="text-slate-600 text-xs sm:text-sm mt-2 font-medium">
             제안평가 시스템 관련 문의 사항이 있으실 경우 관리자<strong className="text-orange-600 font-bold">(총무행정부 우세림) - 1192(내선번호)</strong>에게 문의해 주시면 됩니다.
           </p>
         </div>
 
-        {/* 제안 심사 프로세스 2단계 로드맵 안내 */}
-        <div className="max-w-5xl mx-auto w-full mb-8 bg-gradient-to-r from-amber-50/70 via-white to-orange-50/60 rounded-2xl border border-amber-200/80 p-4 sm:p-5 shadow-sm">
-          <div className="flex flex-col items-start gap-2 mb-4">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="shrink-0 whitespace-nowrap px-2.5 py-0.5 rounded-full bg-amber-600 text-white text-[14px] font-bold">심사 로드맵</span>
-              <span className="text-xs sm:text-sm font-bold text-slate-900">2026 과천도시공사 혁신 제안 심사 절차</span>
-            </div>
-            <span className="text-[15px] leading-relaxed text-slate-500">
-              * 부서 평가(0차 평가)와 1차 제안심사가 완료되었으며, 2차 제안심사를 준비 중입니다.
-            </span>
-          </div>
-          <div className="grid md:grid-cols-3 gap-3 text-xs">
-            {/* Step 1 */}
-            <div className="bg-slate-100/90 p-4 rounded-xl border-2 border-slate-200/90 text-slate-500 flex flex-col">
-              <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                <div className="border border-slate-300 bg-slate-200/80 text-slate-600 text-[14px] font-bold px-2.5 py-1 rounded-md whitespace-nowrap">
-                  0차 부서 평가 완료 (마감)
-                </div>
-              </div>
-              <div className="flex flex-wrap items-center gap-2 mb-2">
-                <span className="w-5 h-5 rounded-full bg-slate-200 text-slate-600 font-bold text-xs flex items-center justify-center">1</span>
-                <strong className="text-slate-600 font-bold text-sm">부서 평가(0차 평가)</strong>
-              </div>
-              <p className="text-slate-500 text-[15px] leading-relaxed">
-                각 담당 부서에서 소관 제안의 실무 타당성(예산, 실현가능성, 파급효과)을 사전 검토하고, 채택(Yes) 또는 불채택(No) 여부 및 검토의견을 작성합니다.
-              </p>
-            </div>
-
-            {/* Step 2 */}
-            <div className="bg-slate-100/90 p-4 rounded-xl border-2 border-slate-200/90 text-slate-500 flex flex-col">
-              <span className="self-start mb-3 text-[14px] px-2 py-1 rounded-md bg-slate-200/80 text-slate-600 font-bold border border-slate-300 whitespace-nowrap">
-                1차 제안심사 완료
-              </span>
-              <div className="flex flex-wrap items-center gap-2 mb-2">
-                <span className="w-5 h-5 rounded-full bg-slate-200 text-slate-600 font-bold text-xs flex items-center justify-center">2</span>
-                <strong className="text-slate-600 font-bold text-sm">제안 심사(1차 평가)</strong>
-              </div>
-              <p className="text-slate-500 text-[15px] leading-relaxed">
-                <strong>부서 평가(0차 평가)</strong> 완결 후 채택(Yes) 제안을 연계하여 제안심사위원회 12인 심사위원이 창의성·실현성·효과성·전파성을 다면 평가합니다.
-              </p>
-            </div>
-            {/* Step 3 */}
-            <div className="bg-white p-4 rounded-xl border-2 border-amber-500/70 shadow-sm flex flex-col">
-              <span className="self-start mb-3 text-[14px] px-2 py-1 rounded-md bg-amber-600 text-white font-bold whitespace-nowrap">2차 제안심사 준비 중</span>
-              <div className="flex flex-wrap items-center gap-2 mb-2">
-                <span className="w-5 h-5 rounded-full bg-amber-100 text-amber-800 font-bold text-xs flex items-center justify-center">3</span>
-                <strong className="text-slate-900 font-bold text-sm">제안심사(2차 평가)</strong>
-              </div>
-              <p className="text-slate-600 text-[15px] leading-relaxed">1차 제안심사 결과를 바탕으로 2차 제안심사를 준비하고 있습니다.</p>
-            </div>
-          </div>
-        </div>
+        <ReviewRoadmap />
 
         {/* 4 Roles Card Grid (2x2 balanced layout) */}
         <div className="grid md:grid-cols-2 gap-6 max-w-6xl mx-auto w-full">
@@ -393,7 +338,7 @@ export default function Home() {
               </div>
               <h3 className="text-xl font-bold text-slate-900 mb-2">총괄 관리자 로그인</h3>
               <p className="text-xs sm:text-sm text-slate-600 mb-6 leading-6 md:min-h-[4.5rem]">
-                제안평가 회차 생성, 엑셀 일괄 업로드, 부서별 배정 수정, 0차/1차 심사 현황 관리 및 종합 결과 엑셀 다운로드를 수행합니다.
+                제안 등록·부서 배정·심사 현황과 결과를 관리합니다.
               </p>
 
               <div className="space-y-2 text-xs text-slate-700 mb-6 bg-slate-50 p-4 rounded-xl border border-slate-200">
@@ -429,7 +374,7 @@ export default function Home() {
             </button>
           </div>
 
-          {/* 2. 0차 부서 평가자 (Stage 0 Evaluator) 카드 - 마감 완료 (옅은 회색 톤) */}
+          {/* 2. 0차 부서 평가자 (Stage 0 Evaluator) 카드 - 추가제안 심사 */}
           <div className="bg-emerald-50/60 rounded-2xl border-2 border-emerald-300 p-6 sm:p-7 flex flex-col justify-between shadow-sm transition group">
             <div>
               <div className="flex items-center justify-between mb-5">
@@ -437,12 +382,12 @@ export default function Home() {
                   <Users className="w-6 h-6" />
                 </div>
                 <span className="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 text-xs font-bold">
-                  0차 녹화용 접속
+                  0차 부서평가
                 </span>
               </div>
               <h3 className="text-xl font-bold text-emerald-800 mb-2">0차 부서 평가자 로그인</h3>
               <p className="text-xs sm:text-sm text-emerald-700 mb-6 leading-6 md:min-h-[4.5rem]">
-                담당 부서(실행부서)를 선택하여 본인 부서에 배정된 제안 목록을 열람하고, 부서 평가(0차 평가)(수용 여부 및 의견)를 진행합니다.
+                배정된 제안의 수용 여부와 검토의견을 작성합니다.
               </p>
 
               <form onSubmit={handleEvaluatorCheck} className="space-y-4 mb-4">
@@ -469,7 +414,7 @@ export default function Home() {
                   className="w-full py-3.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 font-semibold text-white shadow-sm flex items-center justify-center gap-2 transition mt-2 disabled:opacity-50 text-sm"
                 >
                   <KeyRound className="w-4 h-4" />
-                  <span>{deptLoading ? '부서 확인 중...' : '0차 부서 평가함 입장 (녹화용)'}</span>
+                  <span>{deptLoading ? '부서 확인 중...' : '0차 부서 평가함 입장'}</span>
                   <ChevronRight className="w-4 h-4 ml-auto" />
                 </button>
               </form>
@@ -478,7 +423,7 @@ export default function Home() {
             {/* 안내 문구 */}
             <div className="mt-2 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-700 leading-relaxed text-left">
               <p className="text-[14px]">
-                ※ 심사는 마감되었습니다. 관리자 비밀번호로 접속하여 평가 과정을 녹화할 수 있습니다.
+                부서별 비밀번호로 로그인해 주세요. 기존 마감 회차는 조회만 가능합니다.
               </p>
             </div>
           </div>
@@ -496,7 +441,7 @@ export default function Home() {
               </div>
               <h3 className="text-xl font-bold text-slate-900 mb-2">1차 제안심사 평가자 로그인</h3>
               <p className="text-xs sm:text-sm text-amber-800 mb-6 leading-6 md:min-h-[4.5rem]">
-                완료된 제안과 심사결과를 확인하고 평가 과정을 녹화할 수 있습니다.
+                0차 검토를 통과한 제안의 점수와 심사의견을 작성합니다.
               </p>
 
               <form onSubmit={handleStage1EvaluatorCheck} className="space-y-4 mb-4">
@@ -523,7 +468,7 @@ export default function Home() {
                   className="w-full py-3.5 px-4 rounded-xl bg-amber-600 hover:bg-amber-700 font-semibold text-white shadow-sm flex items-center justify-center gap-2 transition mt-2 disabled:opacity-50 text-sm"
                 >
                   <KeyRound className="w-4 h-4" />
-                  <span>{stage1Loading ? '심사위원 확인 중...' : '1차 제안심사 입장 (녹화용)'}</span>
+                  <span>{stage1Loading ? '심사위원 확인 중...' : '1차 제안심사 입장'}</span>
                   <ChevronRight className="w-4 h-4 ml-auto" />
                 </button>
               </form>
@@ -532,7 +477,7 @@ export default function Home() {
             {/* 안내 문구 */}
             <div className="mt-2 p-3 rounded-xl bg-white border border-amber-200/80 text-xs text-slate-700 leading-relaxed text-left">
               <p className="text-[14px]">
-                ※ 심사는 마감되었습니다. 관리자 비밀번호로 녹화 모드에 접속하며 실제 평가 기록은 변경되지 않습니다.
+                심사위원별 비밀번호로 로그인해 주세요. 기존 마감 회차는 조회만 가능합니다.
               </p>
             </div>
           </div>
@@ -686,13 +631,13 @@ export default function Home() {
           <div className="bg-white border-2 border-emerald-300 w-full max-w-md rounded-2xl shadow-2xl p-6 relative text-slate-800">
             <button onClick={() => setDeptLoginModalOpen(false)} aria-label="닫기" className="absolute top-4 right-4 text-slate-400"><X className="w-5 h-5" /></button>
             <h3 className="text-lg font-bold mb-2">{selectedDept} 0차 부서평가 로그인</h3>
-            <p className="text-sm text-slate-600 mb-4">관리자 비밀번호로 녹화 모드에 접속합니다. 실제 평가 기록은 변경되지 않습니다.</p>
+            <p className="text-sm text-slate-600 mb-4">선택한 부서의 비밀번호를 입력해 주세요.</p>
             <form onSubmit={handleDeptLoginSubmit} className="space-y-4">
-              <label className="block text-sm font-semibold">녹화용 관리자 비밀번호
+              <label className="block text-sm font-semibold">평가자 비밀번호
                 <input type="password" autoFocus value={deptPassword} onChange={e => setDeptPassword(e.target.value)} className="mt-2 w-full rounded-xl border border-emerald-300 px-4 py-3" autoComplete="current-password" />
               </label>
               {deptError && <p role="alert" className="text-sm text-rose-700">{deptError}</p>}
-              <button type="submit" disabled={deptLoading} className="w-full rounded-xl bg-emerald-600 py-3 font-semibold text-white disabled:opacity-50">{deptLoading ? '확인 중...' : '녹화 모드로 입장'}</button>
+              <button type="submit" disabled={deptLoading} className="w-full rounded-xl bg-emerald-600 py-3 font-semibold text-white disabled:opacity-50">{deptLoading ? '확인 중...' : '평가함 입장'}</button>
             </form>
           </div>
         </div>
@@ -716,14 +661,14 @@ export default function Home() {
                 <h3 className="text-lg font-bold text-slate-900">
                   [{selectedJudgeInfo.dept}] {selectedJudgeInfo.name} 위원 인증
                 </h3>
-                <p className="text-xs text-slate-500">녹화용 접속을 위해 관리자 비밀번호를 입력해주세요.</p>
+                <p className="text-xs text-slate-500">심사위원 비밀번호를 입력해 주세요.</p>
               </div>
             </div>
 
             <form onSubmit={handleStage1LoginSubmit} className="space-y-4 mt-2">
               <div>
                 <label className="block text-xs font-semibold text-slate-700 mb-1.5">
-                  녹화용 관리자 비밀번호
+                  평가자 비밀번호
                 </label>
                 <input
                   type="password"
@@ -756,12 +701,12 @@ export default function Home() {
                   className="w-2/3 py-2.5 rounded-xl bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-500 hover:to-orange-500 text-xs font-semibold text-white shadow-lg shadow-amber-600/20 transition disabled:opacity-50 flex items-center justify-center gap-2"
                 >
                   <KeyRound className="w-3.5 h-3.5" />
-                  <span>{stage1Loading ? '확인 중...' : '녹화 모드로 입장'}</span>
+                  <span>{stage1Loading ? '확인 중...' : '평가함 입장'}</span>
                 </button>
               </div>
 
               <div className="mt-3 p-3 rounded-xl bg-amber-50/60 border border-amber-200 text-[15px] text-slate-600 leading-relaxed">
-                * 관리자 비밀번호로 접속하는 녹화 모드입니다. 점수·의견 입력과 버튼 조작은 시연용이며 실제 DB에는 저장되지 않습니다.
+                추가제안 회차에서 심사할 수 있습니다. 기존 마감 회차는 조회만 가능합니다.
               </div>
             </form>
           </div>

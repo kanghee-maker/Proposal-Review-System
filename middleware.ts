@@ -6,15 +6,9 @@ export function middleware(request: NextRequest) {
     destination.searchParams.set('file', decodeURIComponent(request.nextUrl.pathname));
     return NextResponse.redirect(destination);
   }
-  if (request.method === 'POST') {
-    return NextResponse.json(
-      { success: false, error: '1차 제안심사 완료되었습니다.' },
-      { status: 403, headers: { 'Cache-Control': 'no-store' } }
-    );
-  }
   return NextResponse.next();
 }
 
 export const config = {
-  matcher: ['/evaluator/stage1/:path*', '/api/stage1/scores', '/proposal-sources/:path*', '/default-attachments/:path*']
+  matcher: ['/proposal-sources/:path*', '/default-attachments/:path*']
 };

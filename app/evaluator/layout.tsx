@@ -44,6 +44,10 @@ export default function EvaluatorLayout({ children }: { children: React.ReactNod
         } else if (access.role === 'admin') {
           setDeptName('총괄 관리자 (미리보기)');
           setUserName('조회 전용 모드');
+        } else if (access.role === 'department' && !isStage1 && !isContest) {
+          setDeptName(access.department);
+          setUserName(`${access.department} 평가자`);
+          localStorage.setItem('gcuc_dept_name', access.department);
         } else if (access.role === 'judge' && isStage1) {
           setDeptName(access.judge);
           setUserName(localStorage.getItem('gcuc_user_name') || access.judge);

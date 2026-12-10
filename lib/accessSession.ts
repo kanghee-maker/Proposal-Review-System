@@ -7,6 +7,7 @@ type Access =
   | { role: 'recording'; stage: 'STAGE_0' | 'STAGE_1'; subject: string }
   | { role: 'admin' }
   | { role: 'stats' }
+  | { role: 'department'; department: string }
   | { role: 'judge'; judge: string }
   | { role: 'contest_judge'; judge: string };
 
@@ -36,6 +37,9 @@ export function getAccess(): Access | null {
     }
     if (access.role === 'admin') return { role: 'admin' };
     if (access.role === 'stats') return { role: 'stats' };
+    if (access.role === 'department' && typeof access.department === 'string' && access.department) {
+      return { role: 'department', department: access.department };
+    }
     if (access.role === 'judge' && typeof access.judge === 'string' && access.judge) {
       return { role: 'judge', judge: access.judge };
     }

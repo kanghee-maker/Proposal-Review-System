@@ -18,6 +18,7 @@ function Stage1EvaluateProposalContent() {
   const proposalId = params.id as string;
 
   const [proposal, setProposal] = useState<Proposal | null>(null);
+  const readOnly = Boolean(proposal?.review_read_only && !recording);
   const [judgeName, setJudgeName] = useState<string>('');
   const [judgeDept, setJudgeDept] = useState<string>('');
   const [judgeTitle, setJudgeTitle] = useState<string>('제안1차심사자');
@@ -108,7 +109,7 @@ function Stage1EvaluateProposalContent() {
 
   const handleSaveScore = async (isFinal: boolean) => {
     if (recording) { setIsSubmitted(isFinal); setSaveToast(isFinal ? "시연용 제출 완료 · 실제 자료는 변경되지 않았습니다." : "시연용 임시저장 · 실제 자료는 변경되지 않았습니다."); return; }
-    if (!proposal || !judgeName) return;
+    if (!proposal || !judgeName || readOnly) return;
 
     setSubmitting(true);
     try {
@@ -156,7 +157,7 @@ function Stage1EvaluateProposalContent() {
 
   const handleCancelSubmission = async () => {
     if (recording) { setIsSubmitted(false); setSaveToast("시연용 수정 상태 · 기존 제출 기록은 유지됩니다."); return; }
-    if (!proposal || !judgeName) return;
+    if (!proposal || !judgeName || readOnly) return;
     if (!window.confirm('제출 완료 상태를 취소하고 임시저장(작성중) 상태로 되돌리시겠습니까?\n(현재 입력된 점수와 검토 의견은 그대로 유지됩니다.)')) {
       return;
     }
@@ -198,7 +199,7 @@ function Stage1EvaluateProposalContent() {
 
   const handleResetScore = async () => {
     if (recording) { setIsSubmitted(false); setCreativity(15); setFeasibility(15); setEffectiveness(15); setDissemination(5); setOpinion(""); setSaveToast("시연 화면만 초기화했습니다. 실제 점수는 유지됩니다."); return; }
-    if (!proposal || !judgeName) return;
+    if (!proposal || !judgeName || readOnly) return;
     if (!window.confirm('입력하신 채점 점수와 검토 의견을 모두 삭제하고 최초 상태(미채점 기본값)로 초기화하시겠습니까?')) {
       return;
     }
@@ -275,6 +276,8 @@ function Stage1EvaluateProposalContent() {
           </span>
         )}
       </div>
+
+      {readOnly && <p role="status" className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm text-slate-600">마감된 회차입니다. 기존 점수와 의견은 조회만 가능합니다.</p>}
 
       {/* Main 2-Column Grid */}
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 sm:gap-6">
@@ -488,6 +491,7 @@ function Stage1EvaluateProposalContent() {
         </div>
 
         {/* Right Column: 1차 제안심사 채점표 (5 cols, Orange/Amber Theme) */}
+        <fieldset disabled={readOnly} className="contents">
         <div className="xl:col-span-5">
           <div className="bg-white rounded-2xl border-2 border-amber-300 p-5 sm:p-6 shadow-md space-y-5 sticky top-20">
             <div className="border-b border-slate-100 pb-4 flex items-center justify-between">
@@ -645,7 +649,7 @@ function Stage1EvaluateProposalContent() {
                   <div className="flex items-center gap-1.5">
                     <button
                       type="button"
-                      disabled={submitting}
+                      disabled={submitting || readOnly}
                       onClick={handleCancelSubmission}
                       className="px-3 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold text-xs transition disabled:opacity-50"
                     >
@@ -653,7 +657,7 @@ function Stage1EvaluateProposalContent() {
                     </button>
                     <button
                       type="button"
-                      disabled={submitting}
+                      disabled={submitting || readOnly}
                       onClick={handleResetScore}
                       className="px-3 py-1 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-bold text-xs transition disabled:opacity-50"
                     >
@@ -666,7 +670,7 @@ function Stage1EvaluateProposalContent() {
                 {!isSubmitted && (
                   <button
                     type="button"
-                    disabled={submitting}
+                    disabled={submitting || readOnly}
                     onClick={handleResetScore}
                     className="py-3 px-3 rounded-xl bg-white hover:bg-slate-100 text-slate-600 border border-slate-300 font-semibold text-xs transition disabled:opacity-50 whitespace-nowrap"
                   >
@@ -675,7 +679,7 @@ function Stage1EvaluateProposalContent() {
                 )}
                 <button
                   type="button"
-                  disabled={submitting}
+                  disabled={submitting || readOnly}
                   onClick={() => handleSaveScore(false)}
                   className="flex-1 py-3 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs transition disabled:opacity-50 whitespace-nowrap"
                 >
@@ -683,7 +687,7 @@ function Stage1EvaluateProposalContent() {
                 </button>
                 <button
                   type="button"
-                  disabled={submitting}
+                  disabled={submitting || readOnly}
                   onClick={() => handleSaveScore(true)}
                   className="flex-[2] py-3 px-4 rounded-xl bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-500 hover:to-orange-500 text-white font-bold text-xs shadow-lg shadow-amber-600/25 flex items-center justify-center gap-1.5 transition disabled:opacity-50 whitespace-nowrap"
                 >
@@ -694,6 +698,7 @@ function Stage1EvaluateProposalContent() {
             </div>
           </div>
         </div>
+        </fieldset>
       </div>
     </div>
   );

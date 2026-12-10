@@ -3,6 +3,7 @@ import { NextResponse } from 'next/server';
 import { attachStage0Reviews, getProposalsAsync, getSessionsAsync, updateProposalAsync } from '@/lib/store';
 import { accessDenied, getAccess } from '@/lib/accessSession';
 import { attachContestPresentations } from '@/lib/contestPresentations';
+import { canReviewProposal, canReviewSession, isAssignedDepartment } from '@/lib/reviewAccess';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -34,11 +35,13 @@ export async function GET(req: Request) {
     ]);
     const judgeSessions = new Set(sessions.filter(s => s.stage === 'STAGE_1').map(s => s.id));
     const contestSessions = new Set(sessions.filter(s => s.stage === 'CONTEST').map(s => s.id));
-    const visible = proposals.filter(p => {
+    const visible = proposals.map(p => ({ ...p, ...transfers[p.id] })).filter(p => {
+      if (access.role === 'department' && (!isAssignedDepartment(p, access.department) ||
+          !sessions.some(s => s.id === p.session_id && (!s.stage || s.stage === 'STAGE_0')))) return false;
       if (access.role === 'judge' && !judgeSessions.has(p.session_id)) return false;
       if (access.role === 'contest_judge' && !contestSessions.has(p.session_id)) return false;
       return !proposalId || p.id === proposalId;
-    }).map(p => ({ ...p, ...transfers[p.id] }));
+    }).map(p => ({ ...p, review_read_only: !canReviewProposal(sessions.find(s => s.id === p.session_id), p) }));
     list = await attachStage0Reviews(visible, sessions);
     if (visible.some(p => contestSessions.has(p.session_id))) {
       const originals = await attachStage0Reviews(await getProposalsAsync('session-1793120018279'), sessions);
@@ -88,7 +91,7 @@ export async function GET(req: Request) {
 
 export async function PUT(req: Request) {
   const access = getAccess();
-  if (access?.role !== 'admin') return accessDenied(access);
+  if (access?.role !== 'admin' && access?.role !== 'department') return accessDenied(access);
   try {
     const body = await req.json();
     if (!body.id) {
@@ -99,6 +102,12 @@ export async function PUT(req: Request) {
     const transfers = await getProposalTransfers();
     const current = { ...existing, ...transfers[body.id] };
     const action = body.transfer_action || (body.transfer_requested === true && !current.transfer_requested ? 'REQUEST' : '');
+    const session = (await getSessionsAsync()).find(s => s.id === current.session_id);
+    if (access.role === 'department' && (!isAssignedDepartment(current, access.department) ||
+        !session || (session.stage && session.stage !== 'STAGE_0') || !['REQUEST', 'CANCEL'].includes(action))) return accessDenied(access);
+    if (session?.stage !== 'CONTEST' && !canReviewSession(session)) {
+      return NextResponse.json({ success: false, error: '기존 심사 회차는 조회 전용입니다.' }, { status: 409 });
+    }
     if (action) {
       if (!['REQUEST', 'CANCEL', 'APPROVE', 'REJECT', 'NOTE'].includes(action)) return NextResponse.json({ success: false }, { status: 400 });
       if (action === 'REQUEST' && (typeof body.transfer_target_dept !== 'string' || !body.transfer_target_dept.trim() || typeof body.transfer_reason !== 'string' || !body.transfer_reason.trim() || body.transfer_reason.length > 5000)) {

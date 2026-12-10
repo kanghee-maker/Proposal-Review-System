@@ -3,6 +3,7 @@ import { accessDenied, getAccess } from '@/lib/accessSession';
 import { getCommitteeScoresAsync, resetCommitteeScoresAsync, saveCommitteeScoresAsync, unsubmitCommitteeScoresAsync } from '@/lib/committeeScores';
 import { getProposalsAsync, getSessionsAsync, updateProposalAsync } from '@/lib/store';
 import { CommitteeJudge, CommitteeScore, DEFAULT_STAGE1_JUDGES } from '@/lib/types';
+import { canReviewProposal } from '@/lib/reviewAccess';
 
 
 const noStore = { 'Cache-Control': 'private, no-store' };
@@ -13,7 +14,7 @@ function failure(error: string, status: number) {
 
 export async function GET(req: Request) {
   const access = getAccess();
-  if (!access || access.role === 'stats') return accessDenied(access);
+  if (!access || access.role === 'stats' || access.role === 'department' || (access.role === 'recording' && access.stage !== 'STAGE_1')) return accessDenied(access);
   const params = new URL(req.url).searchParams;
   const sessionId = params.get('session_id') || undefined;
   const proposalId = params.get('proposal_id') || undefined;
@@ -30,6 +31,7 @@ export async function GET(req: Request) {
 
 function toScore(input: Partial<CommitteeScore>, judge: CommitteeJudge, proposalId: string, sessionId: string, isDraft: boolean): CommitteeScore | null {
   const fields = ['creativity', 'feasibility', 'effectiveness', 'dissemination'] as const;
+  if (fields.some(field => typeof input[field] !== 'number')) return null;
   const values = fields.map(field => Number(input[field]));
   if (values.some((value, index) => !Number.isInteger(value) || value < 0 || value > (index === 3 ? 10 : 30))) return null;
   const [creativity, feasibility, effectiveness, dissemination] = values;
@@ -61,6 +63,9 @@ export async function POST(req: Request) {
     if (!session) return accessDenied(access);
     const proposal = (await getProposalsAsync(sessionId)).find(p => p.id === proposalId);
     if (!proposal) return accessDenied(access);
+    if (!canReviewProposal(session, proposal)) return failure('이 제안은 심사가 마감되어 조회만 가능합니다. 추가제안 심사 회차를 선택해 주세요.', 409);
+    const assignedJudges = session.judges?.length ? session.judges : DEFAULT_STAGE1_JUDGES;
+    if (access.role === 'judge' && !assignedJudges.some(j => j.name === access.judge)) return accessDenied(access);
 
     if (body.action === 'unsubmit' || body.action === 'reset') {
       let targetJudges: string[] | undefined;
@@ -135,7 +140,7 @@ export async function POST(req: Request) {
     }
 
     const judgeName = access.role === 'judge' ? access.judge : body.judge_name;
-    const judge = DEFAULT_STAGE1_JUDGES.find(candidate => candidate.name === judgeName);
+    const judge = assignedJudges.find(candidate => candidate.name === judgeName);
     if (!judge) return accessDenied(access);
     const score = toScore(body, judge, proposalId, sessionId, body.is_draft === true);
     if (!score) return failure('항목별 점수 범위를 확인해 주세요.', 400);
