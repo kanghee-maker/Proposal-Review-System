@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { Shield, Users, CheckCircle, Award, ChevronRight, KeyRound, Lock, AlertCircle, X, Check, Building2, ExternalLink, ArrowRight, Sparkles } from 'lucide-react';
 import { Department, DEFAULT_STAGE1_JUDGES, DEFAULT_CONTEST_JUDGES } from '@/lib/types';
 import ReviewRoadmap from './ReviewRoadmap';
+import Stage2LoginForm from './Stage2LoginForm';
 
 export default function Home() {
   const router = useRouter();
@@ -212,11 +213,11 @@ export default function Home() {
     }
   };
 
-  // 4. 우수제안발표대회 심사 (번외) 진입 요청
+  // 4. 우수제안 발표대회 심사 (번외) 진입 요청
   const handleContestEvaluatorCheck = (e: React.FormEvent) => {
     e.preventDefault();
     if (!selectedContestJudge) {
-      alert('우수제안발표대회 심사위원을 선택해 주세요.');
+      alert('우수제안 발표대회 심사위원을 선택해 주세요.');
       return;
     }
     setContestPassword('');
@@ -250,7 +251,7 @@ export default function Home() {
 
       if (data.success) {
         if (data.isTestMode) {
-          alert(`[관리자 스페셜 인증]\n${selectedContestJudgeInfo.name} 우수제안발표대회 심사함에 관리자 권한으로 입장합니다.`);
+          alert(`[관리자 스페셜 인증]\n${selectedContestJudgeInfo.name} 우수제안 발표대회 심사함에 관리자 권한으로 입장합니다.`);
         }
         const displayTitle = `[${selectedContestJudgeInfo.dept}] ${selectedContestJudgeInfo.name}`;
         if (typeof window !== 'undefined') {
@@ -318,20 +319,14 @@ export default function Home() {
           <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 mb-3 text-balance">
             과천도시공사 <span className="text-[#1768d5]">제안 평가 시스템</span>
           </h2>
-          <p className="text-slate-600 text-sm sm:text-base max-w-3xl mx-auto leading-7 font-medium text-balance">
-            제안 검토와 심사, 결과 관리를 한곳에서 진행합니다.
-          </p>
-          <p className="text-slate-600 text-xs sm:text-sm mt-2 font-medium">
-            제안평가 시스템 관련 문의 사항이 있으실 경우 관리자<strong className="text-orange-600 font-bold">(총무행정부 우세림) - 1192(내선번호)</strong>에게 문의해 주시면 됩니다.
-          </p>
+
         </div>
 
         <ReviewRoadmap />
 
         {/* Compact login cards */}
         <div className="mx-auto grid w-full max-w-5xl gap-4 md:grid-cols-4">
-          <section aria-labelledby="admin-login-title" className="relative flex flex-col rounded-2xl border border-blue-200 bg-white p-4 pt-8 sm:p-5 sm:pt-8 md:col-span-2">
-            <span aria-hidden="true" className="absolute top-2 left-3 flex h-5 w-5 items-center justify-center rounded-full bg-blue-100 text-xs font-bold text-blue-700 ring-2 ring-white">1</span>
+          <section aria-labelledby="admin-login-title" className="relative flex flex-col rounded-2xl border border-blue-200 bg-blue-50/60 p-4 sm:p-5 md:col-span-2">
             <div className="flex items-center gap-3">
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-[#1768d5]"><Shield className="h-5 w-5" /></span>
               <h3 id="admin-login-title" className="text-lg font-bold text-slate-900">총괄 관리자 로그인</h3>
@@ -342,8 +337,7 @@ export default function Home() {
             </button>
           </section>
 
-          <section aria-labelledby="department-login-title" className="relative flex flex-col rounded-2xl border border-emerald-200 bg-emerald-50/50 p-4 pt-8 sm:p-5 sm:pt-8 md:col-span-2">
-            <span aria-hidden="true" className="absolute top-2 left-3 flex h-5 w-5 items-center justify-center rounded-full bg-emerald-100 text-xs font-bold text-emerald-700 ring-2 ring-white">2</span>
+          <section aria-labelledby="department-login-title" className="relative flex flex-col rounded-2xl border border-emerald-200 bg-emerald-50/60 p-4 sm:p-5 md:col-span-2">
             <div className="flex items-center gap-3">
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700"><Users className="h-5 w-5" /></span>
               <h3 id="department-login-title" className="text-lg font-bold text-emerald-900">0차 부서 평가자 로그인</h3>
@@ -360,8 +354,7 @@ export default function Home() {
             </form>
           </section>
 
-          <section aria-labelledby="stage1-login-title" className="relative flex flex-col rounded-2xl border border-amber-200 bg-amber-50/50 p-4 pt-8 sm:p-5 sm:pt-8 md:col-span-2">
-            <span aria-hidden="true" className="absolute top-2 left-3 flex h-5 w-5 items-center justify-center rounded-full bg-amber-100 text-xs font-bold text-amber-700 ring-2 ring-white">3</span>
+          <section aria-labelledby="stage1-login-title" className="relative flex flex-col rounded-2xl border border-amber-200 bg-amber-50/60 p-4 sm:p-5 md:col-span-2">
             <div className="flex items-center gap-3">
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-amber-700"><Award className="h-5 w-5" /></span>
               <h3 id="stage1-login-title" className="text-lg font-bold text-slate-900">1차 제안심사 평가자 로그인</h3>
@@ -369,35 +362,32 @@ export default function Home() {
             <p className="mb-4 mt-2 text-sm leading-6 text-slate-600">0차 검토를 통과한 제안의 점수와 심사의견을 작성합니다.</p>
             <form onSubmit={handleStage1EvaluatorCheck} className="mt-auto grid gap-2 sm:grid-cols-[minmax(0,1fr)_auto]">
               <label className="sr-only" htmlFor="stage1-login-select">1차 심사위원 선택</label>
-              <select id="stage1-login-select" value={selectedJudge} onChange={e => setSelectedJudge(e.target.value)} className="min-h-11 min-w-0 w-full rounded-xl border border-amber-300 bg-white px-3 py-2.5 text-sm text-amber-900 focus:outline-none focus:ring-2 focus:ring-amber-500">
-                {DEFAULT_STAGE1_JUDGES.map(judge => <option key={judge.id} value={judge.name}>[{judge.dept}] {judge.title} ({judge.name.slice(0, 1)}00)</option>)}
+              <select id="stage1-login-select" value={selectedJudge} onChange={e => setSelectedJudge(e.target.value)} className="min-h-11 min-w-0 w-full rounded-xl border border-amber-300 bg-white pl-2 pr-6 py-2.5 text-[16px] font-medium text-amber-900 focus:outline-none focus:ring-2 focus:ring-amber-500">
+                {DEFAULT_STAGE1_JUDGES.map(judge => <option key={judge.id} value={judge.name}>[{judge.dept}] {judge.title}</option>)}
               </select>
-              <button type="submit" disabled={stage1Loading} className="flex min-h-11 items-center justify-center gap-2 rounded-xl bg-amber-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-amber-700 disabled:opacity-50">
+              <button type="submit" aria-label="1차 평가함 입장" disabled={stage1Loading} className="flex min-h-11 items-center justify-center gap-1 rounded-xl bg-amber-600 px-2 py-2.5 text-sm font-semibold text-white hover:bg-amber-700 disabled:opacity-50">
                 <KeyRound className="h-4 w-4" /><span>{stage1Loading ? '확인 중...' : '평가함 입장'}</span>
               </button>
             </form>
           </section>
 
-          <section aria-labelledby="stage2-login-title" className="relative flex flex-col rounded-2xl border border-cyan-200 bg-cyan-50/50 p-4 pt-8 sm:p-5 sm:pt-8 md:col-span-2">
-            <span aria-hidden="true" className="absolute top-2 left-3 flex h-5 w-5 items-center justify-center rounded-full bg-cyan-100 text-xs font-bold text-cyan-700 ring-2 ring-white">4</span>
+          <section aria-labelledby="stage2-login-title" className="relative flex flex-col rounded-2xl border border-cyan-200 bg-cyan-50/60 p-4 sm:p-5 md:col-span-2">
             <div className="flex items-center gap-3">
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-cyan-100 text-cyan-700"><CheckCircle className="h-5 w-5" /></span>
               <h3 id="stage2-login-title" className="text-lg font-bold text-slate-900">2차 제안심사 평가자 로그인</h3>
             </div>
             <p className="mb-4 mt-2 text-sm leading-6 text-slate-600">1차 심사결과를 바탕으로 최종 심사합니다.</p>
-            <button type="button" disabled className="mt-auto flex min-h-11 w-full cursor-not-allowed items-center justify-center gap-2 rounded-xl bg-cyan-100 px-3 py-2.5 text-sm font-semibold text-cyan-800">
-              <Lock className="h-4 w-4 shrink-0" /><span>2차 평가함 입장 (준비 중)</span>
-            </button>
+            <Stage2LoginForm />
           </section>
 
           <section aria-labelledby="contest-login-title" className="relative flex flex-col rounded-2xl border border-indigo-200 bg-indigo-50/40 p-4 sm:p-5 md:col-span-2 md:col-start-2">
             <div className="flex items-center gap-3">
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-indigo-100 text-indigo-700"><Sparkles className="h-5 w-5" /></span>
-              <h3 id="contest-login-title" className="text-lg font-bold text-slate-900">우수제안발표대회 심사 로그인</h3>
+              <h3 id="contest-login-title" className="text-lg font-bold text-slate-900">우수제안 발표대회 심사 로그인</h3>
             </div>
             <p className="mb-4 mt-2 text-sm leading-6 text-slate-600">처·실·단 대표 제안을 항목별로 채점합니다.</p>
             <form onSubmit={handleContestEvaluatorCheck} className="mt-auto grid gap-2 sm:grid-cols-[minmax(0,1fr)_auto]">
-              <label className="sr-only" htmlFor="contest-login-select">우수제안발표대회 심사위원 선택</label>
+              <label className="sr-only" htmlFor="contest-login-select">우수제안 발표대회 심사위원 선택</label>
               <select id="contest-login-select" value={selectedContestJudge} onChange={e => setSelectedContestJudge(e.target.value)} className="min-h-11 min-w-0 w-full rounded-xl border border-indigo-300 bg-white px-3 py-2.5 text-sm text-indigo-900 focus:outline-none focus:ring-2 focus:ring-indigo-500">
                 {DEFAULT_CONTEST_JUDGES.map(judge => <option key={judge.id} value={judge.name}>{judge.name} ({judge.dept})</option>)}
               </select>
@@ -419,7 +409,7 @@ export default function Home() {
                 (우 13807) 경기도 과천시 통영로 5 과천도시공사 / 5, Tongyeong-ro, Gwacheon-si, Gyeonggi-do, Korea
               </p>
               <p className="text-xs text-slate-400 mt-1">
-                TEL : 02-500-1192
+                TEL: 02-500-1192 (총무행정부)
               </p>
               <p className="text-[15px] text-slate-500 mt-1.5 font-mono">
                 Copyright © Gwacheon City Urban Corporation (GCUC) All rights reserved.
@@ -531,7 +521,7 @@ export default function Home() {
               </div>
               <div>
                 <h3 className="text-lg font-bold text-slate-900">
-                  [{selectedJudgeInfo.dept}] {selectedJudgeInfo.title} ({selectedJudgeInfo.name.slice(0, 1)}00) 위원 인증
+                  [{selectedJudgeInfo.dept}] {selectedJudgeInfo.title} 위원 인증
                 </h3>
                 <p className="text-xs text-slate-500">심사위원 비밀번호를 입력해 주세요.</p>
               </div>
@@ -585,7 +575,7 @@ export default function Home() {
         </div>
       )}
 
-      {/* --- 모달 4: 우수제안발표대회 심사위원 비밀번호 로그인 (보라/인디고 계열 모달) --- */}
+      {/* --- 모달 4: 우수제안 발표대회 심사위원 비밀번호 로그인 (보라/인디고 계열 모달) --- */}
       {contestLoginModalOpen && (
         <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
           <div className="bg-white border-2 border-indigo-300 w-full max-w-md rounded-2xl shadow-2xl p-6 relative text-slate-800">
@@ -603,7 +593,7 @@ export default function Home() {
                 <h3 className="text-lg font-bold text-slate-900">
                   {selectedContestJudgeInfo.name} 심사위원 인증
                 </h3>
-                <p className="text-xs text-slate-500">우수제안발표대회 심사함에 접근하려면 비밀번호를 입력해주세요.</p>
+                <p className="text-xs text-slate-500">우수제안 발표대회 심사함에 접근하려면 비밀번호를 입력해주세요.</p>
               </div>
             </div>
 
@@ -643,7 +633,7 @@ export default function Home() {
                   className="w-2/3 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-xs font-semibold text-white shadow-lg shadow-indigo-600/20 transition disabled:opacity-50 flex items-center justify-center gap-2"
                 >
                   <KeyRound className="w-3.5 h-3.5" />
-                  <span>{contestLoading ? '확인 중...' : '우수제안발표대회 심사함 입장'}</span>
+                  <span>{contestLoading ? '확인 중...' : '우수제안 발표대회 심사함 입장'}</span>
                 </button>
               </div>
 

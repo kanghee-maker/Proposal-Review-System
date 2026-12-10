@@ -12,6 +12,7 @@ type Access =
   | { role: 'contest_judge'; judge: string };
 
 const COOKIE = 'gcuc_access';
+const STAGE2_COOKIE = 'gcuc_stage2_access';
 const SESSION_SECONDS = 8 * 60 * 60;
 declare const __GCPRS_ACCESS_SIGNING_KEY__: string;
 
@@ -53,6 +54,7 @@ export function getAccess(): Access | null {
 }
 
 export function setAccess(response: NextResponse, access: Access) {
+  response.cookies.delete(STAGE2_COOKIE);
   const expiresAt = Date.now() + SESSION_SECONDS * 1000;
   const payload = Buffer.from(JSON.stringify({ ...access, expiresAt })).toString('base64url');
   response.cookies.set(COOKIE, `${payload}.${sign(payload)}`, {
@@ -68,6 +70,37 @@ export function setAccess(response: NextResponse, access: Access) {
 export function clearAccess() {
   const response = new NextResponse(null, { status: 204 });
   response.cookies.delete(COOKIE);
+  response.cookies.delete(STAGE2_COOKIE);
+  return response;
+}
+
+// Separate cookie and validator: stage 2 never grants access to existing result APIs.
+export function getStage2Access(): { office: string } | null {
+  const [payload, signature, extra] = cookies().get(STAGE2_COOKIE)?.value.split('.') ?? [];
+  if (!payload || !signature || extra !== undefined) return null;
+  const expected = Buffer.from(sign(payload));
+  const received = Buffer.from(signature);
+  if (expected.length !== received.length || !timingSafeEqual(expected, received)) return null;
+  try {
+    const access = JSON.parse(Buffer.from(payload, 'base64url').toString('utf8'));
+    if (access.role !== 'stage2_judge' || typeof access.office !== 'string' || !access.office ||
+        typeof access.expiresAt !== 'number' || access.expiresAt <= Date.now()) return null;
+    return { office: access.office };
+  } catch { return null; }
+}
+
+export function setStage2Access(response: NextResponse, office: string) {
+  const payload = Buffer.from(JSON.stringify({ role: 'stage2_judge', office, expiresAt: Date.now() + SESSION_SECONDS * 1000 })).toString('base64url');
+  response.cookies.delete(COOKIE);
+  response.cookies.set(STAGE2_COOKIE, `${payload}.${sign(payload)}`, {
+    httpOnly: true, sameSite: 'lax', secure: process.env.NODE_ENV === 'production', path: '/', maxAge: SESSION_SECONDS
+  });
+  return response;
+}
+
+export function clearStage2Access() {
+  const response = new NextResponse(null, { status: 204 });
+  response.cookies.delete(STAGE2_COOKIE);
   return response;
 }
 

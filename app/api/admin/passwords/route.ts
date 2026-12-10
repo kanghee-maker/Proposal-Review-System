@@ -3,6 +3,7 @@ import { getAllDepartmentPasswordsAsync, setupDepartmentPassword, saveAllDepartm
 import { getOrganizationChartAsync } from '@/lib/store';
 import { accessDenied, getAccess } from '@/lib/accessSession';
 import { DEFAULT_STAGE1_JUDGES, DEFAULT_CONTEST_JUDGES, DEFAULT_CONTEST_JUDGE_PASSWORD, getStage1PasswordDepartment } from '@/lib/types';
+import { STAGE2_REVIEWERS, isStage2PasswordKey, validStage2Password } from '@/lib/stage2Reviewers';
 
 const inheritedJudges = new Set(DEFAULT_STAGE1_JUDGES.filter(getStage1PasswordDepartment).map(j => j.name));
 
@@ -59,6 +60,11 @@ export async function GET() {
       success: true,
       departments: deptsWithPasswords,
       judges: judgesWithPasswords,
+      stage2Judges: STAGE2_REVIEWERS.map(reviewer => ({
+        code: reviewer.id, division: reviewer.division, office: reviewer.office,
+        department: reviewer.passwordKey, name: reviewer.title, displayName: reviewer.title,
+        password: passwords[reviewer.passwordKey] || '', hasPassword: Boolean(passwords[reviewer.passwordKey])
+      })),
       contestJudges: contestJudgesWithPasswords,
       totalCount: deptsWithPasswords.length,
       assignedCount: deptsWithPasswords.filter((d: any) => d.hasPassword).length
@@ -83,6 +89,9 @@ export async function POST(req: NextRequest) {
     // 1. 일괄 저장 (Bulk)
     const bulkData = body.passwords || body.allPasswords;
     if (bulkData && typeof bulkData === 'object') {
+      if (Object.entries(bulkData).some(([key, value]) => key.startsWith('stage2:') && (!isStage2PasswordKey(key) || !validStage2Password(value)))) {
+        return NextResponse.json({ success: false, error: '2차 전용 비밀번호는 지정된 처·실·단의 4자리 숫자로 입력해 주세요.' }, { status: 400 });
+      }
       if (Object.keys(bulkData).some(key => inheritedJudges.has(key))) {
         return NextResponse.json({ error: '0차와 연동된 비밀번호는 부서 비밀번호에서 변경해 주세요.' }, { status: 400 });
       }
@@ -97,6 +106,14 @@ export async function POST(req: NextRequest) {
     }
     if (inheritedJudges.has(dept)) {
       return NextResponse.json({ error: '0차와 연동된 비밀번호는 부서 비밀번호에서 변경해 주세요.' }, { status: 400 });
+    }
+
+    if (typeof dept === 'string' && dept.startsWith('stage2:')) {
+      if (!isStage2PasswordKey(dept) || !validStage2Password(password)) {
+        return NextResponse.json({ success: false, error: '2차 전용 비밀번호는 4자리 숫자로 입력해 주세요.' }, { status: 400 });
+      }
+      await saveAllDepartmentPasswords({ [dept]: password });
+      return NextResponse.json({ success: true, message: '2차 전용 비밀번호가 저장되었습니다.' });
     }
 
     await setupDepartmentPassword(dept, password || '');

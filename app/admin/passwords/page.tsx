@@ -27,12 +27,14 @@ interface DepartmentPasswordItem {
   password: string;
   hasPassword: boolean;
   inheritedDepartment?: string;
+  displayName?: string;
 }
 
 export default function AdminPasswordsPage() {
-  const [activeTab, setActiveTab] = useState<'STAGE_0' | 'STAGE_1' | 'CONTEST'>('STAGE_0');
+  const [activeTab, setActiveTab] = useState<'STAGE_0' | 'STAGE_1' | 'STAGE_2' | 'CONTEST'>('STAGE_0');
   const [departments, setDepartments] = useState<DepartmentPasswordItem[]>([]);
   const [judges, setJudges] = useState<DepartmentPasswordItem[]>([]);
+  const [stage2Judges, setStage2Judges] = useState<DepartmentPasswordItem[]>([]);
   const [contestJudges, setContestJudges] = useState<DepartmentPasswordItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
@@ -60,6 +62,8 @@ export default function AdminPasswordsPage() {
         setDepartments(deptList);
         setJudges(judgeList);
         setContestJudges(contestList);
+        const stage2List: DepartmentPasswordItem[] = data.stage2Judges || [];
+        setStage2Judges(stage2List);
         const initialInputs: Record<string, string> = {};
         deptList.forEach((d: DepartmentPasswordItem) => {
           initialInputs[d.department] = d.password || '';
@@ -70,6 +74,7 @@ export default function AdminPasswordsPage() {
         contestList.forEach((c: DepartmentPasswordItem) => {
           initialInputs[c.department] = c.password || '';
         });
+        stage2List.forEach(d => { initialInputs[d.department] = d.password || ''; });
         setInputPasswords(initialInputs);
       }
     } catch (err) {
@@ -84,7 +89,7 @@ export default function AdminPasswordsPage() {
     fetchPasswords(true);
   }, []);
 
-  const currentItems = activeTab === 'CONTEST' ? contestJudges : activeTab === 'STAGE_1' ? judges : departments;
+  const currentItems = activeTab === 'STAGE_2' ? stage2Judges : activeTab === 'CONTEST' ? contestJudges : activeTab === 'STAGE_1' ? judges : departments;
   const editableItems = currentItems.filter(item => !item.inheritedDepartment);
 
   // 4자리 랜덤 숫자 생성 (1000 ~ 9999)
@@ -122,7 +127,7 @@ export default function AdminPasswordsPage() {
 
   // 전체 부서/위원 일괄 재발급 (랜덤)
   const handleBulkRandomizeAll = () => {
-    const label = activeTab === 'CONTEST' ? '우수제안발표대회 심사위원' : activeTab === 'STAGE_1' ? '직군별 심사자' : '0차 평가 부서';
+    const label = activeTab === 'STAGE_2' ? '2차 처·실·단장' : activeTab === 'CONTEST' ? '우수제안발표대회 심사위원' : activeTab === 'STAGE_1' ? '직군별 심사자' : '0차 평가 부서';
     if (!confirm(`정말로 모든 ${label}의 비밀번호를 새로운 4자리 숫자로 랜덤 재발급하시겠습니까? 기존 설정된 비밀번호도 모두 갱신됩니다.`)) {
       return;
     }
@@ -160,6 +165,7 @@ export default function AdminPasswordsPage() {
         setDepartments(updater);
         setJudges(updater);
         setContestJudges(updater);
+        setStage2Judges(updater);
         setInputPasswords(prev => ({ ...prev, [deptName]: pass }));
         showToast(`[${deptName}] 비밀번호가 성공적으로 저장되었습니다.`);
         await fetchPasswords(false);
@@ -216,9 +222,9 @@ export default function AdminPasswordsPage() {
   const handleCopyAllList = () => {
     const lines = currentItems.map((d, idx) => {
       const pass = inputPasswords[d.department] || d.password || '(미발급)';
-      return `${idx + 1}. [${d.division} > ${d.office} (${d.department})] 비밀번호: ${pass}`;
+      return `${idx + 1}. [${d.division} > ${d.office} (${d.displayName || d.department})] 비밀번호: ${pass}`;
     });
-    const title = activeTab === 'CONTEST'
+    const title = activeTab === 'STAGE_2' ? '2차 처·실·단장(9인) 접속 비밀번호 명단' : activeTab === 'CONTEST'
       ? '우수제안발표대회 심사위원(4인) 접속 비밀번호 명단'
       : activeTab === 'STAGE_1'
         ? '1차 제안심사위원(12인) 접속 비밀번호 명단'
@@ -237,7 +243,7 @@ export default function AdminPasswordsPage() {
         idx + 1,
         `"${d.division}"`,
         `"${d.office}"`,
-        `"${d.department}"`,
+        `"${d.displayName || d.department}"`,
         `"${pass}"`,
         pass ? '"발급완료"' : '"미발급"'
       ].join(',');
@@ -247,7 +253,7 @@ export default function AdminPasswordsPage() {
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = `과천도시공사_${activeTab === 'CONTEST' ? '우수제안발표대회심사위원' : activeTab === 'STAGE_1' ? '1차심사위원' : '0차부서별'}_접속비밀번호_${new Date().toISOString().split('T')[0]}.csv`;
+    link.download = `과천도시공사_${activeTab === 'STAGE_2' ? '2차처실단장' : activeTab === 'CONTEST' ? '우수제안발표대회심사위원' : activeTab === 'STAGE_1' ? '1차심사위원' : '0차부서별'}_접속비밀번호_${new Date().toISOString().split('T')[0]}.csv`;
     link.click();
     URL.revokeObjectURL(url);
     showToast('비밀번호 명단 CSV가 다운로드되었습니다.');
@@ -282,11 +288,11 @@ export default function AdminPasswordsPage() {
         <div>
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/20 text-sky-300 text-xs font-semibold mb-3">
             <KeyRound className="w-3.5 h-3.5" />
-            평가자 보안 인증 관리 (0차 부서 &amp; 1차 심사위원)
+            평가자 보안 인증 관리 (0차 · 1차 · 2차 · 발표대회)
           </div>
           <h2 className="text-2xl font-bold tracking-tight mb-2">평가 접속 비밀번호 관리</h2>
           <p className="text-sm text-slate-300 max-w-xl">
-            1차 심사위원은 소속 부서의 0차 비밀번호를 사용합니다. 직군별 심사자 3명은 개별 비밀번호를 발급합니다.
+            1차 심사위원은 소속 부서의 0차 비밀번호를 사용합니다. 직군별 심사자 3명은 개별 비밀번호를 발급합니다. 2차 처·실·단장은 별도의 전용 비밀번호를 사용합니다.
           </p>
         </div>
 
@@ -340,6 +346,10 @@ export default function AdminPasswordsPage() {
         >
           <Sparkles className="w-4 h-4" />
           <span>1차 제안심사 평가자 비밀번호 ({judges.length}명 심사위원)</span>
+        </button>
+        <button type="button" onClick={() => setActiveTab('STAGE_2')}
+          className={`flex-1 sm:flex-none px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 ${activeTab === 'STAGE_2' ? 'bg-cyan-600 text-white shadow-sm' : 'bg-cyan-50 text-cyan-900 border border-cyan-200 hover:bg-cyan-100'}`}>
+          <ShieldCheck className="w-4 h-4" /><span>2차 처·실·단장 전용 비밀번호 ({stage2Judges.length}명)</span>
         </button>
         <button
           type="button"
@@ -506,7 +516,7 @@ export default function AdminPasswordsPage() {
 
                       <td className="py-3.5 px-4">
                         <strong className="text-slate-900 font-bold text-sm block">
-                          {d.department}
+                          {d.displayName || d.department}
                         </strong>
                         <span className="text-[14px] text-slate-400">{d.name}</span>
                       </td>
