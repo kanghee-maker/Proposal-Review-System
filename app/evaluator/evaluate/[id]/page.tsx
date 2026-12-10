@@ -18,7 +18,7 @@ function EvaluateProposalContent() {
   const adminPreview = searchParams.get('readonly') === '1';
 
   const [proposal, setProposal] = useState<Proposal | null>(null);
-  const isReadOnly = adminPreview || Boolean(proposal?.review_read_only && !recording);
+  const isReadOnly = adminPreview || Boolean(proposal?.review_read_only);
   const [evaluation, setEvaluation] = useState<Evaluation | null>(null);
   const [departments, setDepartments] = useState<Department[]>([]);
   const [loading, setLoading] = useState<boolean>(true);

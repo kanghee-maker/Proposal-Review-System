@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { isLockedReviewSession, REVIEW_READ_ONLY_MESSAGE } from '@/lib/reviewLock';
 import { accessDenied, getAccess } from '@/lib/accessSession';
 import {
   getContestScoresAsync,
@@ -106,6 +107,7 @@ export async function POST(req: Request) {
   }
   try {
     const body = await req.json();
+    if (isLockedReviewSession(body.session_id)) return failure(REVIEW_READ_ONLY_MESSAGE, 409);
     if (access.role === 'contest_judge' && typeof body.judge_name === 'string' && body.judge_name !== access.judge) {
       return failure('화면의 심사위원과 현재 로그인 계정이 다릅니다. 해당 심사위원으로 다시 로그인해 주세요.', 409);
     }

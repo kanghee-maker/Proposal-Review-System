@@ -1,6 +1,8 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import ReadOnlyReviewDialog from '@/app/ReadOnlyReviewDialog';
+import { isLockedReviewSession, REVIEW_READ_ONLY_MESSAGE } from '@/lib/reviewLock';
 import { RecordingContext } from '@/app/RecordingContext';
 import Link from 'next/link';
 import { useRouter, usePathname } from 'next/navigation';
@@ -16,6 +18,8 @@ export default function EvaluatorLayout({ children }: { children: React.ReactNod
   const [userName, setUserName] = useState<string>('');
   const [authorized, setAuthorized] = useState<boolean>(false);
   const [recording, setRecording] = useState(false);
+  const [readOnlyRound, setReadOnlyRound] = useState(false);
+  const [readOnlyNoticeOpen, setReadOnlyNoticeOpen] = useState(false);
   const [authIssue, setAuthIssue] = useState<'sign-in' | 'connection' | null>(null);
   const [authAttempt, setAuthAttempt] = useState(0);
 
@@ -65,6 +69,27 @@ export default function EvaluatorLayout({ children }: { children: React.ReactNod
       .catch(() => { if (!controller.signal.aborted) setAuthIssue('connection'); });
     return () => controller.abort();
   }, [isStage1, isContest, authAttempt]);
+
+  useEffect(() => {
+    if (!authorized) return;
+    const controller = new AbortController();
+    setReadOnlyRound(false);
+    fetch('/api/sessions', { cache: 'no-store', signal: controller.signal })
+      .then(async response => { if (!response.ok) throw new Error(); return response.json(); })
+      .then(list => {
+        if (controller.signal.aborted || !Array.isArray(list)) return;
+        const stage = isContest ? 'CONTEST' : isStage1 ? 'STAGE_1' : 'STAGE_0';
+        const rounds = list.filter(session => (session.stage || 'STAGE_0') === stage);
+        const locked = rounds.length > 0 && rounds.every(session => isLockedReviewSession(session.id));
+        setReadOnlyRound(locked);
+        if (locked) {
+          let acknowledged = false;
+          try { acknowledged = sessionStorage.getItem('gcuc_review_read_only_ack') === '1'; } catch {}
+          if (!acknowledged) setReadOnlyNoticeOpen(true);
+        }
+      }).catch(() => {});
+    return () => controller.abort();
+  }, [authorized, isStage1, isContest]);
 
   const handleLogout = async () => {
     const response = await fetch('/api/auth/department', { method: 'DELETE' }).catch(() => null);
@@ -189,10 +214,15 @@ export default function EvaluatorLayout({ children }: { children: React.ReactNod
 
       {/* 3. Main Content */}
       <main className="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-8">
+        {readOnlyRound && <p role="status" className="mb-4 rounded-xl border border-blue-200 bg-blue-50 p-4 text-base font-semibold text-blue-900">심사 종료 · 조회 전용 — {REVIEW_READ_ONLY_MESSAGE}</p>}
         {recording && <p role="status" className="mb-4 rounded-xl border border-violet-200 bg-violet-50 p-3 text-sm font-semibold text-violet-900">녹화 모드 · 입력과 버튼 조작은 시연용이며 실제 점수·의견·제출·이관 기록은 저장되지 않습니다.</p>}
         <RecordingContext.Provider value={recording}>{children}</RecordingContext.Provider>
       </main>
 
+      <ReadOnlyReviewDialog open={readOnlyNoticeOpen} onClose={() => {
+        setReadOnlyNoticeOpen(false);
+        try { sessionStorage.setItem('gcuc_review_read_only_ack', '1'); } catch {}
+      }} />
       {/* 4. GCUC Official Style Footer */}
       <footer className="w-full mt-auto">
         {/* Footer Bottom Address (#25262b) */}

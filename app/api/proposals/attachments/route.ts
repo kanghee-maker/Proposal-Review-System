@@ -1,3 +1,4 @@
+import { isLockedReviewSession, REVIEW_READ_ONLY_MESSAGE } from '@/lib/reviewLock';
 import { accessDenied, getAccess } from '@/lib/accessSession';
 import { reportProposals, reportSessions } from '@/lib/resultReportData';
 import { getStage0ReviewLinks } from '@/lib/stage0ReviewLinks';
@@ -8,7 +9,8 @@ import { NextResponse } from 'next/server';
 import {
   addProposalAttachmentAsync,
   deleteProposalAttachmentAsync,
-  getAttachmentFileAsync
+  getAttachmentFileAsync,
+  getProposalsAsync
 } from '@/lib/store';
 
 export const dynamic = 'force-dynamic';
@@ -113,6 +115,9 @@ export async function POST(req: Request) {
       );
     }
 
+    const proposal = (await getProposalsAsync()).find(p => p.id === proposal_id);
+    if (!proposal) return NextResponse.json({ success: false, error: '제안을 찾을 수 없습니다.' }, { status: 404 });
+    if (isLockedReviewSession(proposal.session_id)) return NextResponse.json({ success: false, error: REVIEW_READ_ONLY_MESSAGE }, { status: 409 });
     const result = await addProposalAttachmentAsync(proposal_id, {
       name,
       size: Number(size) || 0,
@@ -144,6 +149,9 @@ export async function DELETE(req: Request) {
       );
     }
 
+    const proposal = (await getProposalsAsync()).find(p => p.id === proposal_id);
+    if (!proposal) return NextResponse.json({ success: false, error: '제안을 찾을 수 없습니다.' }, { status: 404 });
+    if (isLockedReviewSession(proposal.session_id)) return NextResponse.json({ success: false, error: REVIEW_READ_ONLY_MESSAGE }, { status: 409 });
     const list = await deleteProposalAttachmentAsync(proposal_id, attachment_id);
     return NextResponse.json({
       success: true,

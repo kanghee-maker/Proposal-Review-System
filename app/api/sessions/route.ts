@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { isLockedReviewSession, REVIEW_READ_ONLY_MESSAGE } from '@/lib/reviewLock';
 import { accessDenied, getAccess } from '@/lib/accessSession';
 import { verifyAdminPassword } from '@/lib/auth';
 import { 
@@ -82,6 +83,7 @@ export async function PUT(req: Request) {
   if (access?.role !== 'admin') return accessDenied(access);
   try {
     const body = await req.json();
+    if (isLockedReviewSession(body.id)) return NextResponse.json({ success: false, error: REVIEW_READ_ONLY_MESSAGE }, { status: 409 });
     if (!body.id) {
       return NextResponse.json({ success: false, error: '세션 ID가 필요합니다.' }, { status: 400 });
     }
@@ -103,6 +105,7 @@ export async function DELETE(req: Request) {
   try {
     const body = await req.json();
     const { id, password } = body;
+    if (isLockedReviewSession(id)) return NextResponse.json({ success: false, error: REVIEW_READ_ONLY_MESSAGE }, { status: 409 });
 
     if (!id) {
       return NextResponse.json({ success: false, error: '삭제할 평가 세션 ID가 필요합니다.' }, { status: 400 });

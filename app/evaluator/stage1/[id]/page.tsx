@@ -18,7 +18,7 @@ function Stage1EvaluateProposalContent() {
   const proposalId = params.id as string;
 
   const [proposal, setProposal] = useState<Proposal | null>(null);
-  const readOnly = Boolean(proposal?.review_read_only && !recording);
+  const readOnly = Boolean(proposal?.review_read_only);
   const [judgeName, setJudgeName] = useState<string>('');
   const [judgeDept, setJudgeDept] = useState<string>('');
   const [judgeTitle, setJudgeTitle] = useState<string>('제안1차심사자');

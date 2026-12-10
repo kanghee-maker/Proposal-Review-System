@@ -78,6 +78,7 @@ export default function Home() {
       const data = await res.json();
 
       if (data.success) {
+        try { sessionStorage.removeItem('gcuc_review_read_only_ack'); } catch {}
         if (typeof window !== 'undefined') {
           localStorage.setItem('gcuc_user_role', 'ADMIN');
           localStorage.setItem('gcuc_admin_auth', 'true');
@@ -129,6 +130,7 @@ export default function Home() {
       const data = await res.json();
 
       if (data.success) {
+        try { sessionStorage.removeItem('gcuc_review_read_only_ack'); } catch {}
         if (data.isTestMode) {
           alert(`[관리자 스페셜 인증]\n${selectedDept} 평가함에 관리자 권한으로 입장합니다.`);
         }
@@ -188,6 +190,7 @@ export default function Home() {
       const data = await res.json();
 
       if (data.success) {
+        try { sessionStorage.removeItem('gcuc_review_read_only_ack'); } catch {}
         if (data.isTestMode) {
           alert(`[관리자 스페셜 인증]\n[${selectedJudgeInfo.dept}] ${selectedJudgeInfo.title} (${selectedJudgeInfo.name}) 1차 심사함에 관리자 권한으로 입장합니다.`);
         }
@@ -250,6 +253,7 @@ export default function Home() {
       const data = await res.json();
 
       if (data.success) {
+        try { sessionStorage.removeItem('gcuc_review_read_only_ack'); } catch {}
         if (data.isTestMode) {
           alert(`[관리자 스페셜 인증]\n${selectedContestJudgeInfo.name} 우수제안 발표대회 심사함에 관리자 권한으로 입장합니다.`);
         }

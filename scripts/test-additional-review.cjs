@@ -66,6 +66,7 @@ function load(file, extra = {}) {
   }, Request, Response, URL, Buffer, crypto: webcrypto, process, console: { ...console, error() {} } }, { filename: file });
   return module.exports;
 }
+common['@/lib/reviewLock'] = load('lib/reviewLock.ts');
 const policy = load('lib/reviewAccess.ts');
 common['@/lib/reviewAccess'] = policy;
 const request = body => new Request('http://localhost/api/test', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });

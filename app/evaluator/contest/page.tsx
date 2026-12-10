@@ -13,6 +13,7 @@ import {
   contestGradeToScore,
   scoreToContestGrade
 } from '@/lib/types';
+import { isLockedReviewSession, REVIEW_READ_ONLY_MESSAGE } from '@/lib/reviewLock';
 import GradeCriteria from './GradeCriteria';
 import { selectContestSource } from '@/lib/contestPresentations';
 import styles from './ContestScorecard.module.css';
@@ -69,6 +70,7 @@ function ContestEvaluatorDashboardContent() {
   const [judgeTitle, setJudgeTitle] = useState<string>('심사위원');
   const [sessions, setSessions] = useState<EvaluationSession[]>([]);
   const [selectedSessionId, setSelectedSessionId] = useState<string>('');
+  const readOnly = isLockedReviewSession(selectedSessionId);
   const [proposals, setProposals] = useState<Proposal[]>([]);
   const [savedScoresMap, setSavedScoresMap] = useState<Map<string, CommitteeScore>>(new Map());
   const [draftGradesMap, setDraftGradesMap] = useState<Record<string, GradeSelection>>({});
@@ -194,6 +196,7 @@ function ContestEvaluatorDashboardContent() {
   }, [searchParams, selectedSessionId]);
 
   const handleSelectGrade = (proposalId: string, key: CriterionKey, grade: ContestGrade) => {
+    if (readOnly) return;
     setDraftGradesMap(prev => ({
       ...prev,
       [proposalId]: {
@@ -204,6 +207,7 @@ function ContestEvaluatorDashboardContent() {
   };
 
   const submitSingleProposal = async (proposal: Proposal, silent = false): Promise<boolean> => {
+    if (readOnly) return false;
     lastSubmitError.current = '';
     setSubmitError('');
     if (!selectedSessionId || !judgeName) return false;
@@ -271,6 +275,7 @@ function ContestEvaluatorDashboardContent() {
   };
 
   const handleResetScore = async (proposal: Proposal) => {
+    if (readOnly) return;
     const saved = savedScoresMap.get(proposal.id);
     if (!saved) {
       setDraftGradesMap(prev => ({ ...prev, [proposal.id]: { ...EMPTY_GRADES } }));
@@ -317,7 +322,7 @@ function ContestEvaluatorDashboardContent() {
   const pendingCount = proposals.length - completedCount;
 
   // 아직 미제출이거나 수정된 항목 중 4개 등급이 모두 선택된 제안 목록
-  const readyToSubmitList = proposals.filter(p => {
+  const readyToSubmitList = readOnly ? [] : proposals.filter(p => {
     const g = draftGradesMap[p.id] || EMPTY_GRADES;
     const allChosen = Boolean(g.creativity && g.feasibility && g.effectiveness && g.dissemination);
     if (!allChosen) return false;
@@ -372,10 +377,10 @@ function ContestEvaluatorDashboardContent() {
             <span>[{judgeDept}] {judgeName} • 우수제안발표대회 심사표</span>
           </div>
           <h2 className="text-2xl font-bold text-slate-900">
-            2026년 우수제안발표대회 실시간 채점표 (9개 처 대표)
+            2026년 우수제안발표대회 심사 결과 (9개 처·실·단)
           </h2>
           <p className="text-base text-slate-700 mt-2">
-            발표를 들으시면서 각 발표의 4개 항목에서 등급(S·A·B·C)을 선택하고 <strong>채점 제출</strong> 버튼을 눌러 채점을 완료해 주십시오.
+            {readOnly ? REVIEW_READ_ONLY_MESSAGE : '4개 항목의 등급을 선택하고 채점 제출 버튼을 눌러 주세요.'}
           </p>
         </div>
 
@@ -431,7 +436,7 @@ function ContestEvaluatorDashboardContent() {
 
       {/* Section Heading */}
       <div className="flex items-center gap-3 px-1" aria-hidden="true">
-        <span className="text-lg font-bold text-slate-800">각 처 대표 우수제안 목록 (바로 등급 채점)</span>
+        <span className="text-lg font-bold text-slate-800">각 처·실·단 대표 우수제안 심사 결과</span>
         <div className="h-px flex-1 bg-slate-200" />
       </div>
 
@@ -529,7 +534,7 @@ function ContestEvaluatorDashboardContent() {
                               <button
                                 key={opt.grade}
                                 type="button"
-                                disabled={isBusy}
+                                disabled={isBusy || readOnly}
                                 aria-pressed={active}
                                 aria-label={`${crit.label} ${opt.grade}등급 ${opt.score}점`}
                                 onClick={() => handleSelectGrade(p.id, crit.key, opt.grade)}
@@ -550,7 +555,7 @@ function ContestEvaluatorDashboardContent() {
                 </div>
 
                 {/* Far-Right: Total Score & Instant Submit / Reset */}
-                {!allSelected && (
+                {!readOnly && !allSelected && (
                   <p role="status" aria-live="polite" className="rounded-xl border-2 border-red-300 bg-red-50 px-4 py-3 text-lg font-bold text-red-800">
                     미선택: {CRITERIA.filter(c => !g[c.key]).map(c => c.label).join(' · ')}
                     <span className="block mt-1 text-base">네 항목을 모두 선택해야 채점 제출이 가능합니다. ({selectedCount}/4 선택)</span>
@@ -572,7 +577,7 @@ function ContestEvaluatorDashboardContent() {
                   <div className={styles.actions}>
                     <button
                       type="button"
-                      disabled={isBusy || !allSelected || (isSubmitted && !isDirty)}
+                      disabled={readOnly || isBusy || !allSelected || (isSubmitted && !isDirty)}
                       onClick={() => submitSingleProposal(p)}
                       className={`${styles.submit} transition whitespace-nowrap ${
                         isSubmitted && !isDirty
@@ -584,7 +589,7 @@ function ContestEvaluatorDashboardContent() {
                               : 'bg-slate-100 text-slate-400 border border-slate-200 cursor-not-allowed'
                       }`}
                     >
-                      {isBusy ? (
+                      {readOnly ? (<span>조회 전용</span>) : isBusy ? (
                         <span>저장 중...</span>
                       ) : isSubmitted && !isDirty ? (
                         <>
@@ -604,10 +609,10 @@ function ContestEvaluatorDashboardContent() {
                       )}
                     </button>
 
-                    {(selectedCount > 0 || isSubmitted) && (
+                    {!readOnly && (selectedCount > 0 || isSubmitted) && (
                       <button
                         type="button"
-                        disabled={isBusy}
+                        disabled={isBusy || readOnly}
                         onClick={() => handleResetScore(p)}
                         className={`${styles.reset} hover:text-rose-700 hover:bg-rose-50`}
                       >

@@ -1,5 +1,6 @@
 'use client';
 
+import { isLockedReviewSession, REVIEW_READ_ONLY_MESSAGE } from '@/lib/reviewLock';
 import React, { useState, useEffect, useMemo, Suspense } from 'react';
 import Link from 'next/link';
 import { buildContestWorkbook, serializeContestWorkbook } from '@/lib/contestWorkbook';
@@ -33,6 +34,7 @@ function gradeLabel(score?: number, grade?: string | null) {
 
 function AdminContestContent() {
   const [session, setSession] = useState<EvaluationSession | null>(null);
+  const readOnly = isLockedReviewSession(session?.id);
   const [proposals, setProposals] = useState<Proposal[]>([]);
   const [scores, setScores] = useState<CommitteeScore[]>([]);
   const [loading, setLoading] = useState(true);
@@ -136,6 +138,7 @@ function AdminContestContent() {
   }, [proposals, scoresByProposal]);
 
   const openAssignModal = async (slot: Proposal) => {
+    if (isLockedReviewSession(slot.session_id)) return;
     setAssignSlot(slot);
     setAssignMode('link');
     setCandidateSearch(slot.assigned_office || '');
@@ -224,6 +227,7 @@ function AdminContestContent() {
   };
 
   const handleAdminScoreAction = async (proposalId: string, judgeName: string, action: 'unsubmit' | 'reset') => {
+    if (readOnly) return;
     if (!session) return;
     const msg =
       action === 'reset'
@@ -296,6 +300,7 @@ function AdminContestContent() {
 
   return (
     <div className="space-y-6">
+      {readOnly && <p role="status" className="rounded-xl border border-blue-200 bg-blue-50 p-4 text-base font-semibold text-blue-900">심사 종료 · 조회 전용 — {REVIEW_READ_ONLY_MESSAGE}</p>}
       {/* Header Banner */}
       <div className="bg-gradient-to-r from-indigo-950 via-indigo-900 to-violet-900 text-white rounded-2xl p-6 shadow-md flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
@@ -462,6 +467,7 @@ function AdminContestContent() {
                         <div className="inline-flex items-center gap-1.5">
                           <button
                             type="button"
+                            disabled={readOnly}
                             onClick={() => openAssignModal(p)}
                             className="px-2.5 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 font-semibold inline-flex items-center gap-1 transition"
                           >
@@ -517,7 +523,7 @@ function AdminContestContent() {
                           <span className="px-2 py-0.5 rounded-full bg-slate-200 text-slate-600 font-semibold">미제출</span>
                         )}
                       </div>
-                      {sc && (
+                      {sc && !readOnly && (
                         <div className="flex items-center gap-1.5">
                           <button
                             type="button"

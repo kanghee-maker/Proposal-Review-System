@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { isLockedReviewSession, REVIEW_READ_ONLY_MESSAGE } from '@/lib/reviewLock';
 import { accessDenied, getAccess } from '@/lib/accessSession';
 import {
   assignContestProposalFromSourceAsync,
@@ -19,10 +20,8 @@ export async function GET() {
   if (!access || access.role === 'stats' || access.role === 'judge') return accessDenied(access);
 
   try {
-    const ensured = await ensureContestSessionAsync();
     const sessions = (await getSessionsAsync()).filter(s => s.stage === 'CONTEST');
-    const list = sessions.length > 0 ? sessions : [ensured];
-    return NextResponse.json(list.map(s => ({ ...s, criteria: getDefaultContestCriteria() })), { headers: noStore });
+    return NextResponse.json(sessions.map(s => ({ ...s, criteria: getDefaultContestCriteria() })), { headers: noStore });
   } catch (error) {
     console.error('Contest session load failed:', error);
     return NextResponse.json(
@@ -37,6 +36,9 @@ export async function POST(req: Request) {
   if (access?.role !== 'admin') return accessDenied(access);
 
   try {
+    if ((await getSessionsAsync()).some(s => s.stage === 'CONTEST' && isLockedReviewSession(s.id))) {
+      return NextResponse.json({ success: false, error: REVIEW_READ_ONLY_MESSAGE }, { status: 409, headers: noStore });
+    }
     const body = await req.json();
 
     if (body.action === 'assign_source') {

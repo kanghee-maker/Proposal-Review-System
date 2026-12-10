@@ -1,4 +1,5 @@
 import { getProposalTransfers, saveProposalTransfer } from '@/lib/proposalTransfers';
+import { isLockedReviewSession, REVIEW_READ_ONLY_MESSAGE } from '@/lib/reviewLock';
 import { NextResponse } from 'next/server';
 import { attachStage0Reviews, getProposalsAsync, getSessionsAsync, updateProposalAsync } from '@/lib/store';
 import { accessDenied, getAccess } from '@/lib/accessSession';
@@ -99,6 +100,7 @@ export async function PUT(req: Request) {
     }
     const existing = (await getProposalsAsync()).find(p => p.id === body.id);
     if (!existing) return NextResponse.json({ success: false, error: '제안을 찾을 수 없습니다.' }, { status: 404 });
+    if (isLockedReviewSession(existing.session_id)) return NextResponse.json({ success: false, error: REVIEW_READ_ONLY_MESSAGE }, { status: 409 });
     const transfers = await getProposalTransfers();
     const current = { ...existing, ...transfers[body.id] };
     const action = body.transfer_action || (body.transfer_requested === true && !current.transfer_requested ? 'REQUEST' : '');

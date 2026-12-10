@@ -1,5 +1,6 @@
 'use client';
 
+import { isLockedReviewSession, REVIEW_READ_ONLY_MESSAGE } from '@/lib/reviewLock';
 import React, { useState, useEffect, useMemo, Suspense } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
@@ -35,6 +36,7 @@ function AdminStage1Content() {
 
   const [sessions, setSessions] = useState<EvaluationSession[]>([]);
   const [selectedSessionId, setSelectedSessionId] = useState<string>('');
+  const readOnly = isLockedReviewSession(selectedSessionId);
   const [proposals, setProposals] = useState<Proposal[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
 
@@ -373,6 +375,7 @@ function AdminStage1Content() {
 
   // 점수 및 마감여부 저장
   const handleSaveScores = async () => {
+    if (readOnly) return;
     if (!selectedProposal || !selectedSessionId) return;
     setSavingScores(true);
 
@@ -510,6 +513,7 @@ function AdminStage1Content() {
 
   return (
     <div className="space-y-4 sm:space-y-5">
+      {readOnly && <p role="status" className="rounded-xl border border-blue-200 bg-blue-50 p-4 text-base font-semibold text-blue-900">심사 종료 · 조회 전용 — {REVIEW_READ_ONLY_MESSAGE}</p>}
       {/* 1. 상단 회차 선택 및 네비게이션 */}
       <div className="bg-white rounded-2xl border border-amber-200 p-4 sm:p-5 shadow-sm bg-gradient-to-r from-amber-50/70 via-white to-amber-50/40 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex items-center gap-3.5">
@@ -985,7 +989,7 @@ function AdminStage1Content() {
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => setIsEditingScores(!isEditingScores)}
-                  disabled={modalLoading || modalScoreError}
+                  disabled={modalLoading || modalScoreError || readOnly}
                   className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition flex items-center gap-1.5 ${
                     isEditingScores
                       ? 'bg-amber-500 text-white border-amber-600'
@@ -1068,7 +1072,8 @@ function AdminStage1Content() {
                     <input
                       type="radio"
                       name="modal_is_closed"
-                      checked={isClosed}
+                      disabled={readOnly}
+                    checked={isClosed}
                       onChange={() => setIsClosed(true)}
                       className="text-sky-600"
                     />
@@ -1079,6 +1084,7 @@ function AdminStage1Content() {
                       type="radio"
                       name="modal_is_closed"
                       checked={!isClosed}
+                      disabled={readOnly}
                       onChange={() => setIsClosed(false)}
                       className="text-sky-600"
                     />
@@ -1098,6 +1104,7 @@ function AdminStage1Content() {
                 )}
                 <span className="font-bold text-slate-700">최종 판정:</span>
                 <select
+                  disabled={readOnly}
                   value={finalDecision}
                   onChange={(e) => setFinalDecision(e.target.value)}
                   className={`bg-white border font-bold text-xs rounded-lg px-2.5 py-1 ${
@@ -1164,7 +1171,7 @@ function AdminStage1Content() {
 
                         {/* 창의성 */}
                         <td className="py-1 px-1 bg-sky-50/30">
-                          {isEditingScores ? (
+                          {isEditingScores && !readOnly ? (
                             <input
                               type="number"
                               min={0}
@@ -1180,7 +1187,7 @@ function AdminStage1Content() {
 
                         {/* 실현성 */}
                         <td className="py-1 px-1 bg-sky-50/30">
-                          {isEditingScores ? (
+                          {isEditingScores && !readOnly ? (
                             <input
                               type="number"
                               min={0}
@@ -1196,7 +1203,7 @@ function AdminStage1Content() {
 
                         {/* 효과성 */}
                         <td className="py-1 px-1 bg-sky-50/30">
-                          {isEditingScores ? (
+                          {isEditingScores && !readOnly ? (
                             <input
                               type="number"
                               min={0}
@@ -1212,7 +1219,7 @@ function AdminStage1Content() {
 
                         {/* 전파성 */}
                         <td className="py-1 px-1 bg-sky-50/30">
-                          {isEditingScores ? (
+                          {isEditingScores && !readOnly ? (
                             <input
                               type="number"
                               min={0}
@@ -1233,7 +1240,7 @@ function AdminStage1Content() {
 
                         {/* 의견 */}
                         <td className="py-2 px-3 text-left align-middle">
-                          {isEditingScores ? (
+                          {isEditingScores && !readOnly ? (
                             <textarea
                               rows={2}
                               value={score.opinion}
@@ -1253,7 +1260,7 @@ function AdminStage1Content() {
                             <div className="flex items-center justify-center gap-1">
                               <button
                                 type="button"
-                                disabled={savingScores}
+                                disabled={savingScores || readOnly}
                                 onClick={() => handleAdminCancelJudgeSubmit(score.judge_name)}
                                 className="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold text-xs transition disabled:opacity-50 whitespace-nowrap"
                               >
@@ -1261,7 +1268,7 @@ function AdminStage1Content() {
                               </button>
                               <button
                                 type="button"
-                                disabled={savingScores}
+                                disabled={savingScores || readOnly}
                                 onClick={() => handleAdminResetJudgeScore(score.judge_name)}
                                 className="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 font-bold text-xs transition disabled:opacity-50 whitespace-nowrap"
                               >
@@ -1271,7 +1278,7 @@ function AdminStage1Content() {
                           ) : isJudgeDraft || hasScoreData ? (
                             <button
                               type="button"
-                              disabled={savingScores}
+                              disabled={savingScores || readOnly}
                               onClick={() => handleAdminResetJudgeScore(score.judge_name)}
                               className="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 font-bold text-xs transition disabled:opacity-50 whitespace-nowrap"
                             >
@@ -1325,7 +1332,7 @@ function AdminStage1Content() {
                 <button
                   type="button"
                   onClick={handleSaveScores}
-                  disabled={savingScores}
+                  disabled={savingScores || readOnly}
                   className="px-5 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-xs shadow-md shadow-sky-600/20 flex items-center gap-1.5 disabled:opacity-50"
                 >
                   <Save className="w-4 h-4" />

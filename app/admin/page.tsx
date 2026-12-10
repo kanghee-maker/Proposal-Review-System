@@ -1,5 +1,6 @@
 'use client';
 
+import { isLockedReviewSession, REVIEW_READ_ONLY_MESSAGE } from '@/lib/reviewLock';
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -76,6 +77,7 @@ export default function AdminDashboardPage() {
 
   const openDeleteModal = (s: EvaluationSession, e: React.MouseEvent) => {
     e.stopPropagation();
+    if (isLockedReviewSession(s.id)) { alert(REVIEW_READ_ONLY_MESSAGE); return; }
     setDeleteSession(s);
     setDeletePassword('');
     setDeleteError('');
@@ -164,6 +166,7 @@ export default function AdminDashboardPage() {
   // 수정 모달 열기
   const openEditModal = (s: EvaluationSession, e: React.MouseEvent) => {
     e.stopPropagation();
+    if (isLockedReviewSession(s.id)) { alert(REVIEW_READ_ONLY_MESSAGE); return; }
     setEditSessionId(s.id);
     setEditTitle(s.title);
     setEditYear(s.year || '2026');
@@ -471,6 +474,7 @@ export default function AdminDashboardPage() {
                         {/* 이름 수정 버튼 */}
                         <button
                           type="button"
+                          disabled={isLockedReviewSession(s.id)}
                           onClick={(e) => openEditModal(s, e)}
                           className="px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-sky-600 bg-slate-100 hover:bg-sky-50 border border-slate-200 transition inline-flex shrink-0 whitespace-nowrap items-center gap-1"
                           title="제안평가 이름 및 정보 수정"
@@ -481,6 +485,7 @@ export default function AdminDashboardPage() {
                         {/* 삭제 버튼 */}
                         <button
                           type="button"
+                          disabled={isLockedReviewSession(s.id)}
                           onClick={(e) => openDeleteModal(s, e)}
                           className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 border border-slate-200 hover:border-rose-200 transition"
                           title="제안평가 회차 삭제"

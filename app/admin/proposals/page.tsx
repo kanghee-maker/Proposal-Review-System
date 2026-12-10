@@ -1,6 +1,7 @@
 'use client';
 
 import TransferHistory from '@/app/TransferHistory';
+import { isLockedReviewSession, REVIEW_READ_ONLY_MESSAGE } from '@/lib/reviewLock';
 import React, { useState, useEffect, useRef, Suspense } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
@@ -146,6 +147,7 @@ function AdminProposalsContent() {
   };
 
   const handleSaveProposal = async () => {
+    if (isLockedReviewSession(selectedProposal?.session_id)) return;
     if (!selectedProposal) return;
     setSaving(true);
     try {
@@ -177,6 +179,7 @@ function AdminProposalsContent() {
   };
 
   const handleApproveTransfer = async () => {
+    if (isLockedReviewSession(selectedProposal?.session_id)) return;
     if (!selectedProposal || !selectedProposal.transfer_target_dept) return;
     const targetDept = selectedProposal.transfer_target_dept;
     const found = departments.find(d => d.department === targetDept);
@@ -296,6 +299,7 @@ function AdminProposalsContent() {
   };
 
   const handleDeleteAttachment = async (proposalId: string, attachmentId: string, fileName: string) => {
+    if (isLockedReviewSession(proposals.find(p => p.id === proposalId)?.session_id)) return;
     if (!confirm(`'${fileName}' 첨부파일을 삭제하시겠습니까?`)) return;
     setDeletingAttId(attachmentId);
     try {
@@ -381,7 +385,7 @@ function AdminProposalsContent() {
               </span>
               <span className="text-[14px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 flex items-center gap-1">
                 <Clock className="w-2.5 h-2.5" />
-                {currentSession?.status === 'ACTIVE' ? '진행중' : currentSession?.status}
+                {isLockedReviewSession(currentSession?.id) ? '심사 종료 · 조회 전용' : currentSession?.status === 'ACTIVE' ? '진행중' : currentSession?.status}
               </span>
             </div>
             <div className="flex items-center gap-2">
@@ -787,7 +791,7 @@ function AdminProposalsContent() {
                 <input
                   type="file"
                   multiple
-                  disabled={uploadingFiles}
+                  disabled={uploadingFiles || isLockedReviewSession(attachModalProposal?.session_id)}
                   onChange={(e) => handleUploadAttachments(e, attachModalProposal)}
                   className="absolute inset-0 w-full h-full opacity-0 cursor-pointer disabled:cursor-not-allowed"
                 />
@@ -843,7 +847,7 @@ function AdminProposalsContent() {
                           <button
                             type="button"
                             onClick={() => handleDeleteAttachment(attachModalProposal.id, att.id, att.name)}
-                            disabled={deletingAttId === att.id}
+                            disabled={deletingAttId === att.id || isLockedReviewSession(attachModalProposal?.session_id)}
                             className="p-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 transition disabled:opacity-50"
                             title="첨부파일 삭제"
                           >
@@ -931,7 +935,7 @@ function AdminProposalsContent() {
                   <button
                     type="button"
                     onClick={handleApproveTransfer}
-                    disabled={saving}
+                    disabled={saving || isLockedReviewSession(selectedProposal?.session_id)}
                     className="w-full py-2 bg-amber-600 hover:bg-amber-500 text-white font-bold rounded-lg text-xs shadow-xs transition flex items-center justify-center gap-1.5"
                   >
                     <Check className="w-4 h-4" />
@@ -940,14 +944,15 @@ function AdminProposalsContent() {
                 </div>
               )}
 
-              {selectedProposal.transfer_requested && <button type="button" disabled={saving} onClick={()=>handleTransferReview('REJECT')} className="w-full rounded-lg bg-rose-700 text-white font-bold py-2 disabled:opacity-50">반려 처리 (현재 담당 부서 유지)</button>}
+              {selectedProposal.transfer_requested && <button type="button" disabled={saving || isLockedReviewSession(selectedProposal?.session_id)} onClick={()=>handleTransferReview('REJECT')} className="w-full rounded-lg bg-rose-700 text-white font-bold py-2 disabled:opacity-50">반려 처리 (현재 담당 부서 유지)</button>}
               {/* 담당 부서 빠른 변경 */}
               <div>
                 <label className="block font-semibold text-slate-700 mb-1">
                   담당 부서 빠른 선택 (2026 조직도 기준)
                 </label>
                 <select
-                  value={editDepartment}
+                  disabled={isLockedReviewSession(selectedProposal?.session_id)}
+                    value={editDepartment}
                   onChange={handleDeptSelectChange}
                   className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-500 text-xs"
                 >
@@ -964,6 +969,7 @@ function AdminProposalsContent() {
                   <label className="block text-[15px] font-semibold text-slate-600 mb-1">본부/부문</label>
                   <input
                     type="text"
+                    disabled={isLockedReviewSession(selectedProposal?.session_id)}
                     value={editDivision}
                     onChange={(e) => setEditDivision(e.target.value)}
                     className="w-full bg-slate-100 border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-700 text-xs"
@@ -973,6 +979,7 @@ function AdminProposalsContent() {
                   <label className="block text-[15px] font-semibold text-slate-600 mb-1">처/실/단</label>
                   <input
                     type="text"
+                    disabled={isLockedReviewSession(selectedProposal?.session_id)}
                     value={editOffice}
                     onChange={(e) => setEditOffice(e.target.value)}
                     className="w-full bg-slate-100 border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-700 text-xs"
@@ -982,6 +989,7 @@ function AdminProposalsContent() {
                   <label className="block text-[15px] font-semibold text-slate-600 mb-1">담당 부</label>
                   <input
                     type="text"
+                    disabled={isLockedReviewSession(selectedProposal?.session_id)}
                     value={editDepartment}
                     onChange={(e) => setEditDepartment(e.target.value)}
                     className="w-full bg-slate-100 border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-700 text-xs"
@@ -994,7 +1002,8 @@ function AdminProposalsContent() {
                   부서 평가(0차 평가) 진행 상태
                 </label>
                 <select
-                  value={editStatus}
+                  disabled={isLockedReviewSession(selectedProposal?.session_id)}
+                    value={editStatus}
                   onChange={(e) => setEditStatus(e.target.value)}
                   className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-500 text-xs"
                 >
@@ -1014,7 +1023,7 @@ function AdminProposalsContent() {
               </button>
               <button
                 onClick={handleSaveProposal}
-                disabled={saving}
+                disabled={saving || isLockedReviewSession(selectedProposal?.session_id)}
                 className="px-5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-semibold shadow-sm flex items-center gap-1.5"
               >
                 <Check className="w-4 h-4" />
