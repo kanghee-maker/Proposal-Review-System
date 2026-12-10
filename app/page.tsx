@@ -328,212 +328,84 @@ export default function Home() {
 
         <ReviewRoadmap />
 
-        {/* 4 Roles Card Grid (2x2 balanced layout) */}
-        <div className="grid md:grid-cols-2 gap-6 max-w-6xl mx-auto w-full">
-          {/* 1. 관리자 (Admin) 카드 */}
-          <div className="bg-white rounded-2xl border-2 border-slate-200 p-6 sm:p-7 flex flex-col justify-between shadow-lg shadow-slate-100 hover:border-[#1768d5] transition group">
-            <div>
-              <div className="w-12 h-12 rounded-2xl bg-blue-50 text-[#1768d5] flex items-center justify-center mb-5 group-hover:scale-105 transition">
-                <Shield className="w-6 h-6" />
-              </div>
-              <h3 className="text-xl font-bold text-slate-900 mb-2">총괄 관리자 로그인</h3>
-              <p className="text-xs sm:text-sm text-slate-600 mb-6 leading-6 md:min-h-[4.5rem]">
-                제안 등록·부서 배정·심사 현황과 결과를 관리합니다.
-              </p>
-
-              <div className="space-y-2 text-xs text-slate-700 mb-6 bg-slate-50 p-4 rounded-xl border border-slate-200">
-                <div className="flex items-center gap-2">
-                  <CheckCircle className="w-4 h-4 text-[#1768d5] flex-shrink-0" />
-                  <span>제안평가 회차 &amp; 제안 엑셀 일괄 관리</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle className="w-4 h-4 text-[#1768d5] flex-shrink-0" />
-                  <span>2026 조직도 및 부서/위원 비밀번호 관리</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle className="w-4 h-4 text-[#1768d5] flex-shrink-0" />
-                  <span>0차 부서평가 취합 &amp; 1차 심사 연계</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle className="w-4 h-4 text-[#1768d5] flex-shrink-0" />
-                  <span>1차 제안심사 집계 및 최종 판정 마감</span>
-                </div>
-              </div>
+        {/* Compact login cards */}
+        <div className="mx-auto grid w-full max-w-5xl gap-4 md:grid-cols-4">
+          <section aria-labelledby="admin-login-title" className="relative flex flex-col rounded-2xl border border-blue-200 bg-white p-4 pt-8 sm:p-5 sm:pt-8 md:col-span-2">
+            <span aria-hidden="true" className="absolute top-2 left-3 flex h-5 w-5 items-center justify-center rounded-full bg-blue-100 text-xs font-bold text-blue-700 ring-2 ring-white">1</span>
+            <div className="flex items-center gap-3">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-[#1768d5]"><Shield className="h-5 w-5" /></span>
+              <h3 id="admin-login-title" className="text-lg font-bold text-slate-900">총괄 관리자 로그인</h3>
             </div>
-
-            <button
-              onClick={openAdminModal}
-              className="w-full py-3.5 px-4 rounded-xl bg-[#1768d5] hover:bg-[#1357b3] font-semibold text-white shadow-lg shadow-blue-500/25 flex items-center justify-center gap-2 transition text-sm"
-            >
-              <Lock className="w-4 h-4" />
-              <span>관리자 모드로 입장</span>
-              <ChevronRight className="w-4 h-4 ml-auto" />
+            <p className="mb-4 mt-2 text-sm leading-6 text-slate-600">제안 등록·부서 배정·심사 현황과 결과를 관리합니다.</p>
+            <button type="button" onClick={openAdminModal} className="mt-auto flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#1768d5] px-3 py-2.5 text-sm font-semibold text-white transition hover:bg-[#1357b3]">
+              <Lock className="h-4 w-4 shrink-0" /><span>관리자 모드로 입장 (비밀번호 입력)</span>
             </button>
-            <button type="button" onClick={() => { openAdminModal(); setAdminDestination('/stage0-stats'); }} className="mt-3 flex items-center justify-center gap-2 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm font-semibold text-amber-900 hover:bg-amber-100">
-              <Lock className="h-4 w-4" /> 0차 평가 통계 조회
+          </section>
+
+          <section aria-labelledby="department-login-title" className="relative flex flex-col rounded-2xl border border-emerald-200 bg-emerald-50/50 p-4 pt-8 sm:p-5 sm:pt-8 md:col-span-2">
+            <span aria-hidden="true" className="absolute top-2 left-3 flex h-5 w-5 items-center justify-center rounded-full bg-emerald-100 text-xs font-bold text-emerald-700 ring-2 ring-white">2</span>
+            <div className="flex items-center gap-3">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700"><Users className="h-5 w-5" /></span>
+              <h3 id="department-login-title" className="text-lg font-bold text-emerald-900">0차 부서 평가자 로그인</h3>
+            </div>
+            <p className="mb-4 mt-2 text-sm leading-6 text-slate-600">배정된 제안의 수용 여부와 검토의견을 작성합니다.</p>
+            <form onSubmit={handleEvaluatorCheck} className="mt-auto grid gap-2 sm:grid-cols-[minmax(0,1fr)_auto]">
+              <label className="sr-only" htmlFor="department-login-select">담당 부서 선택</label>
+              <select id="department-login-select" value={selectedDept} onChange={e => setSelectedDept(e.target.value)} className="min-h-11 min-w-0 w-full rounded-xl border border-emerald-300 bg-white px-3 py-2.5 text-sm text-emerald-900 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                {departments.map(dept => <option key={dept.code} value={dept.department}>[{dept.office}] {dept.department}</option>)}
+              </select>
+              <button type="submit" disabled={deptLoading} className="flex min-h-11 items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-700 disabled:opacity-50">
+                <KeyRound className="h-4 w-4" /><span>{deptLoading ? '확인 중...' : '평가함 입장'}</span>
+              </button>
+            </form>
+          </section>
+
+          <section aria-labelledby="stage1-login-title" className="relative flex flex-col rounded-2xl border border-amber-200 bg-amber-50/50 p-4 pt-8 sm:p-5 sm:pt-8 md:col-span-2">
+            <span aria-hidden="true" className="absolute top-2 left-3 flex h-5 w-5 items-center justify-center rounded-full bg-amber-100 text-xs font-bold text-amber-700 ring-2 ring-white">3</span>
+            <div className="flex items-center gap-3">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-amber-700"><Award className="h-5 w-5" /></span>
+              <h3 id="stage1-login-title" className="text-lg font-bold text-slate-900">1차 제안심사 평가자 로그인</h3>
+            </div>
+            <p className="mb-4 mt-2 text-sm leading-6 text-slate-600">0차 검토를 통과한 제안의 점수와 심사의견을 작성합니다.</p>
+            <form onSubmit={handleStage1EvaluatorCheck} className="mt-auto grid gap-2 sm:grid-cols-[minmax(0,1fr)_auto]">
+              <label className="sr-only" htmlFor="stage1-login-select">1차 심사위원 선택</label>
+              <select id="stage1-login-select" value={selectedJudge} onChange={e => setSelectedJudge(e.target.value)} className="min-h-11 min-w-0 w-full rounded-xl border border-amber-300 bg-white px-3 py-2.5 text-sm text-amber-900 focus:outline-none focus:ring-2 focus:ring-amber-500">
+                {DEFAULT_STAGE1_JUDGES.map(judge => <option key={judge.id} value={judge.name}>[{judge.dept}] {judge.title} ({judge.name.slice(0, 1)}00)</option>)}
+              </select>
+              <button type="submit" disabled={stage1Loading} className="flex min-h-11 items-center justify-center gap-2 rounded-xl bg-amber-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-amber-700 disabled:opacity-50">
+                <KeyRound className="h-4 w-4" /><span>{stage1Loading ? '확인 중...' : '평가함 입장'}</span>
+              </button>
+            </form>
+          </section>
+
+          <section aria-labelledby="stage2-login-title" className="relative flex flex-col rounded-2xl border border-cyan-200 bg-cyan-50/50 p-4 pt-8 sm:p-5 sm:pt-8 md:col-span-2">
+            <span aria-hidden="true" className="absolute top-2 left-3 flex h-5 w-5 items-center justify-center rounded-full bg-cyan-100 text-xs font-bold text-cyan-700 ring-2 ring-white">4</span>
+            <div className="flex items-center gap-3">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-cyan-100 text-cyan-700"><CheckCircle className="h-5 w-5" /></span>
+              <h3 id="stage2-login-title" className="text-lg font-bold text-slate-900">2차 제안심사 평가자 로그인</h3>
+            </div>
+            <p className="mb-4 mt-2 text-sm leading-6 text-slate-600">1차 심사결과를 바탕으로 최종 심사합니다.</p>
+            <button type="button" disabled className="mt-auto flex min-h-11 w-full cursor-not-allowed items-center justify-center gap-2 rounded-xl bg-cyan-100 px-3 py-2.5 text-sm font-semibold text-cyan-800">
+              <Lock className="h-4 w-4 shrink-0" /><span>2차 평가함 입장 (준비 중)</span>
             </button>
-          </div>
+          </section>
 
-          {/* 2. 0차 부서 평가자 (Stage 0 Evaluator) 카드 - 추가제안 심사 */}
-          <div className="bg-emerald-50/60 rounded-2xl border-2 border-emerald-300 p-6 sm:p-7 flex flex-col justify-between shadow-sm transition group">
-            <div>
-              <div className="flex items-center justify-between mb-5">
-                <div className="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
-                  <Users className="w-6 h-6" />
-                </div>
-                <span className="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 text-xs font-bold">
-                  0차 부서평가
-                </span>
-              </div>
-              <h3 className="text-xl font-bold text-emerald-800 mb-2">0차 부서 평가자 로그인</h3>
-              <p className="text-xs sm:text-sm text-emerald-700 mb-6 leading-6 md:min-h-[4.5rem]">
-                배정된 제안의 수용 여부와 검토의견을 작성합니다.
-              </p>
-
-              <form onSubmit={handleEvaluatorCheck} className="space-y-4 mb-4">
-                <div>
-                  <label className="block text-xs font-semibold text-emerald-700 mb-1.5">
-                    담당 부서 선택
-                  </label>
-                  <select
-                    value={selectedDept}
-                    onChange={(e) => setSelectedDept(e.target.value)}
-                    className="w-full bg-white border border-emerald-300 text-emerald-800 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none"
-                  >
-                    {departments.map((dept) => (
-                      <option key={dept.code} value={dept.department}>
-                        [{dept.office}] {dept.department}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-                <button
-                  type="submit"
-                  disabled={deptLoading}
-                  className="w-full py-3.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 font-semibold text-white shadow-sm flex items-center justify-center gap-2 transition mt-2 disabled:opacity-50 text-sm"
-                >
-                  <KeyRound className="w-4 h-4" />
-                  <span>{deptLoading ? '부서 확인 중...' : '0차 부서 평가함 입장'}</span>
-                  <ChevronRight className="w-4 h-4 ml-auto" />
-                </button>
-              </form>
+          <section aria-labelledby="contest-login-title" className="relative flex flex-col rounded-2xl border border-indigo-200 bg-indigo-50/40 p-4 sm:p-5 md:col-span-2 md:col-start-2">
+            <div className="flex items-center gap-3">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-indigo-100 text-indigo-700"><Sparkles className="h-5 w-5" /></span>
+              <h3 id="contest-login-title" className="text-lg font-bold text-slate-900">우수제안발표대회 심사 로그인</h3>
             </div>
-
-            {/* 안내 문구 */}
-            <div className="mt-2 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-700 leading-relaxed text-left">
-              <p className="text-[14px]">
-                부서별 비밀번호로 로그인해 주세요. 기존 마감 회차는 조회만 가능합니다.
-              </p>
-            </div>
-          </div>
-
-          {/* 3. 1차 제안심사 평가자 (Stage 1 Judge) 카드 - 주황색 계열 신설 */}
-          <div className="bg-amber-50/60 rounded-2xl border-2 border-amber-300 p-6 sm:p-7 flex flex-col justify-between shadow-sm transition group relative overflow-hidden">
-            <div>
-              <div className="flex items-center justify-between mb-5">
-                <div className="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 border border-amber-200 flex items-center justify-center group-hover:scale-105 transition">
-                  <Award className="w-6 h-6" />
-                </div>
-                <span className="px-2.5 py-1 rounded-full bg-amber-100 text-amber-700 border border-amber-300 text-xs font-bold">
-                  1차 심사위원 전용 (12인)
-                </span>
-              </div>
-              <h3 className="text-xl font-bold text-slate-900 mb-2">1차 제안심사 평가자 로그인</h3>
-              <p className="text-xs sm:text-sm text-amber-800 mb-6 leading-6 md:min-h-[4.5rem]">
-                0차 검토를 통과한 제안의 점수와 심사의견을 작성합니다.
-              </p>
-
-              <form onSubmit={handleStage1EvaluatorCheck} className="space-y-4 mb-4">
-                <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1.5">
-                    담당 부서(1차 심사위원) 선택 <span className="text-amber-700">*</span>
-                  </label>
-                  <select
-                    value={selectedJudge}
-                    onChange={(e) => setSelectedJudge(e.target.value)}
-                    className="w-full bg-white border border-amber-300 text-amber-800 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none"
-                  >
-                    {DEFAULT_STAGE1_JUDGES.map((judge) => (
-                      <option key={judge.id} value={judge.name}>
-                        [{judge.dept}] {judge.title} ({judge.name})
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-                <button
-                  type="submit"
-                  disabled={stage1Loading}
-                  className="w-full py-3.5 px-4 rounded-xl bg-amber-600 hover:bg-amber-700 font-semibold text-white shadow-sm flex items-center justify-center gap-2 transition mt-2 disabled:opacity-50 text-sm"
-                >
-                  <KeyRound className="w-4 h-4" />
-                  <span>{stage1Loading ? '심사위원 확인 중...' : '1차 제안심사 입장'}</span>
-                  <ChevronRight className="w-4 h-4 ml-auto" />
-                </button>
-              </form>
-            </div>
-
-            {/* 안내 문구 */}
-            <div className="mt-2 p-3 rounded-xl bg-white border border-amber-200/80 text-xs text-slate-700 leading-relaxed text-left">
-              <p className="text-[14px]">
-                심사위원별 비밀번호로 로그인해 주세요. 기존 마감 회차는 조회만 가능합니다.
-              </p>
-            </div>
-          </div>
-
-          {/* 4. 우수제안발표대회 심사 (번외) 카드 - 보라/인디고 계열 신설 */}
-          <div className="bg-white rounded-2xl border-2 border-indigo-300 p-6 sm:p-7 flex flex-col justify-between shadow-lg shadow-indigo-100/60 hover:border-indigo-600 transition group relative overflow-hidden">
-            <div>
-              <div className="flex items-center justify-between mb-5">
-                <div className="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 border border-indigo-200 flex items-center justify-center group-hover:scale-105 transition">
-                  <Sparkles className="w-6 h-6" />
-                </div>
-                <span className="px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-800 border border-indigo-300 text-xs font-bold">
-                  번외 심사 · 4인 전용
-                </span>
-              </div>
-              <h3 className="text-xl font-bold text-slate-900 mb-2">우수제안발표대회 심사 로그인</h3>
-              <p className="text-xs sm:text-sm text-slate-600 mb-6 leading-6 md:min-h-[4.5rem]">
-                각 처(9개 처·실·단) 대표 우수제안에 대해 4인의 심사위원이 항목별 등급(S·A·B·C)을 선택하여 발표대회 심사를 진행합니다.
-              </p>
-
-              <form onSubmit={handleContestEvaluatorCheck} className="space-y-4 mb-4">
-                <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1.5">
-                    우수제안발표대회 심사위원 선택 <span className="text-indigo-600">*</span>
-                  </label>
-                  <select
-                    value={selectedContestJudge}
-                    onChange={(e) => setSelectedContestJudge(e.target.value)}
-                    className="w-full bg-indigo-50/40 border border-indigo-300 text-slate-900 font-semibold rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
-                  >
-                    {DEFAULT_CONTEST_JUDGES.map((judge) => (
-                      <option key={judge.id} value={judge.name}>
-                        {judge.name} ({judge.dept})
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-                <button
-                  type="submit"
-                  disabled={contestLoading}
-                  className="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 font-semibold text-white shadow-lg shadow-indigo-600/25 flex items-center justify-center gap-2 transition mt-2 disabled:opacity-50 text-sm"
-                >
-                  <KeyRound className="w-4 h-4" />
-                  <span>{contestLoading ? '심사위원 확인 중...' : '우수제안발표대회 심사함 입장'}</span>
-                  <ChevronRight className="w-4 h-4 ml-auto" />
-                </button>
-              </form>
-            </div>
-
-            <div className="mt-2 p-3 rounded-xl bg-indigo-50/60 border border-indigo-200/80 text-xs text-slate-700 leading-relaxed text-left">
-              <p className="text-[14px]">
-                ※ 창의성·실용성·효과성은 각 30점(S 30 / A 25 / B 20 / C 15), 전파성은 10점(S 10 / A 8 / B 6 / C 4)으로 <strong className="text-indigo-700 font-bold">총 100점 만점</strong>으로 평가합니다.
-              </p>
-            </div>
-          </div>
+            <p className="mb-4 mt-2 text-sm leading-6 text-slate-600">처·실·단 대표 제안을 항목별로 채점합니다.</p>
+            <form onSubmit={handleContestEvaluatorCheck} className="mt-auto grid gap-2 sm:grid-cols-[minmax(0,1fr)_auto]">
+              <label className="sr-only" htmlFor="contest-login-select">우수제안발표대회 심사위원 선택</label>
+              <select id="contest-login-select" value={selectedContestJudge} onChange={e => setSelectedContestJudge(e.target.value)} className="min-h-11 min-w-0 w-full rounded-xl border border-indigo-300 bg-white px-3 py-2.5 text-sm text-indigo-900 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                {DEFAULT_CONTEST_JUDGES.map(judge => <option key={judge.id} value={judge.name}>{judge.name} ({judge.dept})</option>)}
+              </select>
+              <button type="submit" disabled={contestLoading} className="flex min-h-11 items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-50">
+                <KeyRound className="h-4 w-4" /><span>{contestLoading ? '확인 중...' : '심사함 입장'}</span>
+              </button>
+            </form>
+          </section>
         </div>
       </main>
 
@@ -659,7 +531,7 @@ export default function Home() {
               </div>
               <div>
                 <h3 className="text-lg font-bold text-slate-900">
-                  [{selectedJudgeInfo.dept}] {selectedJudgeInfo.name} 위원 인증
+                  [{selectedJudgeInfo.dept}] {selectedJudgeInfo.title} ({selectedJudgeInfo.name.slice(0, 1)}00) 위원 인증
                 </h3>
                 <p className="text-xs text-slate-500">심사위원 비밀번호를 입력해 주세요.</p>
               </div>
