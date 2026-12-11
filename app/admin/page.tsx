@@ -1,6 +1,7 @@
 'use client';
 
 import { isLockedReviewSession, REVIEW_READ_ONLY_MESSAGE } from '@/lib/reviewLock';
+import { canReviewSession, sortReviewSessions } from '@/lib/reviewAccess';
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -129,15 +130,16 @@ export default function AdminDashboardPage() {
     setLoading(true);
     fetch(`/api/sessions?_t=${Date.now()}`, { cache: 'no-store' })
       .then(res => res.json())
-      .then(data => {
-        setSessions(data);
+      .then((data: EvaluationSession[]) => {
+        const ordered = sortReviewSessions(data);
+        setSessions(ordered);
         if (typeof window !== 'undefined') {
           const savedActive = localStorage.getItem('gcuc_active_session_id');
-          if (savedActive && data.some((s: EvaluationSession) => s.id === savedActive)) {
-            setActiveSessionId(savedActive);
-          } else if (data.length > 0) {
-            setActiveSessionId(data[0].id);
-            localStorage.setItem('gcuc_active_session_id', data[0].id);
+          const saved = ordered.find(s => s.id === savedActive);
+          const initial = (canReviewSession(saved) ? saved : ordered.find(canReviewSession)) || saved || ordered[0];
+          if (initial) {
+            setActiveSessionId(initial.id);
+            localStorage.setItem('gcuc_active_session_id', initial.id);
           } else {
             setActiveSessionId('');
             localStorage.removeItem('gcuc_active_session_id');
@@ -460,11 +462,12 @@ export default function AdminDashboardPage() {
                         ) : (
                           <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 inline-flex shrink-0 whitespace-nowrap items-center gap-1">
                             <Clock className="w-3 h-3" />
-                            {s.status === 'CLOSED'
-                              ? '부서평가(0차)평가 완료'
-                              : s.status === 'ACTIVE' ? '부서 평가(0차 평가) 진행중' : s.status}
+                            부서 평가(0차 평가)
                           </span>
                         )}
+                        <span className={`text-xs font-bold px-2.5 py-1 rounded-full border ${canReviewSession(s) ? 'bg-sky-50 text-sky-800 border-sky-200' : 'bg-slate-50 text-slate-600 border-slate-200'}`}>
+                          {isLockedReviewSession(s.id) ? '평가완료 · 조회 전용' : canReviewSession(s) ? '심사중' : s.status === 'DRAFT' ? '심사대기' : '조회 전용'}
+                        </span>
                       </div>
 
                       <div className="flex flex-wrap items-center justify-end gap-2 border-t border-slate-100 pt-3">
