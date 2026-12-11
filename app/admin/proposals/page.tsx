@@ -2,6 +2,7 @@
 
 import TransferHistory from '@/app/TransferHistory';
 import { isLockedReviewSession, REVIEW_READ_ONLY_MESSAGE } from '@/lib/reviewLock';
+import { canReviewSession, isAdditionalDuplicateProposal, sortReviewSessions } from '@/lib/reviewAccess';
 import React, { useState, useEffect, useRef, Suspense } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
@@ -45,7 +46,8 @@ function AdminProposalsContent() {
     fetch(`/api/sessions?_t=${Date.now()}`, { cache: 'no-store' })
       .then(res => res.json())
       .then((sessionList: EvaluationSession[]) => {
-        setSessions(sessionList);
+        const orderedSessions = sortReviewSessions(sessionList);
+        setSessions(orderedSessions);
 
         if (!sessionList || sessionList.length === 0) {
           setSelectedSessionId('');
@@ -55,15 +57,15 @@ function AdminProposalsContent() {
         }
 
         const urlSessionId = searchParams.get('session_id');
-        let initialId = urlSessionId;
-
-        if (!initialId && typeof window !== 'undefined') {
-          initialId = localStorage.getItem('gcuc_active_session_id') || '';
-        }
-
-        if (!initialId || !sessionList.some(s => s.id === initialId)) {
-          initialId = sessionList[0]?.id || '';
-        }
+        const savedId = typeof window !== 'undefined' ? localStorage.getItem('gcuc_active_session_id') : '';
+        const explicitSession = orderedSessions.find(s => s.id === urlSessionId);
+        const savedSession = orderedSessions.find(s => s.id === savedId);
+        // A previous visit to the completed round must not hide the new active review.
+        // An explicitly selected old round remains available for read-only inspection.
+        const initialId = explicitSession?.id ||
+          (canReviewSession(savedSession) ? savedSession?.id : undefined) ||
+          orderedSessions.find(s => s.stage === 'STAGE_0' && canReviewSession(s))?.id ||
+          orderedSessions.find(canReviewSession)?.id || savedSession?.id || orderedSessions[0]?.id || '';
 
         setSelectedSessionId(initialId);
         if (initialId && typeof window !== 'undefined') {
@@ -334,6 +336,21 @@ function AdminProposalsContent() {
   };
 
   const currentSession = sessions.find(s => s.id === selectedSessionId);
+  const reviewOpen = canReviewSession(currentSession);
+  const duplicateCount = proposals.filter(isAdditionalDuplicateProposal).length;
+  const pendingReviewCount = proposals.filter(p => !isAdditionalDuplicateProposal(p) && p.status !== '평가완료').length;
+
+  const renderProposalStatus = (p: Proposal, compact = false) => {
+    const duplicate = isAdditionalDuplicateProposal(p);
+    const complete = p.status === '평가완료';
+    const label = duplicate ? '중복 · 조회 전용' : complete ? '평가완료' : reviewOpen
+      ? `심사중 · ${p.status === '평가작성중' ? '작성중' : '미작성'}` : p.status;
+    return <span className={`inline-block rounded-full font-semibold border ${compact ? 'px-2 py-0.5 text-[14px]' : 'px-2.5 py-1 text-[15px]'} ${
+      duplicate ? 'bg-slate-100 text-slate-600 border-slate-200' : complete
+        ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : reviewOpen || p.status === '평가작성중'
+          ? 'bg-sky-50 text-sky-700 border-sky-200' : 'bg-slate-100 text-slate-500 border-slate-200'
+    }`}>{label}</span>;
+  };
 
   const transferCount = proposals.filter(p => p.transfer_requested).length;
 
@@ -353,6 +370,10 @@ function AdminProposalsContent() {
       if (!p.transfer_requested) return false;
     } else if (statusFilter === '이관처리이력') {
       if (!p.transfer_status && !p.transfer_history?.length) return false;
+    } else if (statusFilter === '심사중') {
+      if (!reviewOpen || isAdditionalDuplicateProposal(p) || p.status === '평가완료') return false;
+    } else if (statusFilter === '중복조회') {
+      if (!isAdditionalDuplicateProposal(p)) return false;
     } else if (statusFilter !== '전체' && p.status !== statusFilter) {
       return false;
     }
@@ -387,20 +408,21 @@ function AdminProposalsContent() {
               <span className="text-[15px] font-bold text-sky-800 uppercase tracking-wider">
                 현재 선택된 제안평가 회차
               </span>
-              <span className="text-[14px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 flex items-center gap-1">
+              <span className={`text-[14px] font-semibold px-2 py-0.5 rounded-full flex items-center gap-1 ${reviewOpen ? 'bg-sky-100 text-sky-800' : 'bg-emerald-100 text-emerald-800'}`}>
                 <Clock className="w-2.5 h-2.5" />
-                {isLockedReviewSession(currentSession?.id) ? '심사 종료 · 조회 전용' : currentSession?.status === 'ACTIVE' ? '진행중' : currentSession?.status}
+                {isLockedReviewSession(currentSession?.id) ? '평가완료 · 조회 전용' : reviewOpen ? '심사중' : currentSession?.status === 'DRAFT' ? '심사대기' : '조회 전용'}
               </span>
             </div>
             <div className="flex items-center gap-2">
               <select
+                aria-label="제안평가 회차 선택"
                 value={selectedSessionId}
                 onChange={(e) => handleSessionChange(e.target.value)}
                 className="bg-white border-2 border-sky-400 font-bold text-slate-900 text-sm sm:text-base rounded-xl px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-sky-500 shadow-sm cursor-pointer"
               >
                 {sessions.map(s => (
                   <option key={s.id} value={s.id}>
-                    [{s.year}년] {s.title} ({s.proposals_count}건)
+                    [{s.year}년] {s.title} ({s.proposals_count}건) · {canReviewSession(s) ? '심사중' : isLockedReviewSession(s.id) ? '평가완료·조회 전용' : '조회 전용'}
                   </option>
                 ))}
               </select>
@@ -433,11 +455,11 @@ function AdminProposalsContent() {
             <span>[{currentSession?.title || '제안평가'}] 제안 목록 및 담당부서 배정</span>
           </h2>
           <p className="text-[15px] sm:text-xs text-slate-500 mt-1">
-            선택된 제안평가 건의 제안에 대해 담당부서(본부/처/부) 오배정 수정, 첨부파일 등록 및 부서 평가(0차 평가) 상태를 관리합니다.
+            {reviewOpen ? '추가 접수 제안의 부서 평가 진행 중 · 중복제안은 근거 조회만 가능' : isLockedReviewSession(currentSession?.id) ? '기존 심사 완료 자료 · 점수·의견·제출 기록 수정 불가' : '선택한 회차의 제안과 담당부서 및 부서 평가 현황을 확인합니다.'}
           </p>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs shrink-0 whitespace-nowrap">
+        <div className={`grid grid-cols-2 ${duplicateCount ? 'sm:grid-cols-5' : 'sm:grid-cols-4'} gap-2 text-center text-xs shrink-0 whitespace-nowrap`}>
           <div className="bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2">
             <span className="text-[14px] text-slate-400 block">전체</span>
             <strong className="text-slate-900 font-bold">{proposals.length}건</strong>
@@ -447,9 +469,10 @@ function AdminProposalsContent() {
             <strong className="font-bold">{proposals.filter(p => p.status === '평가완료').length}건</strong>
           </div>
           <div className="bg-amber-50 border border-amber-200 text-amber-700 rounded-xl px-2.5 py-2">
-            <span className="text-[14px] text-amber-600 block">미평가</span>
-            <strong className="font-bold">{proposals.filter(p => p.status === '미평가').length}건</strong>
+            <span className="text-[14px] text-amber-600 block">{reviewOpen ? '심사중' : '미평가'}</span>
+            <strong className="font-bold">{reviewOpen ? pendingReviewCount : proposals.filter(p => p.status === '미평가').length}건</strong>
           </div>
+          {duplicateCount > 0 && <div className="bg-slate-50 border border-slate-200 text-slate-600 rounded-xl px-2.5 py-2"><span className="text-[14px] block">중복·조회 전용</span><strong className="font-bold">{duplicateCount}건</strong></div>}
           <div className={`border rounded-xl px-2.5 py-2 ${transferCount > 0 ? 'bg-rose-50 border-rose-300 text-rose-700' : 'bg-slate-50 border-slate-200 text-slate-500'}`}>
             <span className="text-[14px] block">이관요청</span>
             <strong className="font-bold">{transferCount}건</strong>
@@ -469,6 +492,8 @@ function AdminProposalsContent() {
             >
               <option value="전체">전체 상태</option>
               <option value="이관처리이력">이관 신청·처리 이력 전체</option>
+              {reviewOpen && <option value="심사중">심사중 (미제출 전체)</option>}
+              {duplicateCount > 0 && <option value="중복조회">중복·조회 전용</option>}
               <option value="미평가">미평가</option>
               <option value="평가작성중">평가작성중</option>
               <option value="평가완료">평가완료</option>
@@ -642,15 +667,7 @@ function AdminProposalsContent() {
                           </div>
                         </td>
                         <td className="py-3 px-2 text-center">
-                          <span className={`inline-block px-2.5 py-1 rounded-full text-[15px] font-semibold ${
-                            p.status === '평가완료'
-                              ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                              : p.status === '평가작성중'
-                              ? 'bg-sky-50 text-sky-700 border border-sky-200'
-                              : 'bg-slate-100 text-slate-500 border border-slate-200'
-                          }`}>
-                            {p.status}
-                          </span>
+                          {renderProposalStatus(p)}
                           {renderReviewResult(p.id)}
                         </td>
                         <td className="py-3 px-2 text-center">
@@ -697,15 +714,7 @@ function AdminProposalsContent() {
                         </span>
                       </div>
 
-                      <span className={`px-2 py-0.5 rounded-full text-[14px] font-semibold ${
-                        p.status === '평가완료'
-                          ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                          : p.status === '평가작성중'
-                          ? 'bg-sky-50 text-sky-700 border border-sky-200'
-                          : 'bg-slate-100 text-slate-500 border border-slate-200'
-                      }`}>
-                        {p.status}
-                      </span>
+                      {renderProposalStatus(p, true)}
                       {renderReviewResult(p.id)}
                     </div>
 
