@@ -12,9 +12,11 @@ export function appendReviewSheets(wb:XLSX.WorkBook,events:ReviewEvent[],targets
     '게시판번호':r.number,'제안제목':r.title,'제안자':r.author,'대상제안본문':[r.background,r.body,r.effect].filter(Boolean).join('\n\n'),'검수상태':d?OUTCOMES[d.outcome]:r.number==='206'?'제안서 미첨부로 판정불가(보류)':'미검수',
     '중복분류':d?CLASSIFICATIONS[d.classification]:'','공통점':d?.common||'','차별점':d?.difference||'','검수근거':d?.reason||'',
     '연결한 비교제안':d?.referenceIds.map(id=>{const a=manualCorpus.records.find(x=>x.id===id)!;return `${a.year}/${a.number} ${a.title}`;}).join('\n')||'',
-    '검수자(관리자입력)':d?.actor||'','검수일시(KST)':s.reviewed?kst(s.reviewed.at):'','0차전달':s.forwarded?'전달 완료':s.frozen?'전달 확인 필요':'미전달',
+    '검수자(관리자입력)':d?.actor||'','검수일시(KST)':s.reviewed?kst(s.reviewed.at):'','0차전달':s.forwarded?(d?.outcome==='EXCLUDE'?'중복제안 조회용 공개':'평가 대상 전달 완료'):s.frozen?'전달 확인 필요':'미전달',
+    '평가대상구분':d?.outcome==='EXCLUDE'?'중복제안 · 평가 제외':d?.outcome==='INELIGIBLE'||r.number==='206'?'판정불가 · 평가 제외':d?.outcome==='HOLD'?'부서 검토 대상(보류 의견 포함)':d?.outcome==='PASS'?'평가 대상':'미확정',
     '실행부서':d?.assignedDepartment||r.assignedDepartment||'','출처':source(r),'검수기준버전':s.reviewed?.ruleVersion||'','비교자료버전':manualCorpus.version,
-    'AI사전검수(담당자확정전)':manualAIReviews[r.id]?CLASSIFICATIONS[manualAIReviews[r.id].classification]+' / '+(manualAIReviews[r.id].outcome==='PASS'?'통과 의견':'보류 의견'):'',
+    'AI사전검수(담당자확정전)':manualAIReviews[r.id]?CLASSIFICATIONS[manualAIReviews[r.id].classification]+' / '+OUTCOMES[manualAIReviews[r.id].outcome]+' 의견':'',
+    'AI비교제안':manualAIReviews[r.id]?.referenceIds.map(id=>{const ref=manualCorpus.records.find(x=>x.id===id);return ref?`${ref.year}년 / ${ref.number} / ${ref.title}`:id;}).join('\n')||'',
     'AI공통점':manualAIReviews[r.id]?.common||'','AI차별점':manualAIReviews[r.id]?.difference||'','AI검토근거·확인사항':manualAIReviews[r.id]?.reason||'',
   };});
   const history=events.filter(e=>targets.some(r=>r.id===e.targetId)).sort((a,b)=>a.at.localeCompare(b.at)||a.revision-b.revision).map(e=>({

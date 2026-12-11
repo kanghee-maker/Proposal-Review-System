@@ -7,6 +7,7 @@ import { getStage0ReviewLinks } from './stage0ReviewLinks';
 import { getProposalTransfers } from './proposalTransfers';
 import { CommitteeScore, DEFAULT_STAGE1_JUDGES, Evaluation, EvaluationSession, Proposal } from './types';
 import { ReportMode, ResultReport, ResultRow } from './resultReports';
+import { withManualAttachments } from './manualReviewAttachments';
 
 function localData<T>(name: string, fallback: T): T {
   const filename = path.join(process.cwd(), 'data', name);
@@ -48,11 +49,11 @@ export async function reportProposals(): Promise<Proposal[]> {
   const local = new Map(localData<Proposal[]>('proposals_store.json', []).map(p => [p.id, p]));
   return rows.filter(p => !isExcludedProposal(p)).map(row => {
     const saved = local.get(row.id);
-    return applyProposalSource({ ...saved, ...row,
+    return withManualAttachments(applyProposalSource({ ...saved, ...row,
       background: row.background ?? saved?.background, content: row.content ?? saved?.content,
       expected_effect: row.expected_effect ?? saved?.expected_effect,
       attachments: index[row.id] ?? row.attachments ?? saved?.attachments ?? []
-    });
+    }));
   });
 }
 

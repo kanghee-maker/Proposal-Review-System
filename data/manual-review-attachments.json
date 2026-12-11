@@ -1,0 +1,2461 @@
+{
+  "corpusVersion": "20261211-28aae8865f37",
+  "zipSha256": "e6c4e8e61171606097677c8851fc545892954c3d4a1aa1ecb83fb2dfb1c9f048",
+  "attachments": {
+    "session-manual-additional-20261211-28aae8865f37-board-2026-270": [
+      {
+        "id": "manual-source-270-1e71dca705d8aae012ff633c",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-270",
+        "name": "270_AI를 활용한 면접참석자 개인별 맞춤 피드백 제공_오예림.xlsx",
+        "size": 43004,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/1e71dca705d8aae012ff633c00f53317416092bd5d0bae180c96de2cf92193e1.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-271": [
+      {
+        "id": "manual-source-271-2b4cf1cb2f34fb2bc1850444",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-271",
+        "name": "271_고용노동부 표준근로계약서 기준 비정규직 근로계약서 정비_오예림.xlsx",
+        "size": 96114,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/2b4cf1cb2f34fb2bc185044442b56361de74125c992b2d630f89d509c01cda66.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-272": [
+      {
+        "id": "manual-source-272-26ac11c5ae93f9ca36b408b5",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-272",
+        "name": "272_회원 식단관리 전산화를 통한 관리 효율화_김승현.xlsx",
+        "size": 17287,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/26ac11c5ae93f9ca36b408b5d1fa3e94a3160ca89866432b772c7307424a42d0.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-156": [
+      {
+        "id": "manual-source-156-dca4d40317e9a4b3ee96483d",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-156",
+        "name": "156_경영평가와 연계한 원가분석을 통한 경영수지개선 요구 대응_정성학.xlsx",
+        "size": 13600,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/dca4d40317e9a4b3ee96483ddac8967b242d59b31006e0860a17a2a7f7ae4604.xlsx"
+      },
+      {
+        "id": "manual-source-156-a71e7edd73aa91e25b8881e2",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-156",
+        "name": "156_경영평가와 연계한 원가분석을 통한 경영수지개선 요구 대응_정성학_첨부01.hwp",
+        "size": 160768,
+        "type": "application/x-hwp",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/a71e7edd73aa91e25b8881e2999c973f29c052cd621dc9add41069da730ac6ef.hwp"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-157": [
+      {
+        "id": "manual-source-157-80a08705a983953fa0b03b14",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-157",
+        "name": "157_수영장 샤워장 습기제거 배기휀 풍량 속도제어장치 설치_박왕권.xlsx",
+        "size": 144975,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/80a08705a983953fa0b03b148dd7f6524c9f7850af04485c02ba4424b9ea5300.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-158": [
+      {
+        "id": "manual-source-158-76d40c23f392e939dd65c357",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-158",
+        "name": "158_시민회관 오수설비 신규 증설을 통한 시설 운영 안정성 강화_윤귀환.xlsx",
+        "size": 2274399,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/76d40c23f392e939dd65c357259320409200760e5648438972804f9b1d88c783.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-159": [
+      {
+        "id": "manual-source-159-5e2dff0f6ce1e049b42a01d4",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-159",
+        "name": "159_폐수열회수설비 바이패스 배관 및 통기관 설치를 통한 배수시설 개선_박왕권.xlsx",
+        "size": 395749,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/5e2dff0f6ce1e049b42a01d4d4792896751c38f2710cd87e8e12abfefc02b91e.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-160": [
+      {
+        "id": "manual-source-160-b1b291d3e7feff35575bc173",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-160",
+        "name": "160_소공간용 소화용구 설치를 통한 사무실 및 전기설비 초기 화재 예방_이정준.xlsx",
+        "size": 830688,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/b1b291d3e7feff35575bc173f86730faaddc0268fd69701c14e6376ee7d00d96.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-161": [
+      {
+        "id": "manual-source-161-e4e871c1029aee76d48dc247",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-161",
+        "name": "161_전자민원대장 도입을 통한 민원 관리 체계 개선_윤지혜.xlsx",
+        "size": 33634,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/e4e871c1029aee76d48dc24710650d836406b6aca722925f5e2e07935459d5ae.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-162": [
+      {
+        "id": "manual-source-162-4421b5e67aa637e4a0f6c8c7",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-162",
+        "name": "162_이용객 편의 증진을 위한 성인·유아 겸용 변기 커버(일체형) 설치 제안_이병엽.xlsx",
+        "size": 225788,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/4421b5e67aa637e4a0f6c8c7cbf615faaa687d3e7522624ac6d5f69d6474efdc.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-163": [
+      {
+        "id": "manual-source-163-096d47ecc1ce067dcf2c6834",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-163",
+        "name": "163_시민회관 잔디광장 푸른쉼을 위한 잠시의 휴식_이재봉.xlsx",
+        "size": 292208,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/096d47ecc1ce067dcf2c683446e16f4d4530f5268062a627672f5019544a267b.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-164": [
+      {
+        "id": "manual-source-164-891f1253127776b852e135c2",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-164",
+        "name": "164_시민회관 체육관 관람환경 개선 및 시설 현대화_윤승현.xlsx",
+        "size": 2882684,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/891f1253127776b852e135c290357fe8e75dd9168432bf4fb2babf79759222f2.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-165": [
+      {
+        "id": "manual-source-165-199fa9365ed1c38284c12117",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-165",
+        "name": "165_친환경 보일러 용수 스케일 방지 시스템 도입 설치_윤귀환.xlsx",
+        "size": 407001,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/199fa9365ed1c38284c12117d8eeb0bc7c085587969be0bb45995086a501aebb.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-166": [
+      {
+        "id": "manual-source-166-a039aa165af9e78fea0d8e89",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-166",
+        "name": "166_문구 및 유도선 도색을 통한 기계식 주차장 이용 편의성 증대_김일권.xlsx",
+        "size": 1395846,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/a039aa165af9e78fea0d8e8932bd751a6de2778cb0a1ead87959921e8348e327.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-167": [
+      {
+        "id": "manual-source-167-df6d4ff802837fe05dadce72",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-167",
+        "name": "167_시민회관 계단 유도등 3선식 유도등 2선식 변경 개선_이영권.xlsx",
+        "size": 170492,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/df6d4ff802837fe05dadce7212673f77819252a0523e0c45b4341eed254e3503.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-168": [
+      {
+        "id": "manual-source-168-09032790c804d18d04feb457",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-168",
+        "name": "168_사원증 지역화폐 연계_한진욱.xlsx",
+        "size": 13270,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/09032790c804d18d04feb4570d9b3086c4db21fde076a8eef333a948cb4da651.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-169": [
+      {
+        "id": "manual-source-169-ec4dd4e802ab3b241d8a2216",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-169",
+        "name": "169_업무 효율 향상을 위한 찾아가는 경영실적 관리회의 도입_김다정.xlsx",
+        "size": 14145,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/ec4dd4e802ab3b241d8a2216d648db492ca4ca9ad45ff1958c979c0e352c9ed4.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-170": [
+      {
+        "id": "manual-source-170-c1e8c24a9ceed0d8de09ccc9",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-170",
+        "name": "170_경기지방공기업협의회 정례회 운영 표준 매뉴얼 제작_김다정.xlsx",
+        "size": 502507,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/c1e8c24a9ceed0d8de09ccc9ffad0906719d164571041aab9cd57ffb1add908f.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-171": [
+      {
+        "id": "manual-source-171-f6e01885bacb266ce802914d",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-171",
+        "name": "171_취업규칙 자체점검 체크리스트 도입_김혜경.xlsx",
+        "size": 13114,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/f6e01885bacb266ce802914d968a0ef64845f52ccf79527939bcd2e13c46c12b.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-172": [
+      {
+        "id": "manual-source-172-76a81082e23a7a984c914e6b",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-172",
+        "name": "172_개발부서·재무부서 간 실무 협의체 운영_김민수.xlsx",
+        "size": 17567,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/76a81082e23a7a984c914e6bc2c56608ae8f88733f43ca24ab45244c015e284c.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-173": [
+      {
+        "id": "manual-source-173-7b58e2a73e37cf4ea2d5a2cb",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-173",
+        "name": "173_공공건축물 설계 시 건축설비 생애주기비용 검토 강화_최윤호.xlsx",
+        "size": 15778,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/7b58e2a73e37cf4ea2d5a2cbd5b77f6252f95a05264100b76e3b2a47c1ddc4d6.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-174": [
+      {
+        "id": "manual-source-174-656b73d59129a3c96df378c8",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-174",
+        "name": "174_시각 장애인 편의를 위한 계단 핸드레일 촉지판(점자 표시) 설치.운영_김창열.xlsx",
+        "size": 44929,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/656b73d59129a3c96df378c802005560141fbc180812c812376107f5a579d504.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-175": [
+      {
+        "id": "manual-source-175-0cf8c78c5c413d8380146a22",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-175",
+        "name": "175_AI 기반 경영평가 실적 통합분석·활용체계 구축_이정민.xlsx",
+        "size": 13551,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/0cf8c78c5c413d8380146a228eb136c25fcb4d4bdb53d0f2d09ee8592aa6af1a.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-176": [
+      {
+        "id": "manual-source-176-a4b1575c3db4ba65298dbfc9",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-176",
+        "name": "176_공공개발사업 공공공간의 통합적 연계 및 지속가능한 활용체계 구축_임도우.xlsx",
+        "size": 13546,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/a4b1575c3db4ba65298dbfc99d1b9e4d4680d36c3d7217de6fef8c200ec6c62f.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-177": [
+      {
+        "id": "manual-source-177-e40e8551edd5b2f030e9cfb6",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-177",
+        "name": "177_전선보호덮개 비치 운영_조준수.xlsx",
+        "size": 94378,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/e40e8551edd5b2f030e9cfb6eda988796e9523385745c5f7718293101f3cdf97.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-178": [
+      {
+        "id": "manual-source-178-c83d2bb251bbe1454b5a55ca",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-178",
+        "name": "178_시민 개방형 공공공간 설계 반영_김효정.xlsx",
+        "size": 11390,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/c83d2bb251bbe1454b5a55ca8b9cda95ae07c16ea5ae9f41170d74a60dc4879e.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-179": [
+      {
+        "id": "manual-source-179-8b2e0a1dee56792ec3965599",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-179",
+        "name": "179_성과공유제 활성화 및 상품권 관리체계 개선을 위한 지침 개정_신은미.xlsx",
+        "size": 17286,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/8b2e0a1dee56792ec39655997e6f651b1ea4d920f0b7dc6b02c6b99f40998699.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-180": [
+      {
+        "id": "manual-source-180-4001d11fac0ae07a77605695",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-180",
+        "name": "180_과천시민회관 주차장 트렌치 소음 저감을 통한 이용환경 개선_김창열.xlsx",
+        "size": 1049924,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/4001d11fac0ae07a77605695094f076be74ebc80d5d3be72d10cc089ce9967ce.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-181": [
+      {
+        "id": "manual-source-181-15653444927f6f7bfe055e82",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-181",
+        "name": "181_동절기 야외화분 관리방법 변경_이재봉.xlsx",
+        "size": 82002,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/15653444927f6f7bfe055e824a8ea611491ee0cdbe021f8365197d5a24e8cedb.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-182": [
+      {
+        "id": "manual-source-182-a20db0ad1ae0b72d6fc027c0",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-182",
+        "name": "182_실무자 중심 사규 TF 운영을 통한 사규 현행화 추진_김형노.xlsx",
+        "size": 16997,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/a20db0ad1ae0b72d6fc027c00767beafb86bac2a74289033892f214b8c517e15.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-183": [
+      {
+        "id": "manual-source-183-8d0a2b89f7f2bef69f121e50",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-183",
+        "name": "183_찾아가는 노무컨설팅을 통한 직무중심 인사관리 3단계(직무평가) 설명회 운영_김형노.xlsx",
+        "size": 17106,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/8d0a2b89f7f2bef69f121e50f861c86a7a8bf3d48cc7f3e68c2964d8b5e90db0.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-184": [
+      {
+        "id": "manual-source-184-660dc1f268d7531cc1022b8e",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-184",
+        "name": "184_AI를 활용한 일일 금융시장 브리핑 카드뉴스 자동 생성_김진겸.xlsx",
+        "size": 208564,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/660dc1f268d7531cc1022b8e6516bae03be50ace42ef996a4d76d8b2009db909.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-185": [
+      {
+        "id": "manual-source-185-e7171e0979d946d1cdafcac9",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-185",
+        "name": "185_관문실내체육관 현금없는 안내데스크 운영_장소희.xlsx",
+        "size": 17517,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/e7171e0979d946d1cdafcac98e4613cf045c14e46c2c07fc4f976281ec759446.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-186": [
+      {
+        "id": "manual-source-186-acdac3267238cf0cdb65d707",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-186",
+        "name": "186_민원답변 작성 도우미 운영_양재호.xlsx",
+        "size": 16697,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/acdac3267238cf0cdb65d707c209f0df008f188ab7a2083c5db258e916fb29ee.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-187": [
+      {
+        "id": "manual-source-187-b220ca40a9b432d5cd89315f",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-187",
+        "name": "187_스마트 체육시설 통합 모니터링 시스템 도입_이희진.xlsx",
+        "size": 366566,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/b220ca40a9b432d5cd89315ffe637f76a9b77cfc0ffd63de97784bb019cdb613.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-188": [
+      {
+        "id": "manual-source-188-02273869de802fb44f9f6811",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-188",
+        "name": "188_「과천도시공사 ESG 매뉴얼」 제작을 통한 전사 ESG 업무 내재화_신지인.xlsx",
+        "size": 13364,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/02273869de802fb44f9f6811a2e108225b31b71eac938d63b02832c6896f83da.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-189": [
+      {
+        "id": "manual-source-189-19974347951a1202d78d1352",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-189",
+        "name": "189_체육시설 탈의실 출입관리 시스템 개선_성화진.xlsx",
+        "size": 189928,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/19974347951a1202d78d1352c7d7c90ab3c6056d78902bd1b4662d45c447b5b3.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-190": [
+      {
+        "id": "manual-source-190-72d0d5eeacefbb971a88b25b",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-190",
+        "name": "190_과천시민회관 계단 안전난간 개선을 통한 안전성 확보 및 미관 향상_김창열.xlsx",
+        "size": 526275,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/72d0d5eeacefbb971a88b25b1fa6d76909d09e9efbea96617dc4157c6b525bcb.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-191": [
+      {
+        "id": "manual-source-191-0ba046af3446bb2a2db036d2",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-191",
+        "name": "191_규정 개정을 통한 이사회 중심 ESG 심의·의결 체계 구축_신지인.xlsx",
+        "size": 13200,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/0ba046af3446bb2a2db036d2144d573b0d3b9939828dd0f793833ab0ead4a778.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-192": [
+      {
+        "id": "manual-source-192-1dd28f76838b0c6a2b2ef335",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-192",
+        "name": "192_세외수입프로그램 사용자 아이디 사번 통일을 통한 불입자 관리체계 개선_김은지.xlsx",
+        "size": 13900,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/1dd28f76838b0c6a2b2ef3353c5c43ceea70cccc473700e6f11a8c4befe45c2f.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-193": [
+      {
+        "id": "manual-source-193-0e81a8ed654db904ae46bb07",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-193",
+        "name": "193_AI 활용을 통한 PDCA 성과보고서 작성 효율화_신지인.xlsx",
+        "size": 308245,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/0e81a8ed654db904ae46bb07888dea81e711c73f4f1e48375a62b8c92db62c57.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-194": [
+      {
+        "id": "manual-source-194-2778e2d4a334969b818dd642",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-194",
+        "name": "194_「공공구매 내비게이터」를 활용한 공공구매 자가점검 체계 도입_정재희.xlsx",
+        "size": 28118,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/2778e2d4a334969b818dd642956e55446fcc4f0302f299433b508533ce15667c.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-195": [
+      {
+        "id": "manual-source-195-9d40f435a38574f9f1a809b0",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-195",
+        "name": "195_시민회관 CCTV 통합 관리체계 구축으로 영상 확인·보관 업무 효율화_이병엽.xlsx",
+        "size": 43861,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/9d40f435a38574f9f1a809b0e8a9c14378d894d16f31bf8a9e181df6124e3130.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-196": [
+      {
+        "id": "manual-source-196-83ebecfcedfbca817d87f9ea",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-196",
+        "name": "196_안전한 AI 활용을 위한 직원 자체 제작 도구 가이드 마련_이병엽.xlsx",
+        "size": 212608,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/83ebecfcedfbca817d87f9ea9cd29d27bce7a7257e2c71a11d8c862736f5708d.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-198": [
+      {
+        "id": "manual-source-198-b9abdeb9da3507c2ee92ebdb",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-198",
+        "name": "198_현장근무자 위험성 평가 및 유해위험 개선대책 작성 상,하반기 교육_최성훈.xlsx",
+        "size": 13612,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/b9abdeb9da3507c2ee92ebdb2d43c49a9f404c2394d92f5cff50f7b6447211fd.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-199": [
+      {
+        "id": "manual-source-199-c19395bfa4311fa23c632a01",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-199",
+        "name": "199_출납프로그램(하나로브랜치) 도입을 통한 지출업무 개선_정재희.xlsx",
+        "size": 13994,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/c19395bfa4311fa23c632a01a1130585421b09ac9120322d7343111b06239cd4.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-200": [
+      {
+        "id": "manual-source-200-20b88b9ade556c68017e7789",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-200",
+        "name": "200_직무·수준별 실습형 AI 진단 사이트 자체 구축을 통한 직원 역량진단 정교화_이새배.xlsx",
+        "size": 486816,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/20b88b9ade556c68017e778933702fdf743a761a753efe5d5387eec5bf270ee6.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-201": [
+      {
+        "id": "manual-source-201-b0d6a4bfbafd5dcaa9382735",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-201",
+        "name": "201_감사 지적 재발방지를 위한 부서별 찾아가는 맞춤교육_박인숙.xlsx",
+        "size": 13855,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/b0d6a4bfbafd5dcaa938273559f130686feda882b39300190bad507ce16b9668.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-202": [
+      {
+        "id": "manual-source-202-2305849278b0426628d7f697",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-202",
+        "name": "202_재난안전사고 취약 구역 대상 「스마트 자동동작감지 경보기」 시범 구축_유창훈.xlsx",
+        "size": 640166,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/2305849278b0426628d7f697d34d4e7699fff080ed16bee132867ddae1fc1ad5.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-203": [
+      {
+        "id": "manual-source-203-5e52df8460152fa5430d8c6f",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-203",
+        "name": "203_비상 시 골든타임 확보를 위한 재난상황전파체계 고도화_유창훈.xlsx",
+        "size": 1385408,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/5e52df8460152fa5430d8c6ff26cbdb00a6f409c8fd7acdffc04084cc0afdcc2.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-204": [
+      {
+        "id": "manual-source-204-0f14f701c97ff8aeb590746a",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-204",
+        "name": "204_재난안전 보고 체계도 및 사고 발생 위험 구역 안전표지 부착_신동진.xlsx",
+        "size": 13283,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/0f14f701c97ff8aeb590746aa99c8131b15ea9cd2c914ae3b5fddc4efc7d043b.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-205": [
+      {
+        "id": "manual-source-205-b04f9c3404bb168e1343dbfa",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-205",
+        "name": "205_어린이통학버스 응급상황 대응을 위한 점검체계 구축_조은희.xlsx",
+        "size": 468106,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/b04f9c3404bb168e1343dbfa081493535dd8d84ab4b0680e92174f24cd068c79.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-207": [
+      {
+        "id": "manual-source-207-50f740a4c1484aa3bf5a38b2",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-207",
+        "name": "207_온라인 소통 브릿지 운영_안경선.xlsx",
+        "size": 16618,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/50f740a4c1484aa3bf5a38b2d474480a911169a77a2991bf6582eca671e78cd4.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-208": [
+      {
+        "id": "manual-source-208-b1d9422f193bc1569d3798fd",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-208",
+        "name": "208_체육시설 이용 안내 숏폼 및 QR 영상 서비스 도입_이동우.xlsx",
+        "size": 1973920,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/b1d9422f193bc1569d3798fd8f01dd4d46be47f2eaa34b9302649400c9351814.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-209": [
+      {
+        "id": "manual-source-209-6f964d88e2e0832ae98c9477",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-209",
+        "name": "209_학교 생존수영 교육 원스톱 통합관리_안경선.xlsx",
+        "size": 13528,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/6f964d88e2e0832ae98c94770a81fa6d791241e128ffc6e6907ba62c56f3d68c.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-210": [
+      {
+        "id": "manual-source-210-5544b77c47aada0c80c9e69d",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-210",
+        "name": "210_청소년수련관 사각지대 반사경(볼록거울) 및 인체 감지 경고등 설치_김성진.xlsx",
+        "size": 13215,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/5544b77c47aada0c80c9e69d88db6477ae7dc0fbf646fa8df72d3ad294819499.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-211": [
+      {
+        "id": "manual-source-211-93de1f692e50b1db8cdc922c",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-211",
+        "name": "211_대관단체 대상 안전책임자 1인 지정제 도입_이동우.xlsx",
+        "size": 2129818,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/93de1f692e50b1db8cdc922ce4d27653bcb92cdf9a761440b6ff5865d6f2fd41.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-212": [
+      {
+        "id": "manual-source-212-765ea12336443bdfcf9ceb2e",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-212",
+        "name": "212_FMCS 회원관리시스템 업무프로세스 개선_박명진.xlsx",
+        "size": 787484,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/765ea12336443bdfcf9ceb2e8cf95e3f5a8db621bcbb9e6dabf22c0a42a26a3d.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-213": [
+      {
+        "id": "manual-source-213-1e87c79b1274c00632e35cd2",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-213",
+        "name": "213_노사협의회 안건 이행관리대장 및 정기 점검체계 도입_김혜경.xlsx",
+        "size": 13136,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/1e87c79b1274c00632e35cd2c132ae2d83f870e77ce0016053b2ecc64913443d.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-214": [
+      {
+        "id": "manual-source-214-43909378836af6cc180ec8a8",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-214",
+        "name": "214_법제 실무역량 강화를 위한 전문교육 도입 및 운영_김혜경.xlsx",
+        "size": 13133,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/43909378836af6cc180ec8a82e201925c69a90e39d8f9a690cecfb097b0f9b7b.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-215": [
+      {
+        "id": "manual-source-215-c745454720c20172eee7426a",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-215",
+        "name": "215_사규관리 운영지침 마련을 통한 사규관리 절차 표준화_김혜경.xlsx",
+        "size": 13289,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/c745454720c20172eee7426a9e4124f4579b835bdb78cfb67bbdd37705cd4a33.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-216": [
+      {
+        "id": "manual-source-216-78d1cb5849472aa421dff922",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-216",
+        "name": "216_바닥 부착형 '스케이트화 사이즈 측정표' 도입_윤지혜.xlsx",
+        "size": 319281,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/78d1cb5849472aa421dff92269aa268aae51fecb017b29d0136f3d8073d0be4d.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-217": [
+      {
+        "id": "manual-source-217-b4bfcb80db0caf3dfec261e3",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-217",
+        "name": "217_빙상장 강사 식별 조끼 착용_우세림.xlsx",
+        "size": 54717,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/b4bfcb80db0caf3dfec261e39d3158fe1a17a2cc1dee16136ea2b62c8a7f7537.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-218": [
+      {
+        "id": "manual-source-218-5e9ae797fa0565ac29a2a437",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-218",
+        "name": "218_수영장 AI 익수감지 시스템 도입_우세림.xlsx",
+        "size": 250386,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/5e9ae797fa0565ac29a2a437164745931a09c007717eaef4137fbdd31390e083.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-219": [
+      {
+        "id": "manual-source-219-043b9fde19d5502508e05a7c",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-219",
+        "name": "219_과천도시공사 제안플러스(중복제안 확인 및 초안작성 도우미) 활용_우세림.xlsx",
+        "size": 14229,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/043b9fde19d5502508e05a7c38a1ebf20592ab07f76685454e5bb46c9b29a015.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-220": [
+      {
+        "id": "manual-source-220-fb47d038c7d9f683e09daba2",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-220",
+        "name": "220_5G 이동통신망을 활용한 본사 및 외부사업소 간 정보통신망 구성_이은석.xlsx",
+        "size": 13705,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/fb47d038c7d9f683e09daba2d9a15cf352c92f020f49a3a1684c923462a48d13.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-221": [
+      {
+        "id": "manual-source-221-63bf49e9640b0a9e7fbbceb1",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-221",
+        "name": "221_과천도시공사 실시간 이용정보 통합 안내서비스 구축_한진욱.xlsx",
+        "size": 14077,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/63bf49e9640b0a9e7fbbceb19e73e2993db3101c9b3a39fec34b5d6790ab649d.xlsx"
+      },
+      {
+        "id": "manual-source-221-3f0ed4672e9f06936083d69e",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-221",
+        "name": "221_과천도시공사 실시간 이용정보 통합 안내서비스 구축_한진욱_첨부01.png",
+        "size": 1833678,
+        "type": "image/png",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/3f0ed4672e9f06936083d69eade6be3785f60bbbe2a1b8681cfcf24f51af8852.png"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-222": [
+      {
+        "id": "manual-source-222-6a29d4c7034427985b948439",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-222",
+        "name": "222_시민회관 피난유도등 신규 설치를 통한 화재 안전성 강화_이우익.xlsx",
+        "size": 4869889,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/6a29d4c7034427985b94843957a388dfd6fbaee6159893cd3a6e5eda65a6641a.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-223": [
+      {
+        "id": "manual-source-223-90d796bb67acf510202c8ffd",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-223",
+        "name": "223_동절기 어린이통학버스 비상용 모래주머니 비치_이정철.xlsx",
+        "size": 16976,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/90d796bb67acf510202c8ffdc095cfc552c346c4cb38cb511bc598fa00a83f33.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-224": [
+      {
+        "id": "manual-source-224-348cab763a3955695be26ef0",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-224",
+        "name": "224_교통약자이동차량 교통약자 탑승 여부 LED 표시 시스템 도입_이정철.xlsx",
+        "size": 16858,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/348cab763a3955695be26ef076d4030295e5bb031e8356ff29ee9ca61150068d.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-225": [
+      {
+        "id": "manual-source-225-e69d0230ccaa9bdc080223fe",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-225",
+        "name": "225_공원 내 안전 사각지대 해소를 위한 'SOS 비상벨' 도입 방안_이정준.xlsx",
+        "size": 16982,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/e69d0230ccaa9bdc080223fe5f35fdf835732c3a49d47874bf60cf7e616a9607.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-226": [
+      {
+        "id": "manual-source-226-56b3b51b8ae83ea2d5545679",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-226",
+        "name": "226_공원·체육시설 내 '자전거 자가정비 거치대' 설치_김선호.xlsx",
+        "size": 1737909,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/56b3b51b8ae83ea2d5545679118887aa3c915e86578ab0f2bf4fa486c2785f69.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-227": [
+      {
+        "id": "manual-source-227-7d0dea7274e9fc572ec1eac9",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-227",
+        "name": "227_시민회관 지하1층 주차장 내 청소차 전용 충전공간 조성_이우익.xlsx",
+        "size": 127551,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/7d0dea7274e9fc572ec1eac9f5f1ec06ddc32064624943cb99ec59b3391cef5b.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-228": [
+      {
+        "id": "manual-source-228-a5a8b84ac8c1caf3dcb4200b",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-228",
+        "name": "228_시민회관 옥외 행사용 분전반 빗물 방지 외함 커버 설치 개선_이영권.xlsx",
+        "size": 379063,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/a5a8b84ac8c1caf3dcb4200ba6739ab3a8d0562802b1122b16fb0f8574e11761.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-229": [
+      {
+        "id": "manual-source-229-94c61ed0aa6b177191f2f282",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-229",
+        "name": "229_주거지역 인접 공공시설의 빛공해 저감을 위한 조명설계 개선_이승호.xlsx",
+        "size": 11031,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/94c61ed0aa6b177191f2f28223a35fb34e106ec4de80f2d57e213eaa136b32c7.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-230": [
+      {
+        "id": "manual-source-230-7ebefeb98c6af40b90d38c35",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-230",
+        "name": "230_「공간의 한계를 넘어, 시민의 가치를 더하다」-민간,공공 공간 재구성을 통한 시민편익 증진_지하연.xlsx",
+        "size": 2631887,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/7ebefeb98c6af40b90d38c35338ae2d39a2f1ee8585f31eea5ced737e5a88969.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-231": [
+      {
+        "id": "manual-source-231-5fd5bfd845485666933ce372",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-231",
+        "name": "231_설계프로그램(CADian) 복수사용자 라이선스 변경으로 예산 및 사용 효율 극대화_이은석.xlsx",
+        "size": 13838,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/5fd5bfd845485666933ce3723ec074824d6dcfc14ca1d9ee7621802bd4edf90d.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-232": [
+      {
+        "id": "manual-source-232-752a4d5ae96058025970f793",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-232",
+        "name": "232_예비펌프 설치 및 자동제어 구성_신송식.xlsx",
+        "size": 437986,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/752a4d5ae96058025970f793aef0d4fcd9dd749118cf475d7bb687bc0103c2ba.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-233": [
+      {
+        "id": "manual-source-233-fa818d5c0b8a8e4d5175df74",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-233",
+        "name": "233_AI 진단 기반 온라인 사전학습으로 대면교육의 실습 비중 확대_이새배.xlsx",
+        "size": 167544,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/fa818d5c0b8a8e4d5175df748513ac661b6b0b4944d5758586a7497e68d1bd21.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-234": [
+      {
+        "id": "manual-source-234-b4b3cbd21563b3f396909dd0",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-234",
+        "name": "234_철재 난간의 유리난간 전환으로 난간 하자 저감과 시공성·심미성 확보_임도우.xlsx",
+        "size": 12975,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/b4b3cbd21563b3f396909dd05c3a505919449c3da67debfa3b44af4095f8c0b2.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-235": [
+      {
+        "id": "manual-source-235-0e0e3de9575e1ebe96fd3a58",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-235",
+        "name": "235_수영장 수조 담수시험 실시를 통한 방수하자 사전 예방_임도우.xlsx",
+        "size": 149624,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/0e0e3de9575e1ebe96fd3a58c3bd27fdd43bab6fd1aa96b471860cf35e5f567f.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-236": [
+      {
+        "id": "manual-source-236-ce3991497d5bac9ebd5a3ecb",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-236",
+        "name": "236_갈현공공체육시설 공중화장실 스마트 안심비상벨 설치를 통한 안전관리 강화_단영진.xlsx",
+        "size": 216308,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/ce3991497d5bac9ebd5a3ecb171de57b54a938361b149397a6c19b866de0f962.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-237": [
+      {
+        "id": "manual-source-237-de9cbaef0d15dd179d83a9f3",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-237",
+        "name": "237_AI 기반 MSDS 관리대장 구축을 통한 화학물질 관리 업무 간소화 및 효율화_우지은.xlsx",
+        "size": 801977,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/de9cbaef0d15dd179d83a9f38ed4cce806987566fea93253009f8550f827b35d.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-238": [
+      {
+        "id": "manual-source-238-554f8b0ee8d9485b553b977c",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-238",
+        "name": "238_AI를 활용한 수영장 안전요원 대체근무 관리 플랫폼 도입_신상조.xlsx",
+        "size": 95900,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/554f8b0ee8d9485b553b977c5bf9cb78c2a2289562d2fd1d6f57b9d114ea2e40.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-239": [
+      {
+        "id": "manual-source-239-1b460d1b86e93bb9be8b87c9",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-239",
+        "name": "239_매립배관 천장배관 전환을 통한 유지관리 효율 및 설비 안정성 향상_박왕권.xlsx",
+        "size": 253223,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/1b460d1b86e93bb9be8b87c9d3583008fba4b668fd2aecd063e7da7d65b3ddce.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-240": [
+      {
+        "id": "manual-source-240-7bcdc3594e085575a3b31d6c",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-240",
+        "name": "240_공과금 고지서 누락 제로(Zero), 인터넷지로를 통한 고지서 통합 관리_정재희.xlsx",
+        "size": 14033,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/7bcdc3594e085575a3b31d6c360571face0960186475c83f2b5c026e2e89cd63.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-241": [
+      {
+        "id": "manual-source-241-9ac31c0109faf6852c8d20a5",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-241",
+        "name": "241_개인정보취급자 대상 개인정보보호·정보보안 통합교육 운영_박소원.xlsx",
+        "size": 14115,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/9ac31c0109faf6852c8d20a506ff7197c1b3c62c7cd5a2bd485fb8bc3c5410e9.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-242": [
+      {
+        "id": "manual-source-242-798d2a119d3f2ae975f2f005",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-242",
+        "name": "242_청소년수련관 수영장 비상문 바람막이 설치_권오형.xlsx",
+        "size": 444219,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/798d2a119d3f2ae975f2f00549827cf9453aa77bbc3a4029abdc35c6c4c8774b.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-243": [
+      {
+        "id": "manual-source-243-d630108e1893723951ecc017",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-243",
+        "name": "243_조달청 안전점검 수행기관 통합명부 활용을 통한 업무 효율성 제고_심은혜.xlsx",
+        "size": 17142,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/d630108e1893723951ecc017398df0829ab62ebb85e11b249b1fe8d775567b9b.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-244": [
+      {
+        "id": "manual-source-244-c55d3d51a94e412ca8867056",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-244",
+        "name": "244_물놀이장 기계실 배기휀 설치를 통한 자동 환기 체계 구축 및 운영 효율화_이승진.xlsx",
+        "size": 74733,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/c55d3d51a94e412ca88670566d8af879f6ce857bb048f59c819d95423d99dec0.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-245": [
+      {
+        "id": "manual-source-245-b91415677ee0fbd1b8de5e39",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-245",
+        "name": "245_직원용 휴대폰 문자메시지 발송시스템 도입_오준영.xlsx",
+        "size": 101979,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/b91415677ee0fbd1b8de5e39d6c78bb717f9b6ac4bf8cd09f2bdcd146eae166b.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-246": [
+      {
+        "id": "manual-source-246-17c9d51a3f3635d74bdee6c3",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-246",
+        "name": "246_회원관리시스템 운영 기능 고도화를 통한 업무 효율성 제고_박소원.xlsx",
+        "size": 13854,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/17c9d51a3f3635d74bdee6c31cc1ed90fc3eca2ade99fc9d0d9f044ae7000ba0.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-247": [
+      {
+        "id": "manual-source-247-90f10d3afff36ef2ce2ffee3",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-247",
+        "name": "247_수영장 여자 탈의실 이동식 안전 의자 설치_류상균.xlsx",
+        "size": 315202,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/90f10d3afff36ef2ce2ffee3aa22626a9504fa60e57c95b04de4ab91dfafa03c.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-248": [
+      {
+        "id": "manual-source-248-143a3ba5541c460806e33a72",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-248",
+        "name": "248_무정전 전원장치(UPS) 배터리 교체를 통한 정보자원 안정성 확보_오준영.xlsx",
+        "size": 270735,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/143a3ba5541c460806e33a72dbcd1fa3d901749c2b831e9078270411def89a3a.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-249": [
+      {
+        "id": "manual-source-249-503f30bc83b555102ae0900e",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-249",
+        "name": "249_관문실내체육관 앞 고원식 횡단보도 바닥 아스콘 포장 시공_최성근.xlsx",
+        "size": 1863769,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/503f30bc83b555102ae0900e5bcad1e602e0de84bc0688cf674796b4aaf9c873.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-250": [
+      {
+        "id": "manual-source-250-aaa0714819b4777960e6c528",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-250",
+        "name": "250_청소년 수련관 스쿨버스 정류소 옆 화단에 안내간판 설치_김병철.xlsx",
+        "size": 788087,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/aaa0714819b4777960e6c528374039bef14711f56ee48c0c171b277cb0f84d6b.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-251": [
+      {
+        "id": "manual-source-251-ed9b4d2445de31f8ca95d27b",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-251",
+        "name": "251_차량 진입 방지용 볼라드 설치_류상균.xlsx",
+        "size": 405868,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/ed9b4d2445de31f8ca95d27b54b8011614b682d2ed7fb2c2456571bdda043f6a.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-252": [
+      {
+        "id": "manual-source-252-971b1ec966140606a0a04bd9",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-252",
+        "name": "252_청소년 수련관 2층 난간에 추락위험표지판 설치_김병철.xlsx",
+        "size": 848270,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/971b1ec966140606a0a04bd9be9d497ccd491a634c1f3e17b128b3efa6892f67.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-253": [
+      {
+        "id": "manual-source-253-85ce0ec915a36fb740146891",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-253",
+        "name": "253_인사이동시 원활한 업무 적응을 돕는 표준화 된 업무 가이드 마련_강다윤.xlsx",
+        "size": 11448,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/85ce0ec915a36fb7401468911a0fefaa57fe5f0f690e89930acb304cb80127c8.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-254": [
+      {
+        "id": "manual-source-254-addaac2a3aef23828fd411a5",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-254",
+        "name": "254_AI 기반 기술자문위원 매칭 및 참여관리 체계 구축_강다윤.xlsx",
+        "size": 11274,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/addaac2a3aef23828fd411a53372a019d1160383d36f16a62c0004edd7519d7f.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-255": [
+      {
+        "id": "manual-source-255-a739520422ecb56091a21afd",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-255",
+        "name": "255_도시공사 발주 건설현장 우수 근로자 및 시공, 감리 직원 도시공사 사장 표창제 도입_김수호.xlsx",
+        "size": 16588,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/a739520422ecb56091a21afdb15ee4cfd1e51e547f3ed087adcfdfc2620c2616.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-256": [
+      {
+        "id": "manual-source-256-72bfca856ad68f0254b9db46",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-256",
+        "name": "256_문원체육공원 보안등 램프 교체_이정준.xlsx",
+        "size": 592004,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/72bfca856ad68f0254b9db4671a8aac77482c3716b7afd5c04bbb611efda3bdd.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-257": [
+      {
+        "id": "manual-source-257-0620e6a6bf787b1dcc51d771",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-257",
+        "name": "257_블랙박스 3채널 교체를 통한 탑승객의 안전과 운전자 권익 보호_정명화.xlsx",
+        "size": 13553,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/0620e6a6bf787b1dcc51d771c949e9bf2bca810a02132c5dee60a8ccd9d9d75c.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-258": [
+      {
+        "id": "manual-source-258-1a189cc8ffcfe01586a9bb89",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-258",
+        "name": "258_공모·인증·우수기관 선정 통합 일정관리 페이지 구축_우한솔.xlsx",
+        "size": 87119,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/1a189cc8ffcfe01586a9bb89368dbdb1f703fcadb8e32850fd2feb8bb27a0e15.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-259": [
+      {
+        "id": "manual-source-259-4e3be5d44dae4d3fb8bcea5f",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-259",
+        "name": "259_건설현장 자재 반입 전 적치구역 사전표시제_김수호.xlsx",
+        "size": 16192,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/4e3be5d44dae4d3fb8bcea5f73e648df55205b77c57e8a97ed06018f7634e004.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-260": [
+      {
+        "id": "manual-source-260-e77cb5a0b44e9d3e0bc258be",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-260",
+        "name": "260_사전 제작 및 양중 공법을 활용한 공사기간 단축_윤승현.xlsx",
+        "size": 429473,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/e77cb5a0b44e9d3e0bc258be86dbd73e9b792becece089db50401de9d93801d6.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-261": [
+      {
+        "id": "manual-source-261-7916393b6c7587d5c8c9004c",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-261",
+        "name": "261_부서 협업형 업무 집중시간제 운영_우한솔.xlsx",
+        "size": 13788,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/7916393b6c7587d5c8c9004c8c52ffece9188b6c3f5070a4e121b0a1639b60fc.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-262": [
+      {
+        "id": "manual-source-262-a22642ed870900e1f7a1ce53",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-262",
+        "name": "262_사업 인허가 절차 지연 방지를 위한 사전협의 절차 도입_장연주.xlsx",
+        "size": 17291,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/a22642ed870900e1f7a1ce538925f7612bbcafd7f314943b8221fa79d0586f5d.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-263": [
+      {
+        "id": "manual-source-263-4b2aabe15f8b291e1ce31b04",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-263",
+        "name": "263_112 연계 및 불법촬영 탐지 일체형 '안심 비상벨' 구축을 통한 안전한 시민회관 조성_이우익.xlsx",
+        "size": 1186051,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/4b2aabe15f8b291e1ce31b0405779251692b3ed515f5d8c96de512d92623646a.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-264": [
+      {
+        "id": "manual-source-264-1fdb58d7885d6166ae978dc9",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-264",
+        "name": "264_공사 인증·수상 실적의 상시 홍보를 위한 「교체형 성과보드」 설치_정옥환.xlsx",
+        "size": 818215,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/1fdb58d7885d6166ae978dc9cc9f9d610e49650f98eea3f26620d4ec78a3ce66.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-265": [
+      {
+        "id": "manual-source-265-b47f835f71f9ac4eb3abe466",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-265",
+        "name": "265_생성형 AI를 활용한 어린이 눈높이 안전수칙 제작 및 게시_오세풍.xlsx",
+        "size": 306467,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/b47f835f71f9ac4eb3abe466dc7cf2e30879c6d8fa7aec43e50422f8dfc8d928.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-266": [
+      {
+        "id": "manual-source-266-82960bd82e320db5b932c3f5",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-266",
+        "name": "266_클라우드 기반 SaaS형 ERP시스템 도입_김선호.xlsx",
+        "size": 52861,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/82960bd82e320db5b932c3f5ae7b3d4c2a74a8d1175d513eb2b7fd2ed4d52d77.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-267": [
+      {
+        "id": "manual-source-267-9291abe1863370da9833de0d",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-267",
+        "name": "267_백업솔루션 교체_김선호.xlsx",
+        "size": 48421,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/9291abe1863370da9833de0d597e04fb48bc587737ca52d725741a6ccb178bb3.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-268": [
+      {
+        "id": "manual-source-268-77c42bece4a5f0671525400c",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-268",
+        "name": "268_근무형태를 고려한 찾아가는 안전교육 실시_오세풍.xlsx",
+        "size": 237209,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/77c42bece4a5f0671525400ce8bb41c39cb0b4a57de06f7415b837953208e871.xlsx"
+      }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-269": [
+      {
+        "id": "manual-source-269-d5e531c8e2825356f3744592",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-269",
+        "name": "269_장애인 청년인턴 채용 대비 부서별 근무환경 사전점검 및 출퇴근 동선 안내자료 마련_오예림.xlsx",
+        "size": 2788540,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-11T16:17:05+09:00",
+        "static_url": "/proposal-sources/manual-additional-20261211/d5e531c8e2825356f374459207e0535bacc14ccb768f2bc986d9d22635983095.xlsx"
+      }
+    ]
+  },
+  "files": [
+    {
+      "id": "manual-source-270-1e71dca705d8aae012ff633c",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-270",
+      "name": "270_AI를 활용한 면접참석자 개인별 맞춤 피드백 제공_오예림.xlsx",
+      "size": 43004,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/1e71dca705d8aae012ff633c00f53317416092bd5d0bae180c96de2cf92193e1.xlsx",
+      "sha256": "1e71dca705d8aae012ff633c00f53317416092bd5d0bae180c96de2cf92193e1"
+    },
+    {
+      "id": "manual-source-271-2b4cf1cb2f34fb2bc1850444",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-271",
+      "name": "271_고용노동부 표준근로계약서 기준 비정규직 근로계약서 정비_오예림.xlsx",
+      "size": 96114,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/2b4cf1cb2f34fb2bc185044442b56361de74125c992b2d630f89d509c01cda66.xlsx",
+      "sha256": "2b4cf1cb2f34fb2bc185044442b56361de74125c992b2d630f89d509c01cda66"
+    },
+    {
+      "id": "manual-source-272-26ac11c5ae93f9ca36b408b5",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-272",
+      "name": "272_회원 식단관리 전산화를 통한 관리 효율화_김승현.xlsx",
+      "size": 17287,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/26ac11c5ae93f9ca36b408b5d1fa3e94a3160ca89866432b772c7307424a42d0.xlsx",
+      "sha256": "26ac11c5ae93f9ca36b408b5d1fa3e94a3160ca89866432b772c7307424a42d0"
+    },
+    {
+      "id": "manual-source-156-dca4d40317e9a4b3ee96483d",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-156",
+      "name": "156_경영평가와 연계한 원가분석을 통한 경영수지개선 요구 대응_정성학.xlsx",
+      "size": 13600,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/dca4d40317e9a4b3ee96483ddac8967b242d59b31006e0860a17a2a7f7ae4604.xlsx",
+      "sha256": "dca4d40317e9a4b3ee96483ddac8967b242d59b31006e0860a17a2a7f7ae4604"
+    },
+    {
+      "id": "manual-source-156-a71e7edd73aa91e25b8881e2",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-156",
+      "name": "156_경영평가와 연계한 원가분석을 통한 경영수지개선 요구 대응_정성학_첨부01.hwp",
+      "size": 160768,
+      "type": "application/x-hwp",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/a71e7edd73aa91e25b8881e2999c973f29c052cd621dc9add41069da730ac6ef.hwp",
+      "sha256": "a71e7edd73aa91e25b8881e2999c973f29c052cd621dc9add41069da730ac6ef"
+    },
+    {
+      "id": "manual-source-157-80a08705a983953fa0b03b14",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-157",
+      "name": "157_수영장 샤워장 습기제거 배기휀 풍량 속도제어장치 설치_박왕권.xlsx",
+      "size": 144975,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/80a08705a983953fa0b03b148dd7f6524c9f7850af04485c02ba4424b9ea5300.xlsx",
+      "sha256": "80a08705a983953fa0b03b148dd7f6524c9f7850af04485c02ba4424b9ea5300"
+    },
+    {
+      "id": "manual-source-158-76d40c23f392e939dd65c357",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-158",
+      "name": "158_시민회관 오수설비 신규 증설을 통한 시설 운영 안정성 강화_윤귀환.xlsx",
+      "size": 2274399,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/76d40c23f392e939dd65c357259320409200760e5648438972804f9b1d88c783.xlsx",
+      "sha256": "76d40c23f392e939dd65c357259320409200760e5648438972804f9b1d88c783"
+    },
+    {
+      "id": "manual-source-159-5e2dff0f6ce1e049b42a01d4",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-159",
+      "name": "159_폐수열회수설비 바이패스 배관 및 통기관 설치를 통한 배수시설 개선_박왕권.xlsx",
+      "size": 395749,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/5e2dff0f6ce1e049b42a01d4d4792896751c38f2710cd87e8e12abfefc02b91e.xlsx",
+      "sha256": "5e2dff0f6ce1e049b42a01d4d4792896751c38f2710cd87e8e12abfefc02b91e"
+    },
+    {
+      "id": "manual-source-160-b1b291d3e7feff35575bc173",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-160",
+      "name": "160_소공간용 소화용구 설치를 통한 사무실 및 전기설비 초기 화재 예방_이정준.xlsx",
+      "size": 830688,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/b1b291d3e7feff35575bc173f86730faaddc0268fd69701c14e6376ee7d00d96.xlsx",
+      "sha256": "b1b291d3e7feff35575bc173f86730faaddc0268fd69701c14e6376ee7d00d96"
+    },
+    {
+      "id": "manual-source-161-e4e871c1029aee76d48dc247",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-161",
+      "name": "161_전자민원대장 도입을 통한 민원 관리 체계 개선_윤지혜.xlsx",
+      "size": 33634,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/e4e871c1029aee76d48dc24710650d836406b6aca722925f5e2e07935459d5ae.xlsx",
+      "sha256": "e4e871c1029aee76d48dc24710650d836406b6aca722925f5e2e07935459d5ae"
+    },
+    {
+      "id": "manual-source-162-4421b5e67aa637e4a0f6c8c7",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-162",
+      "name": "162_이용객 편의 증진을 위한 성인·유아 겸용 변기 커버(일체형) 설치 제안_이병엽.xlsx",
+      "size": 225788,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/4421b5e67aa637e4a0f6c8c7cbf615faaa687d3e7522624ac6d5f69d6474efdc.xlsx",
+      "sha256": "4421b5e67aa637e4a0f6c8c7cbf615faaa687d3e7522624ac6d5f69d6474efdc"
+    },
+    {
+      "id": "manual-source-163-096d47ecc1ce067dcf2c6834",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-163",
+      "name": "163_시민회관 잔디광장 푸른쉼을 위한 잠시의 휴식_이재봉.xlsx",
+      "size": 292208,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/096d47ecc1ce067dcf2c683446e16f4d4530f5268062a627672f5019544a267b.xlsx",
+      "sha256": "096d47ecc1ce067dcf2c683446e16f4d4530f5268062a627672f5019544a267b"
+    },
+    {
+      "id": "manual-source-164-891f1253127776b852e135c2",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-164",
+      "name": "164_시민회관 체육관 관람환경 개선 및 시설 현대화_윤승현.xlsx",
+      "size": 2882684,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/891f1253127776b852e135c290357fe8e75dd9168432bf4fb2babf79759222f2.xlsx",
+      "sha256": "891f1253127776b852e135c290357fe8e75dd9168432bf4fb2babf79759222f2"
+    },
+    {
+      "id": "manual-source-165-199fa9365ed1c38284c12117",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-165",
+      "name": "165_친환경 보일러 용수 스케일 방지 시스템 도입 설치_윤귀환.xlsx",
+      "size": 407001,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/199fa9365ed1c38284c12117d8eeb0bc7c085587969be0bb45995086a501aebb.xlsx",
+      "sha256": "199fa9365ed1c38284c12117d8eeb0bc7c085587969be0bb45995086a501aebb"
+    },
+    {
+      "id": "manual-source-166-a039aa165af9e78fea0d8e89",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-166",
+      "name": "166_문구 및 유도선 도색을 통한 기계식 주차장 이용 편의성 증대_김일권.xlsx",
+      "size": 1395846,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/a039aa165af9e78fea0d8e8932bd751a6de2778cb0a1ead87959921e8348e327.xlsx",
+      "sha256": "a039aa165af9e78fea0d8e8932bd751a6de2778cb0a1ead87959921e8348e327"
+    },
+    {
+      "id": "manual-source-167-df6d4ff802837fe05dadce72",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-167",
+      "name": "167_시민회관 계단 유도등 3선식 유도등 2선식 변경 개선_이영권.xlsx",
+      "size": 170492,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/df6d4ff802837fe05dadce7212673f77819252a0523e0c45b4341eed254e3503.xlsx",
+      "sha256": "df6d4ff802837fe05dadce7212673f77819252a0523e0c45b4341eed254e3503"
+    },
+    {
+      "id": "manual-source-168-09032790c804d18d04feb457",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-168",
+      "name": "168_사원증 지역화폐 연계_한진욱.xlsx",
+      "size": 13270,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/09032790c804d18d04feb4570d9b3086c4db21fde076a8eef333a948cb4da651.xlsx",
+      "sha256": "09032790c804d18d04feb4570d9b3086c4db21fde076a8eef333a948cb4da651"
+    },
+    {
+      "id": "manual-source-169-ec4dd4e802ab3b241d8a2216",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-169",
+      "name": "169_업무 효율 향상을 위한 찾아가는 경영실적 관리회의 도입_김다정.xlsx",
+      "size": 14145,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/ec4dd4e802ab3b241d8a2216d648db492ca4ca9ad45ff1958c979c0e352c9ed4.xlsx",
+      "sha256": "ec4dd4e802ab3b241d8a2216d648db492ca4ca9ad45ff1958c979c0e352c9ed4"
+    },
+    {
+      "id": "manual-source-170-c1e8c24a9ceed0d8de09ccc9",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-170",
+      "name": "170_경기지방공기업협의회 정례회 운영 표준 매뉴얼 제작_김다정.xlsx",
+      "size": 502507,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/c1e8c24a9ceed0d8de09ccc9ffad0906719d164571041aab9cd57ffb1add908f.xlsx",
+      "sha256": "c1e8c24a9ceed0d8de09ccc9ffad0906719d164571041aab9cd57ffb1add908f"
+    },
+    {
+      "id": "manual-source-171-f6e01885bacb266ce802914d",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-171",
+      "name": "171_취업규칙 자체점검 체크리스트 도입_김혜경.xlsx",
+      "size": 13114,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/f6e01885bacb266ce802914d968a0ef64845f52ccf79527939bcd2e13c46c12b.xlsx",
+      "sha256": "f6e01885bacb266ce802914d968a0ef64845f52ccf79527939bcd2e13c46c12b"
+    },
+    {
+      "id": "manual-source-172-76a81082e23a7a984c914e6b",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-172",
+      "name": "172_개발부서·재무부서 간 실무 협의체 운영_김민수.xlsx",
+      "size": 17567,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/76a81082e23a7a984c914e6bc2c56608ae8f88733f43ca24ab45244c015e284c.xlsx",
+      "sha256": "76a81082e23a7a984c914e6bc2c56608ae8f88733f43ca24ab45244c015e284c"
+    },
+    {
+      "id": "manual-source-173-7b58e2a73e37cf4ea2d5a2cb",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-173",
+      "name": "173_공공건축물 설계 시 건축설비 생애주기비용 검토 강화_최윤호.xlsx",
+      "size": 15778,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/7b58e2a73e37cf4ea2d5a2cbd5b77f6252f95a05264100b76e3b2a47c1ddc4d6.xlsx",
+      "sha256": "7b58e2a73e37cf4ea2d5a2cbd5b77f6252f95a05264100b76e3b2a47c1ddc4d6"
+    },
+    {
+      "id": "manual-source-174-656b73d59129a3c96df378c8",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-174",
+      "name": "174_시각 장애인 편의를 위한 계단 핸드레일 촉지판(점자 표시) 설치.운영_김창열.xlsx",
+      "size": 44929,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/656b73d59129a3c96df378c802005560141fbc180812c812376107f5a579d504.xlsx",
+      "sha256": "656b73d59129a3c96df378c802005560141fbc180812c812376107f5a579d504"
+    },
+    {
+      "id": "manual-source-175-0cf8c78c5c413d8380146a22",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-175",
+      "name": "175_AI 기반 경영평가 실적 통합분석·활용체계 구축_이정민.xlsx",
+      "size": 13551,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/0cf8c78c5c413d8380146a228eb136c25fcb4d4bdb53d0f2d09ee8592aa6af1a.xlsx",
+      "sha256": "0cf8c78c5c413d8380146a228eb136c25fcb4d4bdb53d0f2d09ee8592aa6af1a"
+    },
+    {
+      "id": "manual-source-176-a4b1575c3db4ba65298dbfc9",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-176",
+      "name": "176_공공개발사업 공공공간의 통합적 연계 및 지속가능한 활용체계 구축_임도우.xlsx",
+      "size": 13546,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/a4b1575c3db4ba65298dbfc99d1b9e4d4680d36c3d7217de6fef8c200ec6c62f.xlsx",
+      "sha256": "a4b1575c3db4ba65298dbfc99d1b9e4d4680d36c3d7217de6fef8c200ec6c62f"
+    },
+    {
+      "id": "manual-source-177-e40e8551edd5b2f030e9cfb6",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-177",
+      "name": "177_전선보호덮개 비치 운영_조준수.xlsx",
+      "size": 94378,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/e40e8551edd5b2f030e9cfb6eda988796e9523385745c5f7718293101f3cdf97.xlsx",
+      "sha256": "e40e8551edd5b2f030e9cfb6eda988796e9523385745c5f7718293101f3cdf97"
+    },
+    {
+      "id": "manual-source-178-c83d2bb251bbe1454b5a55ca",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-178",
+      "name": "178_시민 개방형 공공공간 설계 반영_김효정.xlsx",
+      "size": 11390,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/c83d2bb251bbe1454b5a55ca8b9cda95ae07c16ea5ae9f41170d74a60dc4879e.xlsx",
+      "sha256": "c83d2bb251bbe1454b5a55ca8b9cda95ae07c16ea5ae9f41170d74a60dc4879e"
+    },
+    {
+      "id": "manual-source-179-8b2e0a1dee56792ec3965599",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-179",
+      "name": "179_성과공유제 활성화 및 상품권 관리체계 개선을 위한 지침 개정_신은미.xlsx",
+      "size": 17286,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/8b2e0a1dee56792ec39655997e6f651b1ea4d920f0b7dc6b02c6b99f40998699.xlsx",
+      "sha256": "8b2e0a1dee56792ec39655997e6f651b1ea4d920f0b7dc6b02c6b99f40998699"
+    },
+    {
+      "id": "manual-source-180-4001d11fac0ae07a77605695",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-180",
+      "name": "180_과천시민회관 주차장 트렌치 소음 저감을 통한 이용환경 개선_김창열.xlsx",
+      "size": 1049924,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/4001d11fac0ae07a77605695094f076be74ebc80d5d3be72d10cc089ce9967ce.xlsx",
+      "sha256": "4001d11fac0ae07a77605695094f076be74ebc80d5d3be72d10cc089ce9967ce"
+    },
+    {
+      "id": "manual-source-181-15653444927f6f7bfe055e82",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-181",
+      "name": "181_동절기 야외화분 관리방법 변경_이재봉.xlsx",
+      "size": 82002,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/15653444927f6f7bfe055e824a8ea611491ee0cdbe021f8365197d5a24e8cedb.xlsx",
+      "sha256": "15653444927f6f7bfe055e824a8ea611491ee0cdbe021f8365197d5a24e8cedb"
+    },
+    {
+      "id": "manual-source-182-a20db0ad1ae0b72d6fc027c0",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-182",
+      "name": "182_실무자 중심 사규 TF 운영을 통한 사규 현행화 추진_김형노.xlsx",
+      "size": 16997,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/a20db0ad1ae0b72d6fc027c00767beafb86bac2a74289033892f214b8c517e15.xlsx",
+      "sha256": "a20db0ad1ae0b72d6fc027c00767beafb86bac2a74289033892f214b8c517e15"
+    },
+    {
+      "id": "manual-source-183-8d0a2b89f7f2bef69f121e50",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-183",
+      "name": "183_찾아가는 노무컨설팅을 통한 직무중심 인사관리 3단계(직무평가) 설명회 운영_김형노.xlsx",
+      "size": 17106,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/8d0a2b89f7f2bef69f121e50f861c86a7a8bf3d48cc7f3e68c2964d8b5e90db0.xlsx",
+      "sha256": "8d0a2b89f7f2bef69f121e50f861c86a7a8bf3d48cc7f3e68c2964d8b5e90db0"
+    },
+    {
+      "id": "manual-source-184-660dc1f268d7531cc1022b8e",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-184",
+      "name": "184_AI를 활용한 일일 금융시장 브리핑 카드뉴스 자동 생성_김진겸.xlsx",
+      "size": 208564,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/660dc1f268d7531cc1022b8e6516bae03be50ace42ef996a4d76d8b2009db909.xlsx",
+      "sha256": "660dc1f268d7531cc1022b8e6516bae03be50ace42ef996a4d76d8b2009db909"
+    },
+    {
+      "id": "manual-source-185-e7171e0979d946d1cdafcac9",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-185",
+      "name": "185_관문실내체육관 현금없는 안내데스크 운영_장소희.xlsx",
+      "size": 17517,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/e7171e0979d946d1cdafcac98e4613cf045c14e46c2c07fc4f976281ec759446.xlsx",
+      "sha256": "e7171e0979d946d1cdafcac98e4613cf045c14e46c2c07fc4f976281ec759446"
+    },
+    {
+      "id": "manual-source-186-acdac3267238cf0cdb65d707",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-186",
+      "name": "186_민원답변 작성 도우미 운영_양재호.xlsx",
+      "size": 16697,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/acdac3267238cf0cdb65d707c209f0df008f188ab7a2083c5db258e916fb29ee.xlsx",
+      "sha256": "acdac3267238cf0cdb65d707c209f0df008f188ab7a2083c5db258e916fb29ee"
+    },
+    {
+      "id": "manual-source-187-b220ca40a9b432d5cd89315f",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-187",
+      "name": "187_스마트 체육시설 통합 모니터링 시스템 도입_이희진.xlsx",
+      "size": 366566,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/b220ca40a9b432d5cd89315ffe637f76a9b77cfc0ffd63de97784bb019cdb613.xlsx",
+      "sha256": "b220ca40a9b432d5cd89315ffe637f76a9b77cfc0ffd63de97784bb019cdb613"
+    },
+    {
+      "id": "manual-source-188-02273869de802fb44f9f6811",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-188",
+      "name": "188_「과천도시공사 ESG 매뉴얼」 제작을 통한 전사 ESG 업무 내재화_신지인.xlsx",
+      "size": 13364,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/02273869de802fb44f9f6811a2e108225b31b71eac938d63b02832c6896f83da.xlsx",
+      "sha256": "02273869de802fb44f9f6811a2e108225b31b71eac938d63b02832c6896f83da"
+    },
+    {
+      "id": "manual-source-189-19974347951a1202d78d1352",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-189",
+      "name": "189_체육시설 탈의실 출입관리 시스템 개선_성화진.xlsx",
+      "size": 189928,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/19974347951a1202d78d1352c7d7c90ab3c6056d78902bd1b4662d45c447b5b3.xlsx",
+      "sha256": "19974347951a1202d78d1352c7d7c90ab3c6056d78902bd1b4662d45c447b5b3"
+    },
+    {
+      "id": "manual-source-190-72d0d5eeacefbb971a88b25b",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-190",
+      "name": "190_과천시민회관 계단 안전난간 개선을 통한 안전성 확보 및 미관 향상_김창열.xlsx",
+      "size": 526275,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/72d0d5eeacefbb971a88b25b1fa6d76909d09e9efbea96617dc4157c6b525bcb.xlsx",
+      "sha256": "72d0d5eeacefbb971a88b25b1fa6d76909d09e9efbea96617dc4157c6b525bcb"
+    },
+    {
+      "id": "manual-source-191-0ba046af3446bb2a2db036d2",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-191",
+      "name": "191_규정 개정을 통한 이사회 중심 ESG 심의·의결 체계 구축_신지인.xlsx",
+      "size": 13200,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/0ba046af3446bb2a2db036d2144d573b0d3b9939828dd0f793833ab0ead4a778.xlsx",
+      "sha256": "0ba046af3446bb2a2db036d2144d573b0d3b9939828dd0f793833ab0ead4a778"
+    },
+    {
+      "id": "manual-source-192-1dd28f76838b0c6a2b2ef335",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-192",
+      "name": "192_세외수입프로그램 사용자 아이디 사번 통일을 통한 불입자 관리체계 개선_김은지.xlsx",
+      "size": 13900,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/1dd28f76838b0c6a2b2ef3353c5c43ceea70cccc473700e6f11a8c4befe45c2f.xlsx",
+      "sha256": "1dd28f76838b0c6a2b2ef3353c5c43ceea70cccc473700e6f11a8c4befe45c2f"
+    },
+    {
+      "id": "manual-source-193-0e81a8ed654db904ae46bb07",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-193",
+      "name": "193_AI 활용을 통한 PDCA 성과보고서 작성 효율화_신지인.xlsx",
+      "size": 308245,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/0e81a8ed654db904ae46bb07888dea81e711c73f4f1e48375a62b8c92db62c57.xlsx",
+      "sha256": "0e81a8ed654db904ae46bb07888dea81e711c73f4f1e48375a62b8c92db62c57"
+    },
+    {
+      "id": "manual-source-194-2778e2d4a334969b818dd642",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-194",
+      "name": "194_「공공구매 내비게이터」를 활용한 공공구매 자가점검 체계 도입_정재희.xlsx",
+      "size": 28118,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/2778e2d4a334969b818dd642956e55446fcc4f0302f299433b508533ce15667c.xlsx",
+      "sha256": "2778e2d4a334969b818dd642956e55446fcc4f0302f299433b508533ce15667c"
+    },
+    {
+      "id": "manual-source-195-9d40f435a38574f9f1a809b0",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-195",
+      "name": "195_시민회관 CCTV 통합 관리체계 구축으로 영상 확인·보관 업무 효율화_이병엽.xlsx",
+      "size": 43861,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/9d40f435a38574f9f1a809b0e8a9c14378d894d16f31bf8a9e181df6124e3130.xlsx",
+      "sha256": "9d40f435a38574f9f1a809b0e8a9c14378d894d16f31bf8a9e181df6124e3130"
+    },
+    {
+      "id": "manual-source-196-83ebecfcedfbca817d87f9ea",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-196",
+      "name": "196_안전한 AI 활용을 위한 직원 자체 제작 도구 가이드 마련_이병엽.xlsx",
+      "size": 212608,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/83ebecfcedfbca817d87f9ea9cd29d27bce7a7257e2c71a11d8c862736f5708d.xlsx",
+      "sha256": "83ebecfcedfbca817d87f9ea9cd29d27bce7a7257e2c71a11d8c862736f5708d"
+    },
+    {
+      "id": "manual-source-198-b9abdeb9da3507c2ee92ebdb",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-198",
+      "name": "198_현장근무자 위험성 평가 및 유해위험 개선대책 작성 상,하반기 교육_최성훈.xlsx",
+      "size": 13612,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/b9abdeb9da3507c2ee92ebdb2d43c49a9f404c2394d92f5cff50f7b6447211fd.xlsx",
+      "sha256": "b9abdeb9da3507c2ee92ebdb2d43c49a9f404c2394d92f5cff50f7b6447211fd"
+    },
+    {
+      "id": "manual-source-199-c19395bfa4311fa23c632a01",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-199",
+      "name": "199_출납프로그램(하나로브랜치) 도입을 통한 지출업무 개선_정재희.xlsx",
+      "size": 13994,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/c19395bfa4311fa23c632a01a1130585421b09ac9120322d7343111b06239cd4.xlsx",
+      "sha256": "c19395bfa4311fa23c632a01a1130585421b09ac9120322d7343111b06239cd4"
+    },
+    {
+      "id": "manual-source-200-20b88b9ade556c68017e7789",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-200",
+      "name": "200_직무·수준별 실습형 AI 진단 사이트 자체 구축을 통한 직원 역량진단 정교화_이새배.xlsx",
+      "size": 486816,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/20b88b9ade556c68017e778933702fdf743a761a753efe5d5387eec5bf270ee6.xlsx",
+      "sha256": "20b88b9ade556c68017e778933702fdf743a761a753efe5d5387eec5bf270ee6"
+    },
+    {
+      "id": "manual-source-201-b0d6a4bfbafd5dcaa9382735",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-201",
+      "name": "201_감사 지적 재발방지를 위한 부서별 찾아가는 맞춤교육_박인숙.xlsx",
+      "size": 13855,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/b0d6a4bfbafd5dcaa938273559f130686feda882b39300190bad507ce16b9668.xlsx",
+      "sha256": "b0d6a4bfbafd5dcaa938273559f130686feda882b39300190bad507ce16b9668"
+    },
+    {
+      "id": "manual-source-202-2305849278b0426628d7f697",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-202",
+      "name": "202_재난안전사고 취약 구역 대상 「스마트 자동동작감지 경보기」 시범 구축_유창훈.xlsx",
+      "size": 640166,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/2305849278b0426628d7f697d34d4e7699fff080ed16bee132867ddae1fc1ad5.xlsx",
+      "sha256": "2305849278b0426628d7f697d34d4e7699fff080ed16bee132867ddae1fc1ad5"
+    },
+    {
+      "id": "manual-source-203-5e52df8460152fa5430d8c6f",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-203",
+      "name": "203_비상 시 골든타임 확보를 위한 재난상황전파체계 고도화_유창훈.xlsx",
+      "size": 1385408,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/5e52df8460152fa5430d8c6ff26cbdb00a6f409c8fd7acdffc04084cc0afdcc2.xlsx",
+      "sha256": "5e52df8460152fa5430d8c6ff26cbdb00a6f409c8fd7acdffc04084cc0afdcc2"
+    },
+    {
+      "id": "manual-source-204-0f14f701c97ff8aeb590746a",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-204",
+      "name": "204_재난안전 보고 체계도 및 사고 발생 위험 구역 안전표지 부착_신동진.xlsx",
+      "size": 13283,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/0f14f701c97ff8aeb590746aa99c8131b15ea9cd2c914ae3b5fddc4efc7d043b.xlsx",
+      "sha256": "0f14f701c97ff8aeb590746aa99c8131b15ea9cd2c914ae3b5fddc4efc7d043b"
+    },
+    {
+      "id": "manual-source-205-b04f9c3404bb168e1343dbfa",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-205",
+      "name": "205_어린이통학버스 응급상황 대응을 위한 점검체계 구축_조은희.xlsx",
+      "size": 468106,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/b04f9c3404bb168e1343dbfa081493535dd8d84ab4b0680e92174f24cd068c79.xlsx",
+      "sha256": "b04f9c3404bb168e1343dbfa081493535dd8d84ab4b0680e92174f24cd068c79"
+    },
+    {
+      "id": "manual-source-207-50f740a4c1484aa3bf5a38b2",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-207",
+      "name": "207_온라인 소통 브릿지 운영_안경선.xlsx",
+      "size": 16618,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/50f740a4c1484aa3bf5a38b2d474480a911169a77a2991bf6582eca671e78cd4.xlsx",
+      "sha256": "50f740a4c1484aa3bf5a38b2d474480a911169a77a2991bf6582eca671e78cd4"
+    },
+    {
+      "id": "manual-source-208-b1d9422f193bc1569d3798fd",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-208",
+      "name": "208_체육시설 이용 안내 숏폼 및 QR 영상 서비스 도입_이동우.xlsx",
+      "size": 1973920,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/b1d9422f193bc1569d3798fd8f01dd4d46be47f2eaa34b9302649400c9351814.xlsx",
+      "sha256": "b1d9422f193bc1569d3798fd8f01dd4d46be47f2eaa34b9302649400c9351814"
+    },
+    {
+      "id": "manual-source-209-6f964d88e2e0832ae98c9477",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-209",
+      "name": "209_학교 생존수영 교육 원스톱 통합관리_안경선.xlsx",
+      "size": 13528,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/6f964d88e2e0832ae98c94770a81fa6d791241e128ffc6e6907ba62c56f3d68c.xlsx",
+      "sha256": "6f964d88e2e0832ae98c94770a81fa6d791241e128ffc6e6907ba62c56f3d68c"
+    },
+    {
+      "id": "manual-source-210-5544b77c47aada0c80c9e69d",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-210",
+      "name": "210_청소년수련관 사각지대 반사경(볼록거울) 및 인체 감지 경고등 설치_김성진.xlsx",
+      "size": 13215,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/5544b77c47aada0c80c9e69d88db6477ae7dc0fbf646fa8df72d3ad294819499.xlsx",
+      "sha256": "5544b77c47aada0c80c9e69d88db6477ae7dc0fbf646fa8df72d3ad294819499"
+    },
+    {
+      "id": "manual-source-211-93de1f692e50b1db8cdc922c",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-211",
+      "name": "211_대관단체 대상 안전책임자 1인 지정제 도입_이동우.xlsx",
+      "size": 2129818,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/93de1f692e50b1db8cdc922ce4d27653bcb92cdf9a761440b6ff5865d6f2fd41.xlsx",
+      "sha256": "93de1f692e50b1db8cdc922ce4d27653bcb92cdf9a761440b6ff5865d6f2fd41"
+    },
+    {
+      "id": "manual-source-212-765ea12336443bdfcf9ceb2e",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-212",
+      "name": "212_FMCS 회원관리시스템 업무프로세스 개선_박명진.xlsx",
+      "size": 787484,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/765ea12336443bdfcf9ceb2e8cf95e3f5a8db621bcbb9e6dabf22c0a42a26a3d.xlsx",
+      "sha256": "765ea12336443bdfcf9ceb2e8cf95e3f5a8db621bcbb9e6dabf22c0a42a26a3d"
+    },
+    {
+      "id": "manual-source-213-1e87c79b1274c00632e35cd2",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-213",
+      "name": "213_노사협의회 안건 이행관리대장 및 정기 점검체계 도입_김혜경.xlsx",
+      "size": 13136,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/1e87c79b1274c00632e35cd2c132ae2d83f870e77ce0016053b2ecc64913443d.xlsx",
+      "sha256": "1e87c79b1274c00632e35cd2c132ae2d83f870e77ce0016053b2ecc64913443d"
+    },
+    {
+      "id": "manual-source-214-43909378836af6cc180ec8a8",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-214",
+      "name": "214_법제 실무역량 강화를 위한 전문교육 도입 및 운영_김혜경.xlsx",
+      "size": 13133,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/43909378836af6cc180ec8a82e201925c69a90e39d8f9a690cecfb097b0f9b7b.xlsx",
+      "sha256": "43909378836af6cc180ec8a82e201925c69a90e39d8f9a690cecfb097b0f9b7b"
+    },
+    {
+      "id": "manual-source-215-c745454720c20172eee7426a",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-215",
+      "name": "215_사규관리 운영지침 마련을 통한 사규관리 절차 표준화_김혜경.xlsx",
+      "size": 13289,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/c745454720c20172eee7426a9e4124f4579b835bdb78cfb67bbdd37705cd4a33.xlsx",
+      "sha256": "c745454720c20172eee7426a9e4124f4579b835bdb78cfb67bbdd37705cd4a33"
+    },
+    {
+      "id": "manual-source-216-78d1cb5849472aa421dff922",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-216",
+      "name": "216_바닥 부착형 '스케이트화 사이즈 측정표' 도입_윤지혜.xlsx",
+      "size": 319281,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/78d1cb5849472aa421dff92269aa268aae51fecb017b29d0136f3d8073d0be4d.xlsx",
+      "sha256": "78d1cb5849472aa421dff92269aa268aae51fecb017b29d0136f3d8073d0be4d"
+    },
+    {
+      "id": "manual-source-217-b4bfcb80db0caf3dfec261e3",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-217",
+      "name": "217_빙상장 강사 식별 조끼 착용_우세림.xlsx",
+      "size": 54717,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/b4bfcb80db0caf3dfec261e39d3158fe1a17a2cc1dee16136ea2b62c8a7f7537.xlsx",
+      "sha256": "b4bfcb80db0caf3dfec261e39d3158fe1a17a2cc1dee16136ea2b62c8a7f7537"
+    },
+    {
+      "id": "manual-source-218-5e9ae797fa0565ac29a2a437",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-218",
+      "name": "218_수영장 AI 익수감지 시스템 도입_우세림.xlsx",
+      "size": 250386,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/5e9ae797fa0565ac29a2a437164745931a09c007717eaef4137fbdd31390e083.xlsx",
+      "sha256": "5e9ae797fa0565ac29a2a437164745931a09c007717eaef4137fbdd31390e083"
+    },
+    {
+      "id": "manual-source-219-043b9fde19d5502508e05a7c",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-219",
+      "name": "219_과천도시공사 제안플러스(중복제안 확인 및 초안작성 도우미) 활용_우세림.xlsx",
+      "size": 14229,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/043b9fde19d5502508e05a7c38a1ebf20592ab07f76685454e5bb46c9b29a015.xlsx",
+      "sha256": "043b9fde19d5502508e05a7c38a1ebf20592ab07f76685454e5bb46c9b29a015"
+    },
+    {
+      "id": "manual-source-220-fb47d038c7d9f683e09daba2",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-220",
+      "name": "220_5G 이동통신망을 활용한 본사 및 외부사업소 간 정보통신망 구성_이은석.xlsx",
+      "size": 13705,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/fb47d038c7d9f683e09daba2d9a15cf352c92f020f49a3a1684c923462a48d13.xlsx",
+      "sha256": "fb47d038c7d9f683e09daba2d9a15cf352c92f020f49a3a1684c923462a48d13"
+    },
+    {
+      "id": "manual-source-221-63bf49e9640b0a9e7fbbceb1",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-221",
+      "name": "221_과천도시공사 실시간 이용정보 통합 안내서비스 구축_한진욱.xlsx",
+      "size": 14077,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/63bf49e9640b0a9e7fbbceb19e73e2993db3101c9b3a39fec34b5d6790ab649d.xlsx",
+      "sha256": "63bf49e9640b0a9e7fbbceb19e73e2993db3101c9b3a39fec34b5d6790ab649d"
+    },
+    {
+      "id": "manual-source-221-3f0ed4672e9f06936083d69e",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-221",
+      "name": "221_과천도시공사 실시간 이용정보 통합 안내서비스 구축_한진욱_첨부01.png",
+      "size": 1833678,
+      "type": "image/png",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/3f0ed4672e9f06936083d69eade6be3785f60bbbe2a1b8681cfcf24f51af8852.png",
+      "sha256": "3f0ed4672e9f06936083d69eade6be3785f60bbbe2a1b8681cfcf24f51af8852"
+    },
+    {
+      "id": "manual-source-222-6a29d4c7034427985b948439",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-222",
+      "name": "222_시민회관 피난유도등 신규 설치를 통한 화재 안전성 강화_이우익.xlsx",
+      "size": 4869889,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/6a29d4c7034427985b94843957a388dfd6fbaee6159893cd3a6e5eda65a6641a.xlsx",
+      "sha256": "6a29d4c7034427985b94843957a388dfd6fbaee6159893cd3a6e5eda65a6641a"
+    },
+    {
+      "id": "manual-source-223-90d796bb67acf510202c8ffd",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-223",
+      "name": "223_동절기 어린이통학버스 비상용 모래주머니 비치_이정철.xlsx",
+      "size": 16976,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/90d796bb67acf510202c8ffdc095cfc552c346c4cb38cb511bc598fa00a83f33.xlsx",
+      "sha256": "90d796bb67acf510202c8ffdc095cfc552c346c4cb38cb511bc598fa00a83f33"
+    },
+    {
+      "id": "manual-source-224-348cab763a3955695be26ef0",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-224",
+      "name": "224_교통약자이동차량 교통약자 탑승 여부 LED 표시 시스템 도입_이정철.xlsx",
+      "size": 16858,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/348cab763a3955695be26ef076d4030295e5bb031e8356ff29ee9ca61150068d.xlsx",
+      "sha256": "348cab763a3955695be26ef076d4030295e5bb031e8356ff29ee9ca61150068d"
+    },
+    {
+      "id": "manual-source-225-e69d0230ccaa9bdc080223fe",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-225",
+      "name": "225_공원 내 안전 사각지대 해소를 위한 'SOS 비상벨' 도입 방안_이정준.xlsx",
+      "size": 16982,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/e69d0230ccaa9bdc080223fe5f35fdf835732c3a49d47874bf60cf7e616a9607.xlsx",
+      "sha256": "e69d0230ccaa9bdc080223fe5f35fdf835732c3a49d47874bf60cf7e616a9607"
+    },
+    {
+      "id": "manual-source-226-56b3b51b8ae83ea2d5545679",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-226",
+      "name": "226_공원·체육시설 내 '자전거 자가정비 거치대' 설치_김선호.xlsx",
+      "size": 1737909,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/56b3b51b8ae83ea2d5545679118887aa3c915e86578ab0f2bf4fa486c2785f69.xlsx",
+      "sha256": "56b3b51b8ae83ea2d5545679118887aa3c915e86578ab0f2bf4fa486c2785f69"
+    },
+    {
+      "id": "manual-source-227-7d0dea7274e9fc572ec1eac9",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-227",
+      "name": "227_시민회관 지하1층 주차장 내 청소차 전용 충전공간 조성_이우익.xlsx",
+      "size": 127551,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/7d0dea7274e9fc572ec1eac9f5f1ec06ddc32064624943cb99ec59b3391cef5b.xlsx",
+      "sha256": "7d0dea7274e9fc572ec1eac9f5f1ec06ddc32064624943cb99ec59b3391cef5b"
+    },
+    {
+      "id": "manual-source-228-a5a8b84ac8c1caf3dcb4200b",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-228",
+      "name": "228_시민회관 옥외 행사용 분전반 빗물 방지 외함 커버 설치 개선_이영권.xlsx",
+      "size": 379063,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/a5a8b84ac8c1caf3dcb4200ba6739ab3a8d0562802b1122b16fb0f8574e11761.xlsx",
+      "sha256": "a5a8b84ac8c1caf3dcb4200ba6739ab3a8d0562802b1122b16fb0f8574e11761"
+    },
+    {
+      "id": "manual-source-229-94c61ed0aa6b177191f2f282",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-229",
+      "name": "229_주거지역 인접 공공시설의 빛공해 저감을 위한 조명설계 개선_이승호.xlsx",
+      "size": 11031,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/94c61ed0aa6b177191f2f28223a35fb34e106ec4de80f2d57e213eaa136b32c7.xlsx",
+      "sha256": "94c61ed0aa6b177191f2f28223a35fb34e106ec4de80f2d57e213eaa136b32c7"
+    },
+    {
+      "id": "manual-source-230-7ebefeb98c6af40b90d38c35",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-230",
+      "name": "230_「공간의 한계를 넘어, 시민의 가치를 더하다」-민간,공공 공간 재구성을 통한 시민편익 증진_지하연.xlsx",
+      "size": 2631887,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/7ebefeb98c6af40b90d38c35338ae2d39a2f1ee8585f31eea5ced737e5a88969.xlsx",
+      "sha256": "7ebefeb98c6af40b90d38c35338ae2d39a2f1ee8585f31eea5ced737e5a88969"
+    },
+    {
+      "id": "manual-source-231-5fd5bfd845485666933ce372",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-231",
+      "name": "231_설계프로그램(CADian) 복수사용자 라이선스 변경으로 예산 및 사용 효율 극대화_이은석.xlsx",
+      "size": 13838,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/5fd5bfd845485666933ce3723ec074824d6dcfc14ca1d9ee7621802bd4edf90d.xlsx",
+      "sha256": "5fd5bfd845485666933ce3723ec074824d6dcfc14ca1d9ee7621802bd4edf90d"
+    },
+    {
+      "id": "manual-source-232-752a4d5ae96058025970f793",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-232",
+      "name": "232_예비펌프 설치 및 자동제어 구성_신송식.xlsx",
+      "size": 437986,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/752a4d5ae96058025970f793aef0d4fcd9dd749118cf475d7bb687bc0103c2ba.xlsx",
+      "sha256": "752a4d5ae96058025970f793aef0d4fcd9dd749118cf475d7bb687bc0103c2ba"
+    },
+    {
+      "id": "manual-source-233-fa818d5c0b8a8e4d5175df74",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-233",
+      "name": "233_AI 진단 기반 온라인 사전학습으로 대면교육의 실습 비중 확대_이새배.xlsx",
+      "size": 167544,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/fa818d5c0b8a8e4d5175df748513ac661b6b0b4944d5758586a7497e68d1bd21.xlsx",
+      "sha256": "fa818d5c0b8a8e4d5175df748513ac661b6b0b4944d5758586a7497e68d1bd21"
+    },
+    {
+      "id": "manual-source-234-b4b3cbd21563b3f396909dd0",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-234",
+      "name": "234_철재 난간의 유리난간 전환으로 난간 하자 저감과 시공성·심미성 확보_임도우.xlsx",
+      "size": 12975,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/b4b3cbd21563b3f396909dd05c3a505919449c3da67debfa3b44af4095f8c0b2.xlsx",
+      "sha256": "b4b3cbd21563b3f396909dd05c3a505919449c3da67debfa3b44af4095f8c0b2"
+    },
+    {
+      "id": "manual-source-235-0e0e3de9575e1ebe96fd3a58",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-235",
+      "name": "235_수영장 수조 담수시험 실시를 통한 방수하자 사전 예방_임도우.xlsx",
+      "size": 149624,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/0e0e3de9575e1ebe96fd3a58c3bd27fdd43bab6fd1aa96b471860cf35e5f567f.xlsx",
+      "sha256": "0e0e3de9575e1ebe96fd3a58c3bd27fdd43bab6fd1aa96b471860cf35e5f567f"
+    },
+    {
+      "id": "manual-source-236-ce3991497d5bac9ebd5a3ecb",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-236",
+      "name": "236_갈현공공체육시설 공중화장실 스마트 안심비상벨 설치를 통한 안전관리 강화_단영진.xlsx",
+      "size": 216308,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/ce3991497d5bac9ebd5a3ecb171de57b54a938361b149397a6c19b866de0f962.xlsx",
+      "sha256": "ce3991497d5bac9ebd5a3ecb171de57b54a938361b149397a6c19b866de0f962"
+    },
+    {
+      "id": "manual-source-237-de9cbaef0d15dd179d83a9f3",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-237",
+      "name": "237_AI 기반 MSDS 관리대장 구축을 통한 화학물질 관리 업무 간소화 및 효율화_우지은.xlsx",
+      "size": 801977,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/de9cbaef0d15dd179d83a9f38ed4cce806987566fea93253009f8550f827b35d.xlsx",
+      "sha256": "de9cbaef0d15dd179d83a9f38ed4cce806987566fea93253009f8550f827b35d"
+    },
+    {
+      "id": "manual-source-238-554f8b0ee8d9485b553b977c",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-238",
+      "name": "238_AI를 활용한 수영장 안전요원 대체근무 관리 플랫폼 도입_신상조.xlsx",
+      "size": 95900,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/554f8b0ee8d9485b553b977c5bf9cb78c2a2289562d2fd1d6f57b9d114ea2e40.xlsx",
+      "sha256": "554f8b0ee8d9485b553b977c5bf9cb78c2a2289562d2fd1d6f57b9d114ea2e40"
+    },
+    {
+      "id": "manual-source-239-1b460d1b86e93bb9be8b87c9",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-239",
+      "name": "239_매립배관 천장배관 전환을 통한 유지관리 효율 및 설비 안정성 향상_박왕권.xlsx",
+      "size": 253223,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/1b460d1b86e93bb9be8b87c9d3583008fba4b668fd2aecd063e7da7d65b3ddce.xlsx",
+      "sha256": "1b460d1b86e93bb9be8b87c9d3583008fba4b668fd2aecd063e7da7d65b3ddce"
+    },
+    {
+      "id": "manual-source-240-7bcdc3594e085575a3b31d6c",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-240",
+      "name": "240_공과금 고지서 누락 제로(Zero), 인터넷지로를 통한 고지서 통합 관리_정재희.xlsx",
+      "size": 14033,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/7bcdc3594e085575a3b31d6c360571face0960186475c83f2b5c026e2e89cd63.xlsx",
+      "sha256": "7bcdc3594e085575a3b31d6c360571face0960186475c83f2b5c026e2e89cd63"
+    },
+    {
+      "id": "manual-source-241-9ac31c0109faf6852c8d20a5",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-241",
+      "name": "241_개인정보취급자 대상 개인정보보호·정보보안 통합교육 운영_박소원.xlsx",
+      "size": 14115,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/9ac31c0109faf6852c8d20a506ff7197c1b3c62c7cd5a2bd485fb8bc3c5410e9.xlsx",
+      "sha256": "9ac31c0109faf6852c8d20a506ff7197c1b3c62c7cd5a2bd485fb8bc3c5410e9"
+    },
+    {
+      "id": "manual-source-242-798d2a119d3f2ae975f2f005",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-242",
+      "name": "242_청소년수련관 수영장 비상문 바람막이 설치_권오형.xlsx",
+      "size": 444219,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/798d2a119d3f2ae975f2f00549827cf9453aa77bbc3a4029abdc35c6c4c8774b.xlsx",
+      "sha256": "798d2a119d3f2ae975f2f00549827cf9453aa77bbc3a4029abdc35c6c4c8774b"
+    },
+    {
+      "id": "manual-source-243-d630108e1893723951ecc017",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-243",
+      "name": "243_조달청 안전점검 수행기관 통합명부 활용을 통한 업무 효율성 제고_심은혜.xlsx",
+      "size": 17142,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/d630108e1893723951ecc017398df0829ab62ebb85e11b249b1fe8d775567b9b.xlsx",
+      "sha256": "d630108e1893723951ecc017398df0829ab62ebb85e11b249b1fe8d775567b9b"
+    },
+    {
+      "id": "manual-source-244-c55d3d51a94e412ca8867056",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-244",
+      "name": "244_물놀이장 기계실 배기휀 설치를 통한 자동 환기 체계 구축 및 운영 효율화_이승진.xlsx",
+      "size": 74733,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/c55d3d51a94e412ca88670566d8af879f6ce857bb048f59c819d95423d99dec0.xlsx",
+      "sha256": "c55d3d51a94e412ca88670566d8af879f6ce857bb048f59c819d95423d99dec0"
+    },
+    {
+      "id": "manual-source-245-b91415677ee0fbd1b8de5e39",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-245",
+      "name": "245_직원용 휴대폰 문자메시지 발송시스템 도입_오준영.xlsx",
+      "size": 101979,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/b91415677ee0fbd1b8de5e39d6c78bb717f9b6ac4bf8cd09f2bdcd146eae166b.xlsx",
+      "sha256": "b91415677ee0fbd1b8de5e39d6c78bb717f9b6ac4bf8cd09f2bdcd146eae166b"
+    },
+    {
+      "id": "manual-source-246-17c9d51a3f3635d74bdee6c3",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-246",
+      "name": "246_회원관리시스템 운영 기능 고도화를 통한 업무 효율성 제고_박소원.xlsx",
+      "size": 13854,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/17c9d51a3f3635d74bdee6c31cc1ed90fc3eca2ade99fc9d0d9f044ae7000ba0.xlsx",
+      "sha256": "17c9d51a3f3635d74bdee6c31cc1ed90fc3eca2ade99fc9d0d9f044ae7000ba0"
+    },
+    {
+      "id": "manual-source-247-90f10d3afff36ef2ce2ffee3",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-247",
+      "name": "247_수영장 여자 탈의실 이동식 안전 의자 설치_류상균.xlsx",
+      "size": 315202,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/90f10d3afff36ef2ce2ffee3aa22626a9504fa60e57c95b04de4ab91dfafa03c.xlsx",
+      "sha256": "90f10d3afff36ef2ce2ffee3aa22626a9504fa60e57c95b04de4ab91dfafa03c"
+    },
+    {
+      "id": "manual-source-248-143a3ba5541c460806e33a72",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-248",
+      "name": "248_무정전 전원장치(UPS) 배터리 교체를 통한 정보자원 안정성 확보_오준영.xlsx",
+      "size": 270735,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/143a3ba5541c460806e33a72dbcd1fa3d901749c2b831e9078270411def89a3a.xlsx",
+      "sha256": "143a3ba5541c460806e33a72dbcd1fa3d901749c2b831e9078270411def89a3a"
+    },
+    {
+      "id": "manual-source-249-503f30bc83b555102ae0900e",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-249",
+      "name": "249_관문실내체육관 앞 고원식 횡단보도 바닥 아스콘 포장 시공_최성근.xlsx",
+      "size": 1863769,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/503f30bc83b555102ae0900e5bcad1e602e0de84bc0688cf674796b4aaf9c873.xlsx",
+      "sha256": "503f30bc83b555102ae0900e5bcad1e602e0de84bc0688cf674796b4aaf9c873"
+    },
+    {
+      "id": "manual-source-250-aaa0714819b4777960e6c528",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-250",
+      "name": "250_청소년 수련관 스쿨버스 정류소 옆 화단에 안내간판 설치_김병철.xlsx",
+      "size": 788087,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/aaa0714819b4777960e6c528374039bef14711f56ee48c0c171b277cb0f84d6b.xlsx",
+      "sha256": "aaa0714819b4777960e6c528374039bef14711f56ee48c0c171b277cb0f84d6b"
+    },
+    {
+      "id": "manual-source-251-ed9b4d2445de31f8ca95d27b",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-251",
+      "name": "251_차량 진입 방지용 볼라드 설치_류상균.xlsx",
+      "size": 405868,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/ed9b4d2445de31f8ca95d27b54b8011614b682d2ed7fb2c2456571bdda043f6a.xlsx",
+      "sha256": "ed9b4d2445de31f8ca95d27b54b8011614b682d2ed7fb2c2456571bdda043f6a"
+    },
+    {
+      "id": "manual-source-252-971b1ec966140606a0a04bd9",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-252",
+      "name": "252_청소년 수련관 2층 난간에 추락위험표지판 설치_김병철.xlsx",
+      "size": 848270,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/971b1ec966140606a0a04bd9be9d497ccd491a634c1f3e17b128b3efa6892f67.xlsx",
+      "sha256": "971b1ec966140606a0a04bd9be9d497ccd491a634c1f3e17b128b3efa6892f67"
+    },
+    {
+      "id": "manual-source-253-85ce0ec915a36fb740146891",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-253",
+      "name": "253_인사이동시 원활한 업무 적응을 돕는 표준화 된 업무 가이드 마련_강다윤.xlsx",
+      "size": 11448,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/85ce0ec915a36fb7401468911a0fefaa57fe5f0f690e89930acb304cb80127c8.xlsx",
+      "sha256": "85ce0ec915a36fb7401468911a0fefaa57fe5f0f690e89930acb304cb80127c8"
+    },
+    {
+      "id": "manual-source-254-addaac2a3aef23828fd411a5",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-254",
+      "name": "254_AI 기반 기술자문위원 매칭 및 참여관리 체계 구축_강다윤.xlsx",
+      "size": 11274,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/addaac2a3aef23828fd411a53372a019d1160383d36f16a62c0004edd7519d7f.xlsx",
+      "sha256": "addaac2a3aef23828fd411a53372a019d1160383d36f16a62c0004edd7519d7f"
+    },
+    {
+      "id": "manual-source-255-a739520422ecb56091a21afd",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-255",
+      "name": "255_도시공사 발주 건설현장 우수 근로자 및 시공, 감리 직원 도시공사 사장 표창제 도입_김수호.xlsx",
+      "size": 16588,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/a739520422ecb56091a21afdb15ee4cfd1e51e547f3ed087adcfdfc2620c2616.xlsx",
+      "sha256": "a739520422ecb56091a21afdb15ee4cfd1e51e547f3ed087adcfdfc2620c2616"
+    },
+    {
+      "id": "manual-source-256-72bfca856ad68f0254b9db46",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-256",
+      "name": "256_문원체육공원 보안등 램프 교체_이정준.xlsx",
+      "size": 592004,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/72bfca856ad68f0254b9db4671a8aac77482c3716b7afd5c04bbb611efda3bdd.xlsx",
+      "sha256": "72bfca856ad68f0254b9db4671a8aac77482c3716b7afd5c04bbb611efda3bdd"
+    },
+    {
+      "id": "manual-source-257-0620e6a6bf787b1dcc51d771",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-257",
+      "name": "257_블랙박스 3채널 교체를 통한 탑승객의 안전과 운전자 권익 보호_정명화.xlsx",
+      "size": 13553,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/0620e6a6bf787b1dcc51d771c949e9bf2bca810a02132c5dee60a8ccd9d9d75c.xlsx",
+      "sha256": "0620e6a6bf787b1dcc51d771c949e9bf2bca810a02132c5dee60a8ccd9d9d75c"
+    },
+    {
+      "id": "manual-source-258-1a189cc8ffcfe01586a9bb89",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-258",
+      "name": "258_공모·인증·우수기관 선정 통합 일정관리 페이지 구축_우한솔.xlsx",
+      "size": 87119,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/1a189cc8ffcfe01586a9bb89368dbdb1f703fcadb8e32850fd2feb8bb27a0e15.xlsx",
+      "sha256": "1a189cc8ffcfe01586a9bb89368dbdb1f703fcadb8e32850fd2feb8bb27a0e15"
+    },
+    {
+      "id": "manual-source-259-4e3be5d44dae4d3fb8bcea5f",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-259",
+      "name": "259_건설현장 자재 반입 전 적치구역 사전표시제_김수호.xlsx",
+      "size": 16192,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/4e3be5d44dae4d3fb8bcea5f73e648df55205b77c57e8a97ed06018f7634e004.xlsx",
+      "sha256": "4e3be5d44dae4d3fb8bcea5f73e648df55205b77c57e8a97ed06018f7634e004"
+    },
+    {
+      "id": "manual-source-260-e77cb5a0b44e9d3e0bc258be",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-260",
+      "name": "260_사전 제작 및 양중 공법을 활용한 공사기간 단축_윤승현.xlsx",
+      "size": 429473,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/e77cb5a0b44e9d3e0bc258be86dbd73e9b792becece089db50401de9d93801d6.xlsx",
+      "sha256": "e77cb5a0b44e9d3e0bc258be86dbd73e9b792becece089db50401de9d93801d6"
+    },
+    {
+      "id": "manual-source-261-7916393b6c7587d5c8c9004c",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-261",
+      "name": "261_부서 협업형 업무 집중시간제 운영_우한솔.xlsx",
+      "size": 13788,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/7916393b6c7587d5c8c9004c8c52ffece9188b6c3f5070a4e121b0a1639b60fc.xlsx",
+      "sha256": "7916393b6c7587d5c8c9004c8c52ffece9188b6c3f5070a4e121b0a1639b60fc"
+    },
+    {
+      "id": "manual-source-262-a22642ed870900e1f7a1ce53",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-262",
+      "name": "262_사업 인허가 절차 지연 방지를 위한 사전협의 절차 도입_장연주.xlsx",
+      "size": 17291,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/a22642ed870900e1f7a1ce538925f7612bbcafd7f314943b8221fa79d0586f5d.xlsx",
+      "sha256": "a22642ed870900e1f7a1ce538925f7612bbcafd7f314943b8221fa79d0586f5d"
+    },
+    {
+      "id": "manual-source-263-4b2aabe15f8b291e1ce31b04",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-263",
+      "name": "263_112 연계 및 불법촬영 탐지 일체형 '안심 비상벨' 구축을 통한 안전한 시민회관 조성_이우익.xlsx",
+      "size": 1186051,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/4b2aabe15f8b291e1ce31b0405779251692b3ed515f5d8c96de512d92623646a.xlsx",
+      "sha256": "4b2aabe15f8b291e1ce31b0405779251692b3ed515f5d8c96de512d92623646a"
+    },
+    {
+      "id": "manual-source-264-1fdb58d7885d6166ae978dc9",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-264",
+      "name": "264_공사 인증·수상 실적의 상시 홍보를 위한 「교체형 성과보드」 설치_정옥환.xlsx",
+      "size": 818215,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/1fdb58d7885d6166ae978dc9cc9f9d610e49650f98eea3f26620d4ec78a3ce66.xlsx",
+      "sha256": "1fdb58d7885d6166ae978dc9cc9f9d610e49650f98eea3f26620d4ec78a3ce66"
+    },
+    {
+      "id": "manual-source-265-b47f835f71f9ac4eb3abe466",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-265",
+      "name": "265_생성형 AI를 활용한 어린이 눈높이 안전수칙 제작 및 게시_오세풍.xlsx",
+      "size": 306467,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/b47f835f71f9ac4eb3abe466dc7cf2e30879c6d8fa7aec43e50422f8dfc8d928.xlsx",
+      "sha256": "b47f835f71f9ac4eb3abe466dc7cf2e30879c6d8fa7aec43e50422f8dfc8d928"
+    },
+    {
+      "id": "manual-source-266-82960bd82e320db5b932c3f5",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-266",
+      "name": "266_클라우드 기반 SaaS형 ERP시스템 도입_김선호.xlsx",
+      "size": 52861,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/82960bd82e320db5b932c3f5ae7b3d4c2a74a8d1175d513eb2b7fd2ed4d52d77.xlsx",
+      "sha256": "82960bd82e320db5b932c3f5ae7b3d4c2a74a8d1175d513eb2b7fd2ed4d52d77"
+    },
+    {
+      "id": "manual-source-267-9291abe1863370da9833de0d",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-267",
+      "name": "267_백업솔루션 교체_김선호.xlsx",
+      "size": 48421,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/9291abe1863370da9833de0d597e04fb48bc587737ca52d725741a6ccb178bb3.xlsx",
+      "sha256": "9291abe1863370da9833de0d597e04fb48bc587737ca52d725741a6ccb178bb3"
+    },
+    {
+      "id": "manual-source-268-77c42bece4a5f0671525400c",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-268",
+      "name": "268_근무형태를 고려한 찾아가는 안전교육 실시_오세풍.xlsx",
+      "size": 237209,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/77c42bece4a5f0671525400ce8bb41c39cb0b4a57de06f7415b837953208e871.xlsx",
+      "sha256": "77c42bece4a5f0671525400ce8bb41c39cb0b4a57de06f7415b837953208e871"
+    },
+    {
+      "id": "manual-source-269-d5e531c8e2825356f3744592",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-269",
+      "name": "269_장애인 청년인턴 채용 대비 부서별 근무환경 사전점검 및 출퇴근 동선 안내자료 마련_오예림.xlsx",
+      "size": 2788540,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-11T16:17:05+09:00",
+      "static_url": "/proposal-sources/manual-additional-20261211/d5e531c8e2825356f374459207e0535bacc14ccb768f2bc986d9d22635983095.xlsx",
+      "sha256": "d5e531c8e2825356f374459207e0535bacc14ccb768f2bc986d9d22635983095"
+    }
+  ]
+}

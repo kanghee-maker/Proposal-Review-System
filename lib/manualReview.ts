@@ -2,7 +2,7 @@
 export const MANUAL_RULE_VERSION = '2026-12-11-v1';
 export const MANUAL_SESSION_PREFIX = 'session-manual-additional-';
 export const CLASSIFICATIONS = { SAME: '동일 제안', SIMILAR: '유사 제안', EXTENDED: '개선·확장 제안', HOLD: '판단 보류', NONE: '중복 후보 없음' } as const;
-export const OUTCOMES = { PASS: '검수 통과', EXCLUDE: '중복 제외', HOLD: '보완·판단 보류' } as const;
+export const OUTCOMES = { PASS: '검수 통과', EXCLUDE: '중복제안 · 평가 제외', HOLD: '보완·판단 보류', INELIGIBLE: '판정불가 · 평가 제외' } as const;
 export const REVIEW_RULES = [
   '문제 상황·적용 대상·핵심 해결 방법·추진내용을 함께 비교. 제목·제안자·같은 단어만으로 중복 확정 금지.',
   '동일 제안: 대상과 핵심 해결 방법이 사실상 같고 실질적인 차별점이 없음. 원문과 공통점 근거 필수.',
@@ -32,6 +32,9 @@ export interface ReviewEvent {
   decision: ReviewDecision; sessionId?: string; proposalId?: string; message?: string;
 }
 export const isManualSession = (id?: string) => Boolean(id?.startsWith(MANUAL_SESSION_PREFIX));
+export const isDuplicateDecision = (decision?: ReviewDecision) => decision?.classification==='SAME' && decision.outcome==='EXCLUDE';
+export const canPublishDecision = (decision?: ReviewDecision) => decision?.outcome==='PASS' || decision?.outcome==='HOLD' || isDuplicateDecision(decision);
+export const canForwardTarget = (target:ReviewRecord,decision?:ReviewDecision) => isAdditionalReviewTarget(target) && target.number!=='206' && Boolean(target.body) && canPublishDecision(decision);
 export const isAdditionalReviewTarget = (r: ReviewRecord) => r.target && r.year==='2026' && r.id===`board-2026-${r.number}` && Number(r.number)>=156 && Number(r.number)<=272 && r.number!=='197';
 export function stateFor(events: ReviewEvent[], id: string) {
   const history = events.filter(e => e.targetId === id).sort((a,b) => a.revision-b.revision);
@@ -46,7 +49,9 @@ export function validateDecision(d: ReviewDecision, target: ReviewRecord, corpus
   const refs=d.referenceIds.map(id=>corpus.records.find(r=>r.id===id));
   if (new Set(d.referenceIds).size!==d.referenceIds.length || refs.some(r=>!r || r.id===target.id) || d.viewedIds.some(id=>!corpus.records.some(r=>r.id===id))) return '비교 대상 또는 열람 기록이 올바르지 않습니다.';
   if (d.referenceIds.some(id=>!d.viewedIds.includes(id))) return '근거로 연결한 제안의 본문을 먼저 열람해 주세요.';
-  if (d.classification==='HOLD' && d.outcome!=='HOLD') return '판단 보류는 0차로 넘길 수 없습니다.';
+  if (target.number==='206' && d.outcome!=='INELIGIBLE') return '206번은 제안서 미첨부로 판정불가·평가 제외입니다.';
+  if (d.outcome==='INELIGIBLE' && (target.number!=='206' || d.classification!=='HOLD')) return '판정불가·평가 제외는 제안서 미첨부 206번에만 적용합니다.';
+  if (d.classification==='HOLD' && !['HOLD','INELIGIBLE'].includes(d.outcome)) return '판단 보류 건은 보류 상태로 부서 검토를 요청해 주세요.';
   if (d.classification==='SAME' && d.outcome==='PASS') return '동일 제안은 검수 통과로 처리할 수 없습니다.';
   if (d.outcome==='EXCLUDE' && d.classification!=='SAME') return '중복 제외는 원문을 확인한 동일 제안에만 적용해 주세요.';
   if (d.classification==='NONE' && d.referenceIds.length) return '연결한 비교 제안이 있으면 유사·개선/확장·동일·보류 중 선택해 주세요.';

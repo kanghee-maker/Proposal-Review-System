@@ -6,7 +6,7 @@ import { useSearchParams } from 'next/navigation';
 import { Building2, CheckCircle2, Clock, AlertCircle, ChevronRight, FileText, Check } from 'lucide-react';
 import { Proposal, Evaluation, EvaluationSession } from '@/lib/types';
 import { Layers } from 'lucide-react';
-import { canReviewSession, sortReviewSessions } from '@/lib/reviewAccess';
+import { canReviewSession, sortReviewSessions, isAdditionalDuplicateProposal } from '@/lib/reviewAccess';
 
 function EvaluatorDashboardContent() {
   const searchParams = useSearchParams();
@@ -89,7 +89,8 @@ function EvaluatorDashboardContent() {
   const evalMap = new Map(evaluations.map(e => [e.proposal_id, e]));
 
   const completedCount = proposals.filter(p => p.status === '평가완료').length;
-  const pendingCount = proposals.filter(p => p.status !== '평가완료').length;
+  const pendingCount = proposals.filter(p => !isAdditionalDuplicateProposal(p) && p.status !== '평가완료').length;
+  const duplicateCount = proposals.filter(isAdditionalDuplicateProposal).length;
 
   return (
     <div className="space-y-6">
@@ -141,6 +142,7 @@ function EvaluatorDashboardContent() {
             <div className="bg-amber-50 border border-amber-200 text-amber-700 rounded-xl px-3 py-2">
               미작성: <strong className="font-bold">{pendingCount}건</strong>
             </div>
+            {duplicateCount>0&&<div className="bg-red-50 border border-red-200 text-red-800 rounded-xl px-3 py-2">중복·조회 전용: <strong>{duplicateCount}건</strong></div>}
           </div>
         </div>
       </div>
@@ -213,7 +215,7 @@ function EvaluatorDashboardContent() {
 
                   {p.is_duplicate === '중복' && (
                     <div className="text-[15px] text-red-600 bg-red-50 border border-red-200 px-2.5 py-1 rounded-lg inline-block font-medium">
-                      ⚠️ 중복 제안 이력 있음: {p.duplicate_title}
+                      {isAdditionalDuplicateProposal(p)?'중복제안 · 평가 제외 · 조회 전용':'중복 제안 이력 있음'}: {p.duplicate_title}
                     </div>
                   )}
 
@@ -238,12 +240,12 @@ function EvaluatorDashboardContent() {
                   <Link
                     href={`/evaluator/evaluate/${p.id}`}
                     className={`px-4 py-2.5 rounded-xl font-semibold text-xs transition flex items-center gap-1.5 shadow-sm ${
-                      isCompleted
+                      isCompleted || p.review_read_only
                         ? 'bg-slate-100 hover:bg-slate-200 text-slate-700'
                         : 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-emerald-600/20'
                     }`}
                   >
-                    <span>{p.review_read_only ? '평가내용 조회' : isCompleted ? '평가내용 수정' : '부서 평가(0차 평가) 작성'}</span>
+                    <span>{isAdditionalDuplicateProposal(p)?'제안·중복 근거 조회':p.review_read_only ? '평가내용 조회' : isCompleted ? '평가내용 수정' : '부서 평가(0차 평가) 작성'}</span>
                     <ChevronRight className="w-4 h-4" />
                   </Link>
                 </div>

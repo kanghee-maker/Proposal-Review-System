@@ -8,6 +8,8 @@ import Link from 'next/link';
 import { useRouter, useParams, useSearchParams } from 'next/navigation';
 import { ArrowLeft, CheckCircle2, XCircle, Save, Send, AlertCircle, Building2, User, FileText, Check, Paperclip, Download, Eye } from 'lucide-react';
 import { Proposal, Evaluation, Department } from '@/lib/types';
+import { isAdditionalDuplicateProposal } from '@/lib/reviewAccess';
+import { ManualReviewNotice, DuplicateReadOnlyPanel } from '../../ManualReviewNotice';
 
 function EvaluateProposalContent() {
   const recording = useRecordingMode();
@@ -18,7 +20,8 @@ function EvaluateProposalContent() {
   const adminPreview = searchParams.get('readonly') === '1';
 
   const [proposal, setProposal] = useState<Proposal | null>(null);
-  const isReadOnly = adminPreview || Boolean(proposal?.review_read_only);
+  const duplicateReadOnly = Boolean(proposal && isAdditionalDuplicateProposal(proposal));
+  const isReadOnly = duplicateReadOnly || adminPreview || Boolean(proposal?.review_read_only);
   const [evaluation, setEvaluation] = useState<Evaluation | null>(null);
   const [departments, setDepartments] = useState<Department[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
@@ -221,7 +224,7 @@ function EvaluateProposalContent() {
         {isReadOnly && (
           <div className="inline-flex items-center gap-1.5 text-xs text-sky-800 bg-sky-50 border border-sky-200 px-3.5 py-2 rounded-xl font-bold shadow-xs">
             <Eye className="w-4 h-4 text-sky-600" />
-            <span>{adminPreview ? '관리자 조회 전용 모드' : '마감된 회차 · 조회 전용'}</span>
+            <span>{duplicateReadOnly ? '중복제안 · 조회 전용' : adminPreview ? '관리자 조회 전용 모드' : '마감된 회차 · 조회 전용'}</span>
           </div>
         )}
 
@@ -279,6 +282,7 @@ function EvaluateProposalContent() {
             </div>
           </div>
 
+          <ManualReviewNotice proposal={proposal} />
           <TransferHistory proposal={proposal} />
           {/* 실행 부서 변경 요청 (타 부서 이관 신청) 섹션 */}
           <div className="rounded-xl border border-amber-200 bg-amber-50/60 p-4 text-xs space-y-3">
@@ -379,13 +383,13 @@ function EvaluateProposalContent() {
               </form>
             ) : (
               <p className="text-[15px] text-amber-800/80">
-                본 제안의 소관 부서가 아닐 경우 우측 [부서 변경 요청하기] 버튼을 통해 타 부서로의 이관을 신청할 수 있습니다.
+                {duplicateReadOnly?'중복제안은 평가·이관 요청 없이 조회만 가능합니다. 담당자 검수 근거를 확인해 주세요.':'본 제안의 소관 부서가 아닐 경우 우측 [부서 변경 요청하기] 버튼을 통해 타 부서로의 이관을 신청할 수 있습니다.'}
               </p>
             )}
           </div>
 
           {/* 중복/유사 제안 검토 알림 */}
-          {(proposal.is_duplicate === '중복' || proposal.review_result) && (
+          {!proposal.manual_review && (proposal.is_duplicate === '중복' || proposal.review_result) && (
             <div className="p-4 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700 space-y-1.5">
               <strong className="font-bold flex items-center gap-1.5 text-red-800">
                 <AlertCircle className="w-4 h-4" />
@@ -546,7 +550,7 @@ function EvaluateProposalContent() {
         </div>
 
         {/* Right Column: 부서 평가(0차 평가)표 (5 cols) */}
-        <div className="min-w-0 break-words xl:col-span-5 bg-white rounded-2xl border-2 border-emerald-500/30 p-4 sm:p-6 shadow-md flex flex-col justify-between space-y-4 sm:space-y-6">
+        {duplicateReadOnly?<DuplicateReadOnlyPanel/>:<div className="min-w-0 break-words xl:col-span-5 bg-white rounded-2xl border-2 border-emerald-500/30 p-4 sm:p-6 shadow-md flex flex-col justify-between space-y-4 sm:space-y-6">
           <div>
             <div className="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
               <div>
@@ -670,7 +674,7 @@ function EvaluateProposalContent() {
               </button>
             </div>
           )}
-        </div>
+        </div>}
       </div>
     </div>
   );

@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { accessDenied, getAccess } from '@/lib/accessSession';
 import { getEvaluationsAsync, getProposalsAsync, getSessionsAsync, saveEvaluationAsync } from '@/lib/store';
-import { canReviewProposal, isAssignedDepartment } from '@/lib/reviewAccess';
+import { canReviewProposal, isAssignedDepartment, isAdditionalDuplicateProposal } from '@/lib/reviewAccess';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -62,6 +62,7 @@ export async function POST(req: Request) {
     const session = sessions.find(s => s.id === body.session_id && (!s.stage || s.stage === 'STAGE_0'));
     const proposal = proposals.find(p => p.id === body.proposal_id && p.session_id === body.session_id);
     if (!proposal || !session || (access.role === 'department' && !isAssignedDepartment(proposal, access.department))) return accessDenied(access);
+    if(isAdditionalDuplicateProposal(proposal)) return NextResponse.json({success:false,error:'중복제안은 조회만 가능하며 평가 입력·수정·제출을 할 수 없습니다.'},{status:409});
     if (!canReviewProposal(session, proposal)) return NextResponse.json({ success: false, error: '이 회차는 조회 전용입니다. 추가제안 심사 회차를 선택해 주세요.' }, { status: 409 });
     if (session.id.startsWith('session-manual-additional-') && !(await (await import('@/lib/manualReviewStore')).getManualReleasedIds(session.id))?.has(proposal.id)) {
       return NextResponse.json({success:false,error:'관리자 검수 통과 및 0차 전달 확인 전에는 평가할 수 없습니다.'},{status:409});

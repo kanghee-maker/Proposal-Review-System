@@ -38,7 +38,9 @@ export async function GET(req: Request) {
     const contestSessions = new Set(sessions.filter(s => s.stage === 'CONTEST').map(s => s.id));
     const scoped = access.role === 'department' && proposals.some(p=>p.session_id.startsWith('session-manual-additional-'))
       ? await (await import('@/lib/manualReviewGate')).filterManualReleased(proposals) : proposals;
-    const visible = scoped.map(p => ({ ...p, ...transfers[p.id] })).filter(p => {
+    const annotated = scoped.some(p=>p.session_id.startsWith('session-manual-additional-'))
+      ? await (await import('@/lib/manualReviewGate')).attachManualReviewDetails(scoped) : scoped;
+    const visible = annotated.map(p => ({ ...p, ...transfers[p.id] })).filter(p => {
       if (access.role === 'department' && (!isAssignedDepartment(p, access.department) ||
           !sessions.some(s => s.id === p.session_id && (!s.stage || s.stage === 'STAGE_0')))) return false;
       if (access.role === 'judge' && !judgeSessions.has(p.session_id)) return false;

@@ -1205,7 +1205,11 @@ export async function createStage1SessionFromStage0Async(params: {
   const sourceTitle = sourceSession?.title || '과천도시공사 제안 심사';
 
   // 2) 출처 세션의 제안 및 0차 평가결과 조회
-  const sourceProposals = await getProposalsAsync(sourceSessionId);
+  let sourceProposals = await getProposalsAsync(sourceSessionId);
+  if(sourceSessionId.startsWith('session-manual-additional-')) {
+    const eligible=await (await import('./manualReviewStore')).getManualReleasedIds(sourceSessionId);
+    sourceProposals=sourceProposals.filter(p=>eligible?.has(p.id));
+  }
   const sourceEvaluations = await getEvaluationsAsync(sourceSessionId);
   const evalMap = new Map(sourceEvaluations.filter(e => e.is_submitted).map(e => [e.proposal_id, e]));
 

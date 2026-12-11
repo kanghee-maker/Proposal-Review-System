@@ -4,6 +4,8 @@ import { NextResponse } from 'next/server';
 import { accessDenied, getAccess } from '@/lib/accessSession';
 import { reportProposals, reportSessions } from '@/lib/resultReportData';
 import { isAssignedDepartment } from '@/lib/reviewAccess';
+import { manualSourceFiles } from '@/lib/manualReviewAttachments';
+import { Readable } from 'node:stream';
 
 export const dynamic = 'force-dynamic';
 export async function GET(request: Request) {
@@ -29,6 +31,11 @@ export async function GET(request: Request) {
     const target = path.resolve(root, relative.replace(/^\/+/, ''));
     const safe = path.relative(root, target);
     if (safe.startsWith('..') || path.isAbsolute(safe) || !fs.existsSync(target)) return new NextResponse(null, { status: 404 });
+    const manualFile=manualSourceFiles.find(f=>f.static_url===relative);
+    if(manualFile) return new Response(Readable.toWeb(fs.createReadStream(target)) as ReadableStream,{headers:{
+      'Content-Type':manualFile.type,'Content-Disposition':`attachment; filename*=UTF-8''${encodeURIComponent(manualFile.name)}`,
+      'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff'
+    }});
     return new Response(new Uint8Array(fs.readFileSync(target)), { headers: {
       'Content-Type': target.toLowerCase().endsWith('.pdf') ? 'application/pdf' : 'application/octet-stream',
       'Cache-Control': 'private, no-store', 'X-Content-Type-Options': 'nosniff'

@@ -166,6 +166,10 @@ export interface ProposalExtraSheet {
 }
 
 export interface Proposal {
+  manual_review?: {
+    classification: string; outcome: 'PASS' | 'EXCLUDE' | 'HOLD' | 'INELIGIBLE'; common: string; difference: string; reason: string;
+    actor: string; reviewed_at: string; references: {id:string;year:string;number:string;title:string;source:string;sourceWarning:string}[];
+  }; // 관리자 검수 이력에서 조회 시 연결. 평가 원본에는 저장하지 않음.
   review_read_only?: boolean; // 조회 응답에서 계산하며 원본 DB에는 저장하지 않음
   contest_presenter_name?: string;
   contest_presenter_rank?: string;
