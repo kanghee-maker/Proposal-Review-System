@@ -1,0 +1,1758 @@
+{
+  "kind": "AI 사전검수 의견 · 담당자 확정 전",
+  "createdAt": "2026-12-11T15:27:54+09:00",
+  "corpusVersion": "20261211-28aae8865f37",
+  "corpusHash": "7606b6d765be91e4132d0d7befcb95d48ddb36879b21ebad2ef1ab3cae256868",
+  "scope": "추가 접수 156~272번 중 197번 정상 결번 제외 116건만 검수. 기존 접수분은 비교 참고자료.",
+  "counts": {
+    "PASS": 100,
+    "HOLD": 16
+  },
+  "classifications": {
+    "EXTENDED": 25,
+    "SIMILAR": 54,
+    "SAME": 4,
+    "NONE": 32,
+    "HOLD": 1
+  },
+  "limitations": [
+    "제공된 원문·추출 본문 기준의 사전검수. 원문 첨부물 전체·실제 공사·운영 증빙의 사실 확인은 별도 필요.",
+    "1884는 비교 출처 행 수이며 고유 제안 건수가 아님.",
+    "과거 심사결과의 시트명·표제 연도 불일치는 원문 출처와 함께 표시.",
+    "AI 의견은 공식 판정·채택·실행 가능성 판단이 아님. 담당자 검수 기록 저장과 0차 전달은 별도."
+  ],
+  "suggestions": {
+    "board-2026-156": {
+      "classification": "EXTENDED",
+      "outcome": "PASS",
+      "referenceIds": [
+        "board-2026-4"
+      ],
+      "viewedIds": [],
+      "common": "원가분석과 경영수지 개선을 연결",
+      "difference": "경영평가 산식에 맞춘 수지율 분석·활용을 구체화",
+      "reason": "AI 사전검수 의견: 포괄적인 경영효율화 전략과 구별되는 원가분석 기준 및 관리 방법의 보완으로 검토\n확인사항: 기존 전략의 단순 실적 재기재인지 산출물 확인",
+      "actor": "",
+      "assignedDepartment": "경영지원실 회계부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-157": {
+      "classification": "SIMILAR",
+      "outcome": "PASS",
+      "referenceIds": [
+        "history-1312"
+      ],
+      "viewedIds": [],
+      "common": "샤워장 배기휀 관련 설비 개선",
+      "difference": "기존안은 제어반 냉각휀, 현재안은 배기휀 풍량·속도 제어",
+      "reason": "AI 사전검수 의견: 동일 설비 계통이지만 개선 부위와 작동 목적이 달라 동일 제안으로 보기 어려움\n확인사항: 인버터·속도제어 설치 전후 자료 확인",
+      "actor": "",
+      "assignedDepartment": "시설관리처 시설운영부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-158": {
+      "classification": "SIMILAR",
+      "outcome": "PASS",
+      "referenceIds": [
+        "board-2026-159",
+        "board-2026-239"
+      ],
+      "viewedIds": [],
+      "common": "배수·배관 설비의 안정성 개선",
+      "difference": "오수설비 예비·추가 라인 증설이며 바이패스·통기관 신설 및 천장배관 전환과 다름",
+      "reason": "AI 사전검수 의견: 추가 접수 내 배관 제안들을 비교하였으나 시공 대상과 해결 구조가 다름\n확인사항: 각 공사 구간·도면을 구분해 실행 실적 중복 산정 방지",
+      "actor": "",
+      "assignedDepartment": "시설관리처 시설운영부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-159": {
+      "classification": "SIMILAR",
+      "outcome": "PASS",
+      "referenceIds": [
+        "history-787",
+        "board-2026-158"
+      ],
+      "viewedIds": [],
+      "common": "폐수열회수 및 배수설비 개선",
+      "difference": "열회수장치 자체 교체 대신 바이패스 배관·통기관으로 배수 문제 개선",
+      "reason": "AI 사전검수 의견: 설비 효율 교체안 및 오수라인 증설안과 핵심 시공 방법이 구별됨\n확인사항: 시공 구간·배수 개선 효과 확인",
+      "actor": "",
+      "assignedDepartment": "시설관리처 시설운영부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-160": {
+      "classification": "SAME",
+      "outcome": "HOLD",
+      "referenceIds": [
+        "history-63",
+        "history-297",
+        "board-2026-84"
+      ],
+      "viewedIds": [],
+      "common": "콘센트·멀티탭 등 소공간에 스티커형 자동소화용구 부착",
+      "difference": "현재 자료에서 소화패치와 다른 작동 원리·설치 구조가 확인되지 않음",
+      "reason": "AI 사전검수 의견: 초기 전기화재 자동 진압이라는 대상·방법이 기존 제안과 사실상 겹침\n확인사항: 제품 규격·설치 위치·기존 채택안의 실행실적 여부 확인 후 신규 제안과 실행 실적 구분",
+      "actor": "",
+      "assignedDepartment": "공원수련관관리처 시설지원부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-161": {
+      "classification": "SIMILAR",
+      "outcome": "PASS",
+      "referenceIds": [
+        "history-207",
+        "board-2026-72"
+      ],
+      "viewedIds": [],
+      "common": "민원 내역의 체계적 관리",
+      "difference": "자동응답·처리기한 규정 개정과 달리 전자대장으로 접수·진행·처리정보 관리",
+      "reason": "AI 사전검수 의견: 같은 민원 업무라도 답변 자동화 및 규정 개정과 관리대장 도입은 기능이 다름\n확인사항: 기존 민원 시스템과 중복 입력 여부 및 대장 항목 확인",
+      "actor": "",
+      "assignedDepartment": "시민회관체육운영처 빙상부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-162": {
+      "classification": "SAME",
+      "outcome": "HOLD",
+      "referenceIds": [
+        "history-255"
+      ],
+      "viewedIds": [],
+      "common": "기존 성인 변기에 성인·유아 겸용 커버를 설치하고 사용 가능 칸 안내",
+      "difference": "일체형 소재·우선 설치 대상 설명 외 실질적인 새 해결 방법이 불명확",
+      "reason": "AI 사전검수 의견: 2025년 채택안과 문제·제품 방식·칸 안내가 겹침\n확인사항: 기존 채택안의 확대 실행인지 확인하고 신규성 인정 여부를 담당자가 결정",
+      "actor": "",
+      "assignedDepartment": "시설관리처 시설기획부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-163": {
+      "classification": "NONE",
+      "outcome": "PASS",
+      "referenceIds": [],
+      "viewedIds": [],
+      "common": "제목·시설 관련 후보만 확인",
+      "difference": "잔디 휴면기 출입 관리와 회복을 위한 운영 방식",
+      "reason": "AI 사전검수 의견: 야외화분 관리·공간 조성 등과 비교하였으나 같은 잔디광장 휴면기 관리 방법의 근거를 찾지 못함\n확인사항: 통제 기간·대체 동선 및 잔디 회복 자료 확인",
+      "actor": "",
+      "assignedDepartment": "시설관리처 시설기획부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-164": {
+      "classification": "SIMILAR",
+      "outcome": "HOLD",
+      "referenceIds": [
+        "board-2026-234",
+        "board-2026-190"
+      ],
+      "viewedIds": [],
+      "common": "철제 난간을 유리 난간으로 교체하여 안전·개방감 개선",
+      "difference": "164번은 체육관 관람석·휠체어석, 190번은 계단 높이 상향이며 234번의 정확한 장소는 불명확",
+      "reason": "AI 사전검수 의견: 234번과 관람 공간 유리 난간 교체라는 핵심 작업이 겹칠 수 있어 동일 공사 여부 확인 필요\n확인사항: 164·234번 사업명·도면·계약번호·시공 구간 및 개인 기여를 대조; 선접수라는 이유만으로 164번 탈락 처리 금지",
+      "actor": "",
+      "assignedDepartment": "시설관리처 시설기획부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-165": {
+      "classification": "SIMILAR",
+      "outcome": "PASS",
+      "referenceIds": [
+        "board-2026-37"
+      ],
+      "viewedIds": [],
+      "common": "약품 사용 부담을 줄이는 친환경 수처리",
+      "difference": "보일러 용수 스케일 방지와 수영장 살균제 전해 생산은 다른 용수·공정",
+      "reason": "AI 사전검수 의견: 같은 제안자의 친환경 설비라도 제거 대상과 장치 작동 방식이 구별됨\n확인사항: 보일러 계통 및 스케일 처리 장치 규격 확인",
+      "actor": "",
+      "assignedDepartment": "시설관리처 시설운영부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-166": {
+      "classification": "SIMILAR",
+      "outcome": "PASS",
+      "referenceIds": [
+        "board-2026-54"
+      ],
+      "viewedIds": [],
+      "common": "주차 안전·운전자 동선 안내 개선",
+      "difference": "기계식 주차장 문구·유도선과 일반 주차구획 벽면 연장선은 적용 상황이 다름",
+      "reason": "AI 사전검수 의견: 표시 목적·설치 위치가 구별되어 동일 제안으로 보기 어려움\n확인사항: 기계식 주차장 안내 문안·유도선 설치 사진 확인",
+      "actor": "",
+      "assignedDepartment": "시설관리처 주차관리부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-167": {
+      "classification": "SAME",
+      "outcome": "HOLD",
+      "referenceIds": [
+        "history-81"
+      ],
+      "viewedIds": [],
+      "common": "시민회관 유도등을 3선식에서 2선식 상시 점등으로 변경",
+      "difference": "같은 제안자의 기존안과 결선 변경 방법 및 기대효과가 같음",
+      "reason": "AI 사전검수 의견: 2025년 채택안과 대상·핵심 방법이 일치\n확인사항: 미실행 기존안의 이행 실적인지, 새 구간의 추가 개선인지 확인; 신규 채택과 실행 실적 중복 인정 방지",
+      "actor": "",
+      "assignedDepartment": "시설관리처 시설운영부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-168": {
+      "classification": "SIMILAR",
+      "outcome": "PASS",
+      "referenceIds": [
+        "history-119"
+      ],
+      "viewedIds": [],
+      "common": "지역화폐 활용 확대",
+      "difference": "포상·경품 지급이 아니라 사원증과 지역화폐 결제 기능 연계",
+      "reason": "AI 사전검수 의견: 지급 수단 선택과 카드 기능 통합은 구현 방식이 다름\n확인사항: 연계 기관·카드 규격 및 실행 가능성은 0차에서 검토",
+      "actor": "",
+      "assignedDepartment": "경영지원실 인사부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-169": {
+      "classification": "NONE",
+      "outcome": "PASS",
+      "referenceIds": [],
+      "viewedIds": [],
+      "common": "방문형 교육·회의라는 운영 형태",
+      "difference": "부서 경영실적을 직접 확인하고 보완하는 1대1 관리 회의",
+      "reason": "AI 사전검수 의견: 감사교육·안전교육과 달리 경영실적 관리가 목적이며 동일 운영안의 근거 미확인\n확인사항: 회의 기록·부서별 후속 조치 확인",
+      "actor": "",
+      "assignedDepartment": "미래전략실 미래혁신부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-170": {
+      "classification": "NONE",
+      "outcome": "PASS",
+      "referenceIds": [],
+      "viewedIds": [],
+      "common": "매뉴얼 제작이라는 일반적 형식",
+      "difference": "경기지방공기업협의회 정례회의 준비·운영 절차 표준화",
+      "reason": "AI 사전검수 의견: 다른 업무 매뉴얼과 대상 업무가 달라 핵심 해결 방법의 중복 근거 미확인\n확인사항: 매뉴얼 구성과 실제 활용 자료 확인",
+      "actor": "",
+      "assignedDepartment": "미래전략실 미래혁신부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-171": {
+      "classification": "NONE",
+      "outcome": "PASS",
+      "referenceIds": [],
+      "viewedIds": [],
+      "common": "점검표를 활용하는 관리 방식",
+      "difference": "취업규칙 자체 점검을 위한 항목·절차 마련",
+      "reason": "AI 사전검수 의견: 제목 및 본문 후보와 취업규칙 관련 검색에서 같은 점검 체계의 근거 미확인\n확인사항: 법령 적합성은 담당부서의 별도 확인 필요",
+      "actor": "",
+      "assignedDepartment": "경영지원실 인사부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-172": {
+      "classification": "SIMILAR",
+      "outcome": "PASS",
+      "referenceIds": [
+        "board-2026-31"
+      ],
+      "viewedIds": [],
+      "common": "개발사업 재원·일정·위험의 부서 공동관리",
+      "difference": "개발·재무부서 정기 실무협의를 통해 현금흐름·재원 시점 조율",
+      "reason": "AI 사전검수 의견: 위험정보 통합관리표와 실제 협의체 운영은 연결되지만 별개 절차로 구체화됨\n확인사항: 회의 주기·의사결정 및 기존 리스크 관리체계와 역할 구분",
+      "actor": "",
+      "assignedDepartment": "경영지원실 재무부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-173": {
+      "classification": "NONE",
+      "outcome": "PASS",
+      "referenceIds": [],
+      "viewedIds": [],
+      "common": "공공건축물 계획·설계 개선",
+      "difference": "건축설비 생애주기비용·유지관리성을 설계 단계에서 검토",
+      "reason": "AI 사전검수 의견: 공간 개방·연계 및 조명설계안과 검토 지표·대상 설비가 다름\n확인사항: LCC 산출 기준 및 설계 반영 여부 확인",
+      "actor": "",
+      "assignedDepartment": "사업개발처 기술지원부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-174": {
+      "classification": "SIMILAR",
+      "outcome": "PASS",
+      "referenceIds": [
+        "history-523"
+      ],
+      "viewedIds": [],
+      "common": "시각장애인을 위한 점자 안내",
+      "difference": "수전 냉온수 구분 대신 계단 핸드레일의 층·이동 정보 안내",
+      "reason": "AI 사전검수 의견: 같은 점자 수단이지만 위험 상황·안내 내용·설치 대상이 구별됨\n확인사항: 촉지판 설치 위치·표기 기준 확인",
+      "actor": "",
+      "assignedDepartment": "시설관리처 시설기획부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-175": {
+      "classification": "EXTENDED",
+      "outcome": "PASS",
+      "referenceIds": [
+        "history-534",
+        "board-2026-104"
+      ],
+      "viewedIds": [],
+      "common": "경영·사업 자료를 통합하여 찾기 쉽게 관리",
+      "difference": "경영평가 지표 매핑·실적 분석 및 근거 연계를 추가",
+      "reason": "AI 사전검수 의견: 단순 게시판 분류나 사업정보 검색보다 경영평가 분석 절차가 구체적임\n확인사항: 실제 지표 매핑·근거 확인 기능과 193번 보고서 작성 기능 구분",
+      "actor": "",
+      "assignedDepartment": "미래전략실 미래혁신부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-176": {
+      "classification": "SIMILAR",
+      "outcome": "PASS",
+      "referenceIds": [
+        "board-2026-178",
+        "board-2026-230"
+      ],
+      "viewedIds": [],
+      "common": "시민을 위한 공공공간 활용 확대",
+      "difference": "개발사업의 여러 공공공간 연계·운영 지속성 검토가 중심",
+      "reason": "AI 사전검수 의견: 개별 건축물의 개방 설계 및 시민회관 기존 공간 개선과 계획 단위가 다름\n확인사항: 공간 연계 기준·운영 주체 구체화",
+      "actor": "",
+      "assignedDepartment": "확인 필요",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-177": {
+      "classification": "SIMILAR",
+      "outcome": "PASS",
+      "referenceIds": [
+        "history-1289",
+        "history-1325"
+      ],
+      "viewedIds": [],
+      "common": "노출 전선으로 인한 안전 위험 개선",
+      "difference": "행사·영선 작업용 조립식 바닥 덮개를 대여·비치하는 방식",
+      "reason": "AI 사전검수 의견: 캐노피 고정 전선 보호함 및 헬스기구 전선정리함과 위험 원인·사용 방식이 다름\n확인사항: 덮개 수량·보관·대관 시 적용 기준 확인",
+      "actor": "",
+      "assignedDepartment": "공원수련관관리처 공원운영부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-178": {
+      "classification": "SIMILAR",
+      "outcome": "PASS",
+      "referenceIds": [
+        "board-2026-176",
+        "board-2026-230"
+      ],
+      "viewedIds": [],
+      "common": "시민 개방 공간 확대",
+      "difference": "개별 공공건축물의 조망·옥상 등 개방 요소를 설계에 반영",
+      "reason": "AI 사전검수 의견: 지역 단위 공간 연계나 기존 시민회관 임대·전시공간 재편과 구별됨\n확인사항: 설계 반영 공간·개방 관리 주체 명시",
+      "actor": "",
+      "assignedDepartment": "사업개발처 개발2부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-179": {
+      "classification": "NONE",
+      "outcome": "PASS",
+      "referenceIds": [],
+      "viewedIds": [],
+      "common": "상품권 활용과 규정 정비",
+      "difference": "성과공유제 운영 및 상품권 관리 절차의 지침 개정",
+      "reason": "AI 사전검수 의견: 경품 지급·후생복지 상품권 제안과 규정 정비 대상이 다름\n확인사항: 개정 전후 조문과 관리 절차 확인",
+      "actor": "",
+      "assignedDepartment": "경영지원실 회계부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-180": {
+      "classification": "SIMILAR",
+      "outcome": "PASS",
+      "referenceIds": [
+        "history-140"
+      ],
+      "viewedIds": [],
+      "common": "주차장 트렌치 덮개 개선",
+      "difference": "시민회관 소음 저감과 수련관 덮개 안전 확보는 문제·구간이 다름",
+      "reason": "AI 사전검수 의견: 동일 부품 종류만으로 중복 확정할 근거가 부족함\n확인사항: 시공 구간 및 무소음 구조·효과 확인; 2026년 100번은 본문 미확인으로 제목 참고만 사용",
+      "actor": "",
+      "assignedDepartment": "시설관리처 시설기획부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-181": {
+      "classification": "SIMILAR",
+      "outcome": "PASS",
+      "referenceIds": [
+        "history-838"
+      ],
+      "viewedIds": [],
+      "common": "식재 유지관리 비용과 겨울철 미관 개선",
+      "difference": "다년생 수종 식재 대신 동절기 인조꽃·잔디 등 화분 관리 방식 변경",
+      "reason": "AI 사전검수 의견: 생물 수종 변경과 비생물 소재·동절기 관리의 방법이 다름\n확인사항: 계절별 관리비·소재 재사용 여부 확인",
+      "actor": "",
+      "assignedDepartment": "시설관리처 시설기획부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-182": {
+      "classification": "SIMILAR",
+      "outcome": "PASS",
+      "referenceIds": [
+        "board-2026-44",
+        "board-2026-214",
+        "board-2026-215"
+      ],
+      "viewedIds": [],
+      "common": "사규 현행화·관리 역량 강화",
+      "difference": "실무자 공동 검토 TF를 통한 현행화 절차",
+      "reason": "AI 사전검수 의견: 자동 개정도구·법제교육·공식 심의지침과 수행 주체 및 산출물이 구별됨\n확인사항: TF 구성·검토 실적과 다른 사규 제안의 성과 구분",
+      "actor": "",
+      "assignedDepartment": "경영지원실 인사부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-183": {
+      "classification": "NONE",
+      "outcome": "PASS",
+      "referenceIds": [],
+      "viewedIds": [],
+      "common": "직원 대상 설명회·교육",
+      "difference": "직무평가 단계와 기준을 설명하는 찾아가는 인사관리 교육",
+      "reason": "AI 사전검수 의견: 다른 안전·감사·사규 교육과 내용 및 목적이 다름\n확인사항: 직무평가 설명자료·교육 결과 확인",
+      "actor": "",
+      "assignedDepartment": "경영지원실 인사부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-184": {
+      "classification": "SIMILAR",
+      "outcome": "PASS",
+      "referenceIds": [
+        "history-615"
+      ],
+      "viewedIds": [],
+      "common": "카드뉴스로 직원 업무정보 제공",
+      "difference": "금융시장 수치 수집·기준일 대조·부채현황 결합을 자동화",
+      "reason": "AI 사전검수 의견: 법령·제도 알림과 금융 데이터 처리 과정이 구별됨\n확인사항: 금융 수치 대조·누락 알림 및 최종 검토 기록 확인",
+      "actor": "",
+      "assignedDepartment": "경영지원실 재무부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-185": {
+      "classification": "EXTENDED",
+      "outcome": "PASS",
+      "referenceIds": [
+        "history-520"
+      ],
+      "viewedIds": [],
+      "common": "관문실내체육관 발권·재등록 업무 개선",
+      "difference": "현금 수납·시재금·은행 방문 폐지와 온라인 수입금 처리 추가",
+      "reason": "AI 사전검수 의견: 기존 키오스크 도입만으로는 설명되지 않는 현금관리 절차 개선이 있음\n확인사항: 기존 무인발권 사업에 이미 포함된 실적인지 및 실제 절감 내역 확인",
+      "actor": "",
+      "assignedDepartment": "공원수련관관리처 공원운영부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-186": {
+      "classification": "SIMILAR",
+      "outcome": "PASS",
+      "referenceIds": [
+        "history-207",
+        "board-2026-219"
+      ],
+      "viewedIds": [],
+      "common": "AI를 활용한 문장 작성·민원업무 보조",
+      "difference": "직원이 작성한 민원답변의 표현·필수 항목 수정이 중심",
+      "reason": "AI 사전검수 의견: 시민 자동응답 챗봇 및 제안 초안작성과 사용자·출력 목적이 다름\n확인사항: AI 결과 최종 검토 및 개인정보 입력 방지 확인",
+      "actor": "",
+      "assignedDepartment": "경영지원실 총무행정부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-187": {
+      "classification": "EXTENDED",
+      "outcome": "HOLD",
+      "referenceIds": [
+        "board-2026-132",
+        "history-1148"
+      ],
+      "viewedIds": [],
+      "common": "체육시설 실시간 인원 확인·통합 관리",
+      "difference": "온습도·이산화탄소·수질 통합 공개를 추가 제시",
+      "reason": "AI 사전검수 의견: 새 기능은 있으나 132번 인원관리 및 기존 통합관리 대비 별도 구축 범위가 개략적임\n확인사항: 센서·데이터 항목·연계 대상·이미 운영 중인 기능을 표로 구분한 뒤 통과 여부 결정",
+      "actor": "",
+      "assignedDepartment": "시설관리처 시설운영부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-188": {
+      "classification": "NONE",
+      "outcome": "PASS",
+      "referenceIds": [],
+      "viewedIds": [],
+      "common": "ESG 경영 관리·공유",
+      "difference": "ESG 지표·수행 업무를 정리한 전사 매뉴얼 제작",
+      "reason": "AI 사전검수 의견: 이사회 심의·의결 절차와 홍보 활동보다 실무 안내 산출물이 중심\n확인사항: 매뉴얼 목차·지표 대응표·배포 실적 확인",
+      "actor": "",
+      "assignedDepartment": "미래전략실 미래혁신부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-189": {
+      "classification": "SIMILAR",
+      "outcome": "HOLD",
+      "referenceIds": [
+        "history-1148",
+        "board-2026-132"
+      ],
+      "viewedIds": [],
+      "common": "이용권 인증·출입 통제·탈의실 관리",
+      "difference": "사생활 보호와 불필요한 개인 이동기록 최소화를 강조",
+      "reason": "AI 사전검수 의견: 기존안에 모바일 카드 인증·탈의실 락커키 배정·출입문 관리가 이미 포함됨\n확인사항: 기존 출입 시스템 대비 새로운 인증 기능·설치 장소·개인정보 최소화 방식을 구체화",
+      "actor": "",
+      "assignedDepartment": "시설관리처 시설운영부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-190": {
+      "classification": "SIMILAR",
+      "outcome": "PASS",
+      "referenceIds": [
+        "board-2026-164",
+        "board-2026-234",
+        "history-901"
+      ],
+      "viewedIds": [],
+      "common": "시민회관 난간 안전 개선·유리 소재 사용",
+      "difference": "계단 난간 높이 90cm→120cm 개선이 핵심이며 관람석 시야 개선과 다름",
+      "reason": "AI 사전검수 의견: 주요 위험과 설치 구간이 구별되므로 같은 유리 소재만으로 중복 확정 불가\n확인사항: 234번의 정확한 공사 구간과 계단 공사 중복 여부 확인",
+      "actor": "",
+      "assignedDepartment": "시설관리처 시설기획부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-191": {
+      "classification": "EXTENDED",
+      "outcome": "PASS",
+      "referenceIds": [
+        "history-849"
+      ],
+      "viewedIds": [],
+      "common": "ESG 의사결정 체계 마련",
+      "difference": "자문위원회 중심에서 이사회 심의·의결 절차로 확장",
+      "reason": "AI 사전검수 의견: 새로운 의결 권한·절차를 제시하여 기존 자문 운영과 구별됨\n확인사항: 위원회·이사회 역할 및 규정 개정 전후 확인",
+      "actor": "",
+      "assignedDepartment": "미래전략실 미래혁신부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-192": {
+      "classification": "NONE",
+      "outcome": "PASS",
+      "referenceIds": [],
+      "viewedIds": [],
+      "common": "정보시스템 사용자 관리",
+      "difference": "세외수입 사용자의 ID를 사번으로 통일해 불입자 식별 개선",
+      "reason": "AI 사전검수 의견: 검색 자료에서 같은 프로그램·ID 표준화 방식의 중복 근거 미확인\n확인사항: 계정 정비 기준 및 이관 전후 대조 자료 확인",
+      "actor": "",
+      "assignedDepartment": "경영지원실 회계부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-193": {
+      "classification": "SIMILAR",
+      "outcome": "PASS",
+      "referenceIds": [
+        "board-2026-175"
+      ],
+      "viewedIds": [],
+      "common": "AI를 활용한 성과자료 정리",
+      "difference": "PDCA 구조의 보고서 작성과 사실·추정 구분, 한글 붙여넣기 지원",
+      "reason": "AI 사전검수 의견: 경영평가 실적 분류·분석과 보고 문장 구성은 다른 처리 단계\n확인사항: 175번과 기능·개발 산출물 및 성과 중복 계산 여부 확인",
+      "actor": "",
+      "assignedDepartment": "미래전략실 미래혁신부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-194": {
+      "classification": "EXTENDED",
+      "outcome": "PASS",
+      "referenceIds": [
+        "history-1287",
+        "history-1290"
+      ],
+      "viewedIds": [],
+      "common": "공공구매 실적의 누락·오류 예방",
+      "difference": "구매 전 인증·사업자 정보 자가점검을 지원",
+      "reason": "AI 사전검수 의견: 지출 이후 실적카드 작성·채주명 표시와 적용 시점·처리 방법이 다름\n확인사항: 인증정보 최신성·검증 절차 확인",
+      "actor": "",
+      "assignedDepartment": "경영지원실 회계부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-195": {
+      "classification": "SIMILAR",
+      "outcome": "PASS",
+      "referenceIds": [
+        "history-765"
+      ],
+      "viewedIds": [],
+      "common": "CCTV 통합 운영 효율화",
+      "difference": "시민회관 영상 저장·다채널 확인 등 VMS 관리 기능 개선",
+      "reason": "AI 사전검수 의견: 시청 자가망을 활용한 회선비 절감과 개선 계층이 다름\n확인사항: 영상 보관·접근권한 및 실제 통합 대상 확인",
+      "actor": "",
+      "assignedDepartment": "미래전략실 스마트정보부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-196": {
+      "classification": "NONE",
+      "outcome": "PASS",
+      "referenceIds": [],
+      "viewedIds": [],
+      "common": "직원 제작 AI 도구의 업무 활용",
+      "difference": "보안·운영·이관 기준을 담는 기관 가이드 마련",
+      "reason": "AI 사전검수 의견: 개별 AI 앱 개발이나 일반 인수인계서와 규율 대상·목적이 다름\n확인사항: 가이드 승인·적용 범위와 운영 지원 사항 확인",
+      "actor": "",
+      "assignedDepartment": "미래전략실 스마트정보부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-198": {
+      "classification": "EXTENDED",
+      "outcome": "PASS",
+      "referenceIds": [
+        "history-641"
+      ],
+      "viewedIds": [],
+      "common": "위험성평가 및 개선대책 작성 역량 강화",
+      "difference": "현장근로자 대상 반기 교육과 안전총괄단 피드백 체계 추가",
+      "reason": "AI 사전검수 의견: 도급작업별 평가서 작성·작업 전 교육보다 대상과 정기 피드백 절차를 확장\n확인사항: 기존 법정·정기 교육과 겹치는 실적은 구분",
+      "actor": "",
+      "assignedDepartment": "시설관리처 안전총괄부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-199": {
+      "classification": "SAME",
+      "outcome": "HOLD",
+      "referenceIds": [
+        "history-99"
+      ],
+      "viewedIds": [],
+      "common": "하나로브랜치로 전표·날인 등 은행 출납 업무를 전자화",
+      "difference": "현재는 기존 계획의 도입 완료·ERP 연계·부서 확대 결과를 제시",
+      "reason": "AI 사전검수 의견: 동일 제안자의 과거 채택안과 시스템·핵심 기능이 일치하여 후속 실행실적 가능성 높음\n확인사항: 신규 아이디어 재접수인지 기존 채택안 실행실적인지 구분하여 인정 기준 적용",
+      "actor": "",
+      "assignedDepartment": "경영지원실 회계부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-200": {
+      "classification": "SIMILAR",
+      "outcome": "PASS",
+      "referenceIds": [
+        "board-2026-233"
+      ],
+      "viewedIds": [],
+      "common": "같은 제안자의 AI 역량진단과 교육 연계",
+      "difference": "200번은 직무·수준별 실습 진단 도구, 233번은 진단 후 온라인·대면교육 설계",
+      "reason": "AI 사전검수 의견: 하나의 사업과 연결되지만 도구 기능과 교육 운영 방법이 구별됨\n확인사항: 사이트 개발과 교육 운영의 증빙·성과를 분리하고 중복 실적 방지",
+      "actor": "",
+      "assignedDepartment": "경영지원실 인사부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-201": {
+      "classification": "EXTENDED",
+      "outcome": "PASS",
+      "referenceIds": [
+        "history-246"
+      ],
+      "viewedIds": [],
+      "common": "감사 지적사례 공유를 통한 재발 방지",
+      "difference": "부서 방문교육·실천과제 선정·교육 후 표본점검 추가",
+      "reason": "AI 사전검수 의견: 사례집 발간·내부교육 활용을 구체적인 적용 확인 절차로 확장\n확인사항: 사례집 발간 자체가 아닌 추가 방문·점검 실적 제시",
+      "actor": "",
+      "assignedDepartment": "청렴감사단",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-202": {
+      "classification": "SIMILAR",
+      "outcome": "PASS",
+      "referenceIds": [
+        "board-2026-204"
+      ],
+      "viewedIds": [],
+      "common": "재난 취약 구역의 위험 안내",
+      "difference": "인체감지 센서·음성 경보로 즉시 주의 환기",
+      "reason": "AI 사전검수 의견: 정적인 안전표지·보고체계도와 감지·작동 방식이 다름\n확인사항: 설치 위험 구역·음량·오작동 및 배터리 관리 확인",
+      "actor": "",
+      "assignedDepartment": "안전총괄단",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-203": {
+      "classification": "EXTENDED",
+      "outcome": "PASS",
+      "referenceIds": [
+        "history-407"
+      ],
+      "viewedIds": [],
+      "common": "PS-LTE를 활용한 재난상황 전파",
+      "difference": "메신저 전환·NDMS 경로·정량 훈련 기준을 추가",
+      "reason": "AI 사전검수 의견: 단말기 구입·개통 중심의 과거안보다 보고 절차와 훈련 운영을 구체화\n확인사항: 기존 PS-LTE 구축비를 새 성과로 중복 계산하지 않고 절차 개선 실적 제시",
+      "actor": "",
+      "assignedDepartment": "안전총괄단",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-204": {
+      "classification": "SIMILAR",
+      "outcome": "PASS",
+      "referenceIds": [
+        "board-2026-202",
+        "board-2026-203"
+      ],
+      "viewedIds": [],
+      "common": "재난 초기 대응·위험 안내",
+      "difference": "상주 공간 보고체계도와 장소별 위험표지 부착",
+      "reason": "AI 사전검수 의견: 센서 경보 구축 및 통신망 보고체계 고도화와 물리적 산출물이 다름\n확인사항: 표지·보고체계도 현행화 및 설치 위치 확인",
+      "actor": "",
+      "assignedDepartment": "안전총괄단",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-205": {
+      "classification": "EXTENDED",
+      "outcome": "PASS",
+      "referenceIds": [
+        "history-582"
+      ],
+      "viewedIds": [],
+      "common": "어린이통학버스 구급용품 비치 및 응급대응 교육",
+      "difference": "안전한 구급함 교체·점검표·비상연락망 운영 보완",
+      "reason": "AI 사전검수 의견: 기존 구비·교육안에 유지관리 점검 절차를 추가\n확인사항: 교체만 한 실행인지 점검체계까지 운영하는지 증빙 확인",
+      "actor": "",
+      "assignedDepartment": "공원수련관관리처 수련관운영부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-206": {
+      "classification": "HOLD",
+      "outcome": "HOLD",
+      "referenceIds": [],
+      "viewedIds": [],
+      "common": "제안서 미첨부",
+      "difference": "본문 확인 불가",
+      "reason": "AI 사전검수 의견: 제안서 미첨부로 중복 판정불가. 사용자 지시에 따라 관리자 검수 보류 및 0차 미전달\n확인사항: 제안서 보완 전에는 통과·중복 확정 불가",
+      "actor": "",
+      "assignedDepartment": "확인 필요",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-207": {
+      "classification": "SIMILAR",
+      "outcome": "PASS",
+      "referenceIds": [
+        "history-207",
+        "board-2026-186"
+      ],
+      "viewedIds": [],
+      "common": "온라인 민원·의견 접수 및 처리",
+      "difference": "직원이 부장에게 실명·익명 건의하고 결과를 공유하는 내부 소통창구",
+      "reason": "AI 사전검수 의견: 시민 자동응답·민원답변 문장 보조와 이용자·운영 목적이 다름\n확인사항: 기존 내부 건의 채널과 중복 운영 여부는 0차 검토",
+      "actor": "",
+      "assignedDepartment": "공원수련관관리처 수련관운영부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-208": {
+      "classification": "EXTENDED",
+      "outcome": "PASS",
+      "referenceIds": [
+        "history-395"
+      ],
+      "viewedIds": [],
+      "common": "수영장 이용·안전수칙을 영상으로 안내",
+      "difference": "헬스·체육관까지 확대하고 QR 모바일 시청·자막·갱신 절차를 추가",
+      "reason": "AI 사전검수 의견: 단순 영상 재제작보다 전달 경로·범위 확대를 제시\n확인사항: 기존 영상 재사용 여부와 새 QR 안내·추가 종목 제작 실적 구분",
+      "actor": "",
+      "assignedDepartment": "공원수련관관리처 수련관운영부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-209": {
+      "classification": "NONE",
+      "outcome": "PASS",
+      "referenceIds": [],
+      "viewedIds": [],
+      "common": "생존수영 프로그램 운영",
+      "difference": "교육비·강사비 일괄 수납 및 인력·일정·정산 창구 일원화",
+      "reason": "AI 사전검수 의견: 교육 대상 확대 제안과 달리 학교 생존수영의 행정 통합 절차가 핵심\n확인사항: 일괄 수납·지급 근거 및 개선 전후 업무 흐름 확인",
+      "actor": "",
+      "assignedDepartment": "공원수련관관리처 수련관운영부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-210": {
+      "classification": "SIMILAR",
+      "outcome": "PASS",
+      "referenceIds": [
+        "history-1284",
+        "board-2026-125"
+      ],
+      "viewedIds": [],
+      "common": "수련관 사각지대 안전 개선",
+      "difference": "실내 복도·계단 반사경과 감지 경고등이며 주차장 반사경·CCTV와 다름",
+      "reason": "AI 사전검수 의견: 적용 공간·즉시 경고 기능이 구별됨\n확인사항: CCTV 기존 설치와 역할 중복·실내 설치 위치 확인",
+      "actor": "",
+      "assignedDepartment": "공원수련관관리처 시설지원부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-211": {
+      "classification": "NONE",
+      "outcome": "PASS",
+      "referenceIds": [],
+      "viewedIds": [],
+      "common": "체육시설 이용자의 안전관리",
+      "difference": "대관 단체별 안전책임자 지정·연락망·사전 안내 확인 의무화",
+      "reason": "AI 사전검수 의견: 시설 설비·안전교육 일반안과 달리 단체 이용 책임 절차가 중심\n확인사항: 책임자 의무·직원 역할 및 대관 신청서 반영 확인",
+      "actor": "",
+      "assignedDepartment": "공원수련관관리처 공원운영부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-212": {
+      "classification": "SIMILAR",
+      "outcome": "PASS",
+      "referenceIds": [
+        "board-2026-246"
+      ],
+      "viewedIds": [],
+      "common": "FMCS 회원관리 업무 개선",
+      "difference": "교육비 납입증명서 서식·발급 기능이며 246번은 할증·공제·추첨·통계",
+      "reason": "AI 사전검수 의견: 같은 시스템이지만 변경 기능이 달라 별도 제안으로 구분 가능\n확인사항: FMCS 변경 요청·반영 내역을 기능별로 대조",
+      "actor": "",
+      "assignedDepartment": "공원수련관관리처 공원운영부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-213": {
+      "classification": "NONE",
+      "outcome": "PASS",
+      "referenceIds": [],
+      "viewedIds": [],
+      "common": "협의체 운영·업무 이력관리",
+      "difference": "노사협의회 안건별 담당자·기한·증빙과 반기 점검을 관리",
+      "reason": "AI 사전검수 의견: 협의회 구성·개최 자체와 이행 추적의 별도 관리 절차가 구별됨\n확인사항: 기존 노사협의회 운영규정에 이미 포함된 의무와 추가 개선점 확인",
+      "actor": "",
+      "assignedDepartment": "경영지원실 인사부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-214": {
+      "classification": "SIMILAR",
+      "outcome": "PASS",
+      "referenceIds": [
+        "board-2026-182",
+        "board-2026-44"
+      ],
+      "viewedIds": [],
+      "common": "사규 정비 역량 강화",
+      "difference": "전문강사의 법제·조문 작성 교육과 교육결과 환류",
+      "reason": "AI 사전검수 의견: 실무 TF 공동검토·AI 개정자료 생성과 인력 역량 교육은 구별됨\n확인사항: 교육 실적 및 실제 조문 개선 사례 확인",
+      "actor": "",
+      "assignedDepartment": "경영지원실 인사부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-215": {
+      "classification": "EXTENDED",
+      "outcome": "PASS",
+      "referenceIds": [
+        "board-2026-182",
+        "board-2026-44"
+      ],
+      "viewedIds": [],
+      "common": "사규 입안·개정 절차의 체계화",
+      "difference": "심의위원회·실무위원회 이원화 및 시민 의견수렴 절차를 명문화",
+      "reason": "AI 사전검수 의견: TF 활동·도구 활용을 넘어 제도적 심의·확정 절차를 신설\n확인사항: 기존 지침 대비 개정 조문·위원회 실무 운영 확인",
+      "actor": "",
+      "assignedDepartment": "경영지원실 인사부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-216": {
+      "classification": "NONE",
+      "outcome": "PASS",
+      "referenceIds": [],
+      "viewedIds": [],
+      "common": "빙상장 이용 안내 개선",
+      "difference": "대여 전 발 크기를 직접 재는 바닥 부착형 사이즈 측정표",
+      "reason": "AI 사전검수 의견: 일반 표지·QR 사용법 안내와 해결 문제가 다름\n확인사항: 미끄럼 방지·측정 정확도 및 설치 구간 확인",
+      "actor": "",
+      "assignedDepartment": "시민회관체육운영처 빙상부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-217": {
+      "classification": "NONE",
+      "outcome": "PASS",
+      "referenceIds": [],
+      "viewedIds": [],
+      "common": "강사·시설 이용 질서 개선",
+      "difference": "강사가 식별 조끼를 착용하여 이용객이 쉽게 알아보는 방식",
+      "reason": "AI 사전검수 의견: 중장비 위험 감지 조끼·출입 안내문과 용도·사용자가 다름\n확인사항: 강사 표기·착용 기준 및 이용자 식별 개선 확인",
+      "actor": "",
+      "assignedDepartment": "시민회관체육운영처 빙상부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-218": {
+      "classification": "SIMILAR",
+      "outcome": "PASS",
+      "referenceIds": [
+        "history-90",
+        "board-2026-132"
+      ],
+      "viewedIds": [],
+      "common": "AI·디지털 기술로 체육시설 안전 감시",
+      "difference": "익수 의심 행동을 영상으로 감지해 위치 알림; 인원계수·위험 신고와 다름",
+      "reason": "AI 사전검수 의견: 감지 대상과 현장 구조 절차가 달라 같은 AI 안전 분야만으로 중복 불가\n확인사항: 익수 감지 성능·오경보·영상 권한·구조 대응 절차는 0차에서 검토",
+      "actor": "",
+      "assignedDepartment": "시민회관체육운영처 수영부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-219": {
+      "classification": "SIMILAR",
+      "outcome": "PASS",
+      "referenceIds": [
+        "board-2026-153",
+        "board-2026-186"
+      ],
+      "viewedIds": [],
+      "common": "AI 활용 제안·문서 관련 웹 도구",
+      "difference": "제안 작성 전 유사 제목 탐색·초안 가이드 제공이며 평가·집계와 기능이 다름",
+      "reason": "AI 사전검수 의견: 제안평가시스템과 연결되는 사업이지만 작성 지원과 심사 운영 산출물이 구별됨\n확인사항: 실시간 AI 미연동 시 자동 판정·자동 생성으로 과장하지 않고 현재 기능 기준으로 증빙",
+      "actor": "",
+      "assignedDepartment": "경영지원실 총무행정부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-220": {
+      "classification": "EXTENDED",
+      "outcome": "PASS",
+      "referenceIds": [
+        "history-913",
+        "history-911"
+      ],
+      "viewedIds": [],
+      "common": "본사·원격사업소 간 안전한 업무망 연결",
+      "difference": "유선 설치 불가 가설사무실에서 LTE·5G 및 고정 IP 라우터 사용",
+      "reason": "AI 사전검수 의견: VPN 일반 적용안에 무선 회선·설치 제약 해결이라는 구체적인 차이가 있음\n확인사항: 과거 VPN 장비를 재사용한 부분과 새 무선 통신망 구성 성과 구분",
+      "actor": "",
+      "assignedDepartment": "미래전략실 스마트정보부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-221": {
+      "classification": "EXTENDED",
+      "outcome": "PASS",
+      "referenceIds": [
+        "history-448",
+        "board-2026-132"
+      ],
+      "viewedIds": [],
+      "common": "주차 가능 대수·시설 이용인원의 실시간 확인",
+      "difference": "체육·주차·휴장·입장여유·예상 혼잡도를 시민 안내로 통합",
+      "reason": "AI 사전검수 의견: 기존 주차 현황안과 관리자 인원안보다 제공 정보·이용자 범위를 확장\n확인사항: 기존 시설 API 연계·데이터 정확성·운영 비용 확인; 과거 부적합을 자동 탈락 근거로 사용하지 않음",
+      "actor": "",
+      "assignedDepartment": "미래전략실 스마트정보부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-222": {
+      "classification": "SIMILAR",
+      "outcome": "PASS",
+      "referenceIds": [
+        "history-115",
+        "board-2026-167"
+      ],
+      "viewedIds": [],
+      "common": "시민회관 피난 방향 안내 개선",
+      "difference": "부족 위치에 규격 유도등 4개 신규 설치; 거리표시·기존 결선 변경과 다름",
+      "reason": "AI 사전검수 의견: 구체적 설치 지점과 개선 방식이 구별됨\n확인사항: 기존 유도등 사업과 4개소 설치 실적 중복 여부 확인",
+      "actor": "",
+      "assignedDepartment": "시설관리처 시설운영부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-223": {
+      "classification": "SIMILAR",
+      "outcome": "PASS",
+      "referenceIds": [
+        "history-1030",
+        "board-2026-205"
+      ],
+      "viewedIds": [],
+      "common": "동절기 안전·통학버스 응급 대응",
+      "difference": "통학버스에 비상 모래주머니를 탑재하여 결빙 구간 대응",
+      "reason": "AI 사전검수 의견: 사업장 고정 모래주머니 보관함 및 의료 구급함과 용도·배치가 다름\n확인사항: 차량별 비치 수량·운행 전 점검 자료 확인",
+      "actor": "",
+      "assignedDepartment": "확인 필요",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-224": {
+      "classification": "NONE",
+      "outcome": "PASS",
+      "referenceIds": [],
+      "viewedIds": [],
+      "common": "특별교통수단 이용 안전·편의",
+      "difference": "차량 외부 LED로 교통약자 탑승 여부 표시",
+      "reason": "AI 사전검수 의견: 충전설비·운영매뉴얼과 다른 정보 제공 장치이며 같은 구현안 근거 미확인\n확인사항: 표시장치 설치·운영 기준 검토",
+      "actor": "",
+      "assignedDepartment": "시설관리처 주차관리부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-225": {
+      "classification": "SIMILAR",
+      "outcome": "HOLD",
+      "referenceIds": [
+        "history-192",
+        "board-2026-236",
+        "board-2026-263"
+      ],
+      "viewedIds": [],
+      "common": "위급상황의 비상벨 호출·위치 전달",
+      "difference": "야외 공원 사각지대에 적용하는 점은 다름",
+      "reason": "AI 사전검수 의견: 적용 공간은 다르지만 통신·위치 전달·출동 절차가 개략적이어서 기존 비상벨 대비 개선 범위를 확인하기 어려움\n확인사항: 설치 위치도·호출 수신처·위치 식별·출동 주체·기존 비상벨과의 차별성 보완",
+      "actor": "",
+      "assignedDepartment": "공원수련관관리처 시설지원부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-226": {
+      "classification": "EXTENDED",
+      "outcome": "HOLD",
+      "referenceIds": [
+        "history-1255",
+        "board-2026-221"
+      ],
+      "viewedIds": [],
+      "common": "자전거 공기 주입·편의 설비",
+      "difference": "스탠드에 기본 정비 공구를 결합하는 추가 기능",
+      "reason": "AI 사전검수 의견: 자가정비 기능은 차이가 있으나 본문에 자전거 정비와 무관한 혼잡도·입장 가능인원 문장이 포함됨\n확인사항: 221번과 동일한 혼잡도 문장의 혼입 경위 확인·정정 및 실제 공구·관리 기준 보완; 원문은 임의 수정하지 않음",
+      "actor": "",
+      "assignedDepartment": "공원수련관관리처 공원운영부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-227": {
+      "classification": "NONE",
+      "outcome": "PASS",
+      "referenceIds": [],
+      "viewedIds": [],
+      "common": "시설 내 충전 안전 확보",
+      "difference": "바닥 청소차 전용 콘센트·충전 거치 공간 및 센서등 조성",
+      "reason": "AI 사전검수 의견: 전기차·휴대폰 충전시설과 대상 장비·사용 위치가 다름\n확인사항: 청소차 종류·충전 공간·통행 간섭 확인",
+      "actor": "",
+      "assignedDepartment": "시설관리처 시설운영부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-228": {
+      "classification": "NONE",
+      "outcome": "PASS",
+      "referenceIds": [],
+      "viewedIds": [],
+      "common": "옥외 전기설비 보호",
+      "difference": "외부 전원 연결 상태에서도 빗물 유입을 막는 분전반 외함 커버",
+      "reason": "AI 사전검수 의견: 소화패치·일반 차양막과 개선 대상·방수 구조가 다름\n확인사항: 커버 구조·방수 성능 및 전기안전 점검 확인",
+      "actor": "",
+      "assignedDepartment": "시설관리처 시설운영부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-229": {
+      "classification": "SIMILAR",
+      "outcome": "PASS",
+      "referenceIds": [
+        "board-2026-173",
+        "board-2026-178"
+      ],
+      "viewedIds": [],
+      "common": "공공건축물 설계 단계의 개선",
+      "difference": "주거지 빛공해를 줄이는 비대칭 배광·조사각·조도 시뮬레이션 적용",
+      "reason": "AI 사전검수 의견: 설비 LCC·공간 개방과 설계 검토 항목이 구별됨\n확인사항: 설계도서 반영·조도 및 빛 유입 비교 확인",
+      "actor": "",
+      "assignedDepartment": "사업개발처 기술지원부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-230": {
+      "classification": "SIMILAR",
+      "outcome": "PASS",
+      "referenceIds": [
+        "board-2026-176",
+        "board-2026-178"
+      ],
+      "viewedIds": [],
+      "common": "시민 개방·공공공간 활용 확대",
+      "difference": "시민회관 1층 홍보전시쉼터 및 임대매점 공간을 실제 재편",
+      "reason": "AI 사전검수 의견: 개발 계획 단계의 공간 연계·개방 설계와 시설·산출물이 다름\n확인사항: 두 공간 사업의 협업·용도 변경·개인 기여 실적 확인",
+      "actor": "",
+      "assignedDepartment": "시설관리처 시설기획부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-231": {
+      "classification": "NONE",
+      "outcome": "PASS",
+      "referenceIds": [],
+      "viewedIds": [],
+      "common": "정보화 자원 사용 효율 개선",
+      "difference": "CADian 동시 사용 인증으로 복수사용자 라이선스 공유",
+      "reason": "AI 사전검수 의견: 클라우드·프로그램 일반안과 다른 라이선스 운영 방식의 근거 미확인\n확인사항: 사용 허용 조건·동시 사용량·계약비 절감액 확인",
+      "actor": "",
+      "assignedDepartment": "미래전략실 스마트정보부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-232": {
+      "classification": "SIMILAR",
+      "outcome": "PASS",
+      "referenceIds": [
+        "board-2026-158",
+        "board-2026-244"
+      ],
+      "viewedIds": [],
+      "common": "설비 고장·운영 중단 위험 완화",
+      "difference": "동등 성능 예비펌프와 일일 자동 시험운전 회로 구축",
+      "reason": "AI 사전검수 의견: 오수라인 증설·환기 타이머 설치와 대상 장치·회로 목적이 다름\n확인사항: 펌프 계통·자동운전 회로 및 시운전 기록 확인",
+      "actor": "",
+      "assignedDepartment": "사업개발처 기술지원부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-233": {
+      "classification": "EXTENDED",
+      "outcome": "PASS",
+      "referenceIds": [
+        "board-2026-200"
+      ],
+      "viewedIds": [],
+      "common": "AI 진단을 직원 교육에 활용",
+      "difference": "진단 결과별 온라인 사전학습을 거쳐 대면 실습 비중 확대",
+      "reason": "AI 사전검수 의견: 200번 진단 사이트 개발에서 수업 운영 방법으로 확장\n확인사항: 같은 사업의 사이트 제작 실적과 교육 운영 실적을 구분하여 증빙",
+      "actor": "",
+      "assignedDepartment": "경영지원실 인사부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-234": {
+      "classification": "SIMILAR",
+      "outcome": "HOLD",
+      "referenceIds": [
+        "board-2026-164",
+        "board-2026-190"
+      ],
+      "viewedIds": [],
+      "common": "철제 난간의 유리 난간 교체 및 개방감 개선",
+      "difference": "부식·도장 보수 감소를 강조하지만 관람석·발코니의 정확한 장소 불명확",
+      "reason": "AI 사전검수 의견: 164번과 동일 공사의 설계변경을 서로 다른 관점으로 제출했을 가능성 확인 필요\n확인사항: 사업명·계약번호·도면·설치 구간을 대조하여 독립 공사인지 공동 실적인지 확인",
+      "actor": "",
+      "assignedDepartment": "사업개발처 개발2부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-235": {
+      "classification": "NONE",
+      "outcome": "PASS",
+      "referenceIds": [],
+      "viewedIds": [],
+      "common": "수영장 시설 하자 예방",
+      "difference": "수조 담수·수위 관찰·외벽 확인·단열재 채취로 누수 사전 점검",
+      "reason": "AI 사전검수 의견: 다른 방수·설비 유지관리안과 시험 대상·방법이 다름\n확인사항: 시험 기간·점검 결과·조치 내역 확인",
+      "actor": "",
+      "assignedDepartment": "사업개발처 개발2부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-236": {
+      "classification": "EXTENDED",
+      "outcome": "HOLD",
+      "referenceIds": [
+        "history-192",
+        "board-2026-263",
+        "board-2026-112"
+      ],
+      "viewedIds": [],
+      "common": "화장실 비상벨을 통한 응급 호출·현장 대응",
+      "difference": "갈현공공체육시설 음성 작동·경찰 연계·불법촬영 탐지 기능 추가",
+      "reason": "AI 사전검수 의견: 263번과 장비 기능이 가깝고 적용 장소만 다른 부분이 있어 독립 개선 범위 확인 필요\n확인사항: 기존 일반 비상벨과 기능 비교·시설별 독립 실적 확인; Wi-Fi 장시간 사용만으로 불법촬영을 확정하는 표현의 기술 근거 보완",
+      "actor": "",
+      "assignedDepartment": "시민회관체육운영처 여가체육부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-237": {
+      "classification": "EXTENDED",
+      "outcome": "PASS",
+      "referenceIds": [
+        "supplement-2021년 제안-204"
+      ],
+      "viewedIds": [],
+      "common": "MSDS·화학물질 안내표지 관리",
+      "difference": "PDF 정보 추출·법령 대조·표지 생성·부서별 사용처 관리 자동화",
+      "reason": "AI 사전검수 의견: 스티커 제작을 넘어 자료 등록부터 법적 분류·대장 반영까지 절차를 확장\n확인사항: 법령 목록 최신성·자동 분류 오차·담당자 확인 절차 증빙",
+      "actor": "",
+      "assignedDepartment": "시설관리처 안전총괄부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-238": {
+      "classification": "SIMILAR",
+      "outcome": "PASS",
+      "referenceIds": [
+        "board-2026-143"
+      ],
+      "viewedIds": [],
+      "common": "근무정보 전산화·자동 집계",
+      "difference": "수영장 결근·대체근무 신청·후보 추천·담당자 승인·사역부 연계",
+      "reason": "AI 사전검수 의견: 셔틀버스 근태 위치 확인과 달리 대체인력 배정 절차가 핵심\n확인사항: 추천·승인은 구분하고 실제 배정시간·오류 개선 자료 확인",
+      "actor": "",
+      "assignedDepartment": "공원수련관관리처 수련관운영부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-239": {
+      "classification": "SIMILAR",
+      "outcome": "PASS",
+      "referenceIds": [
+        "board-2026-158",
+        "board-2026-159"
+      ],
+      "viewedIds": [],
+      "common": "배관 유지관리 효율·안정성 개선",
+      "difference": "매립배관을 천장 노출배관으로 전환하여 점검 접근성 확보",
+      "reason": "AI 사전검수 의견: 예비 라인 증설·바이패스 통기관과 시공 목적·구조가 다름\n확인사항: 각 배관 공사 구간을 대조하여 같은 실적 재계상 방지",
+      "actor": "",
+      "assignedDepartment": "시설관리처 시설운영부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-240": {
+      "classification": "EXTENDED",
+      "outcome": "PASS",
+      "referenceIds": [
+        "history-2",
+        "board-2026-19"
+      ],
+      "viewedIds": [],
+      "common": "공과금 고지서 처리 효율화",
+      "difference": "인터넷지로에서 고지서를 수집·조회하여 누락 방지; 기존안은 ERP 품의 묶음 처리",
+      "reason": "AI 사전검수 의견: 수집 단계와 결재 단계가 달라 연계 가능한 별도 개선\n확인사항: 고지서 등록·전달 절차와 기존 품의 개선 실적 구분",
+      "actor": "",
+      "assignedDepartment": "경영지원실 회계부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-241": {
+      "classification": "SIMILAR",
+      "outcome": "PASS",
+      "referenceIds": [
+        "history-985",
+        "board-2026-133"
+      ],
+      "viewedIds": [],
+      "common": "개인정보 보호 활동 강화",
+      "difference": "실제 개인정보취급자·영상 접근자 대상 정보보안 통합 집합교육",
+      "reason": "AI 사전검수 의견: 경영계획 사전점검·동의서 점검 도구와 관리 수단·대상이 다름\n확인사항: 정기 필수 교육 대비 추가 개선 및 이수 증빙 확인",
+      "actor": "",
+      "assignedDepartment": "미래전략실 스마트정보부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-242": {
+      "classification": "NONE",
+      "outcome": "PASS",
+      "referenceIds": [],
+      "viewedIds": [],
+      "common": "수련관 환경 개선·외기 유입 방지",
+      "difference": "수영장 비상문 하단 바람막이 설치",
+      "reason": "AI 사전검수 의견: 옥상 캐노피 커튼·수영장 입구 정비와 설치 위치·문제가 다름\n확인사항: 피난문 개폐에 지장 없는지 및 개선 전후 확인",
+      "actor": "",
+      "assignedDepartment": "공원수련관관리처 수련관운영부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-243": {
+      "classification": "NONE",
+      "outcome": "PASS",
+      "referenceIds": [],
+      "viewedIds": [],
+      "common": "안전점검 업무 처리 효율화",
+      "difference": "기관 자체 모집·명부 관리 대신 조달청 통합명부 활용",
+      "reason": "AI 사전검수 의견: 다른 점검·시스템 고도화안과 기관 선정 절차가 다름\n확인사항: 명부 활용 신청·선정 처리시간 및 적용 기준 확인",
+      "actor": "",
+      "assignedDepartment": "사업개발처 개발1·2부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-244": {
+      "classification": "SIMILAR",
+      "outcome": "PASS",
+      "referenceIds": [
+        "board-2026-157",
+        "history-1312"
+      ],
+      "viewedIds": [],
+      "common": "배기휀·자동제어를 이용한 설비 환경 개선",
+      "difference": "물놀이장 기계실 습기·유해가스 배출 및 타이머 운전",
+      "reason": "AI 사전검수 의견: 샤워장 풍량 조절·제어반 냉각과 공간·위험·제어 목적이 다름\n확인사항: 설치 위치·환기 시간 및 효과 확인",
+      "actor": "",
+      "assignedDepartment": "공원수련관관리처 시설지원부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-245": {
+      "classification": "NONE",
+      "outcome": "PASS",
+      "referenceIds": [],
+      "viewedIds": [],
+      "common": "업무 문자 송수신 효율화",
+      "difference": "직원용 KT 스마트메시지 발송체계·계정·교육 도입",
+      "reason": "AI 사전검수 의견: 과거 PC 수신·팩스 대체와 발신 대상·운영 기능이 다름\n확인사항: 발송 이력·권한·개인번호 사용 감소 확인",
+      "actor": "",
+      "assignedDepartment": "미래전략실 스마트정보부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-246": {
+      "classification": "EXTENDED",
+      "outcome": "PASS",
+      "referenceIds": [
+        "history-32",
+        "board-2026-63",
+        "board-2026-212"
+      ],
+      "viewedIds": [],
+      "common": "강습반 추첨 및 회원관리 전산화",
+      "difference": "거주지 자동 할증·문화비 매출 분리·추첨·회원통계를 FMCS에 결합",
+      "reason": "AI 사전검수 의견: 외부 추첨프로그램 가입 및 볼링 추첨운영보다 시스템 내 처리 기능을 확장\n확인사항: 기존 추첨 도입과 추가 개발 기능을 나누어 변경 요청·검수 내역 확인",
+      "actor": "",
+      "assignedDepartment": "미래전략실 스마트정보부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-247": {
+      "classification": "SIMILAR",
+      "outcome": "HOLD",
+      "referenceIds": [
+        "history-872",
+        "history-796",
+        "history-635"
+      ],
+      "viewedIds": [],
+      "common": "장애인·노약자의 안전한 샤워를 위한 목욕 의자 비치",
+      "difference": "이동식 친환경 의자 3개 설치·안전문구 보완",
+      "reason": "AI 사전검수 의견: 의자 비치라는 핵심 방법이 기존안에 있어 새 개선과 노후 교체·확대 실행의 구분 필요\n확인사항: 설치 시설·기존 의자·제품 차이·제거 위험을 확인한 뒤 신규 제안 또는 실행 실적으로 분류",
+      "actor": "",
+      "assignedDepartment": "공원수련관관리처 시설지원부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-248": {
+      "classification": "SIMILAR",
+      "outcome": "PASS",
+      "referenceIds": [
+        "history-114",
+        "board-2026-33"
+      ],
+      "viewedIds": [],
+      "common": "UPS 배터리 안전·안정성 관리",
+      "difference": "주요 사업장 노후 배터리의 실제 교체",
+      "reason": "AI 사전검수 의견: 관리대장·BMS 모니터링과 교체 공사의 수행 내용이 다름\n확인사항: 일상 유지보수와 제안 실행의 인정 범위 및 실제 교체 내역 확인",
+      "actor": "",
+      "assignedDepartment": "미래전략실 스마트정보부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-249": {
+      "classification": "NONE",
+      "outcome": "PASS",
+      "referenceIds": [],
+      "viewedIds": [],
+      "common": "바닥 안전·시인성 개선",
+      "difference": "공원 진입 고원식 횡단보도 투수·칼라 아스콘 포장",
+      "reason": "AI 사전검수 의견: 샤워장 바닥재·안전보호재와 대상 공간·시공 방식이 다름\n확인사항: 포장 구간·통행 안전 개선 사진 확인",
+      "actor": "",
+      "assignedDepartment": "공원수련관관리처 시설지원부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-250": {
+      "classification": "NONE",
+      "outcome": "PASS",
+      "referenceIds": [],
+      "viewedIds": [],
+      "common": "수련관 안내표지 부착",
+      "difference": "스쿨버스 정류장 주변 화단의 이용 질서 안내",
+      "reason": "AI 사전검수 의견: 소화기 위치·난간 추락 주의와 전달 내용 및 위험이 다름\n확인사항: 안내 문구와 설치 지점·무단출입 개선 확인",
+      "actor": "",
+      "assignedDepartment": "공원수련관관리처 시설지원부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-251": {
+      "classification": "SIMILAR",
+      "outcome": "HOLD",
+      "referenceIds": [
+        "history-1294",
+        "history-314",
+        "history-495"
+      ],
+      "viewedIds": [],
+      "common": "차량 진입·보행 위험을 볼라드로 차단",
+      "difference": "볼라드 3개 설치와 침하 보도블록 보수를 결합",
+      "reason": "AI 사전검수 의견: 기존 보행로 진입 방지 볼라드와 기본 방법이 같고 현재의 정확한 설치 구간이 불명확\n확인사항: 적용 공원·차종·설치 구간·기존 볼라드와 차이를 제시하여 새 개선 또는 교체 실행 여부 확인",
+      "actor": "",
+      "assignedDepartment": "공원수련관관리처 시설지원부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-252": {
+      "classification": "SIMILAR",
+      "outcome": "PASS",
+      "referenceIds": [
+        "board-2026-204",
+        "board-2026-250"
+      ],
+      "viewedIds": [],
+      "common": "위험·이용 질서를 표지판으로 안내",
+      "difference": "수련관 2층 특정 난간에 기대지 않도록 추락 경고",
+      "reason": "AI 사전검수 의견: 전사 안전표지의 포괄안과 관계되지만 해당 위험지점의 구체적 현장 조치를 제시\n확인사항: 전사 표지사업에 포함된 동일 설치 실적인지 확인하고 재계상 방지",
+      "actor": "",
+      "assignedDepartment": "공원수련관관리처 시설지원부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-253": {
+      "classification": "SIMILAR",
+      "outcome": "PASS",
+      "referenceIds": [
+        "history-618",
+        "board-2026-104"
+      ],
+      "viewedIds": [],
+      "common": "담당자 변경 시 업무정보 공유",
+      "difference": "인사이동을 위한 표준 인수인계서·일상 기록·실무 FAQ 관리",
+      "reason": "AI 사전검수 의견: 신규직원 조직안내 및 개발사업 정보 검색과 대상 업무·기록 방식이 다름\n확인사항: 실제 인수인계 항목·누락 방지 사례 확인",
+      "actor": "",
+      "assignedDepartment": "사업개발처 개발2부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-254": {
+      "classification": "NONE",
+      "outcome": "PASS",
+      "referenceIds": [],
+      "viewedIds": [],
+      "common": "위원회 운영·인력 관리",
+      "difference": "기술자문위원 전문분야 매칭·참여 신청·응답·이력 관리",
+      "reason": "AI 사전검수 의견: 위원 모집 확대와 다른 위원 선정·일정 운영 기능\n확인사항: AI 추천 기준·직원 최종 선정·위원 개인정보 관리 확인",
+      "actor": "",
+      "assignedDepartment": "사업개발처 개발2부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-255": {
+      "classification": "NONE",
+      "outcome": "PASS",
+      "referenceIds": [],
+      "viewedIds": [],
+      "common": "건설현장 안전·성과 확산",
+      "difference": "현장 근로자·시공·감리 직원의 구체적 개선 기여를 추천·표창",
+      "reason": "AI 사전검수 의견: 일반 안전점검·표지 설치와 성과 발굴·보상 절차가 다름\n확인사항: 기존 표창 규정 대비 신설 대상·추천·검증 절차 확인",
+      "actor": "",
+      "assignedDepartment": "사업개발처 개발1·2부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-256": {
+      "classification": "SIMILAR",
+      "outcome": "PASS",
+      "referenceIds": [
+        "history-86"
+      ],
+      "viewedIds": [],
+      "common": "체육공원 조명 개선",
+      "difference": "기존 메탈할라이드 보안등 41개를 LED로 교체",
+      "reason": "AI 사전검수 의견: 태양광 보행등 신규 설치와 전원·설치 방식·대상 등이 다름\n확인사항: 기존 등기구 위치·교체 수량·전력 절감 실측 확인",
+      "actor": "",
+      "assignedDepartment": "공원수련관관리처 시설지원부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-257": {
+      "classification": "SIMILAR",
+      "outcome": "PASS",
+      "referenceIds": [
+        "history-584"
+      ],
+      "viewedIds": [],
+      "common": "차량 영상으로 사고·분쟁 근거 확보",
+      "difference": "전방·후방·차내 3채널 동시 녹화 및 접근권한 관리",
+      "reason": "AI 사전검수 의견: 페달 조작 촬영 목적의 블랙박스와 촬영 범위가 다름\n확인사항: 영상 접근·보관 기준 및 기존 장비 대비 추가 기능 확인",
+      "actor": "",
+      "assignedDepartment": "미래전략실 미래혁신부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-258": {
+      "classification": "NONE",
+      "outcome": "PASS",
+      "referenceIds": [],
+      "viewedIds": [],
+      "common": "성과 관련 자료의 통합 관리",
+      "difference": "공모·인증·우수기관 선정의 연간 일정·예측·달력 제공",
+      "reason": "AI 사전검수 의견: 수상 결과 홍보 및 사업정보 검색과 적용 시점·산출물이 다름\n확인사항: 공고 원문·일정 갱신·예측과 확정 일정 구분 확인",
+      "actor": "",
+      "assignedDepartment": "미래전략실 미래혁신부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-259": {
+      "classification": "NONE",
+      "outcome": "PASS",
+      "referenceIds": [],
+      "viewedIds": [],
+      "common": "건설현장 안전관리",
+      "difference": "자재 반입 전 적치 위치·범위를 지정하고 하역 후 통로 확인",
+      "reason": "AI 사전검수 의견: 동영상 공정관리나 일반 표지와 작업 단계·대상 위험이 다름\n확인사항: 반입 전 표시·적치 후 통로 확보 자료 확인",
+      "actor": "",
+      "assignedDepartment": "사업개발처 개발1·2부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-260": {
+      "classification": "NONE",
+      "outcome": "PASS",
+      "referenceIds": [],
+      "viewedIds": [],
+      "common": "공사기간·시설 제한 최소화",
+      "difference": "지붕틀 사전 일괄 제작·크레인 양중으로 현장 통제기간 단축",
+      "reason": "AI 사전검수 의견: 단순 설계 매뉴얼·사전 제작 일반안과 공법·공사 대상이 다름\n확인사항: 통제기간 28일→6일 산출 근거·협의·시공 기록 확인",
+      "actor": "",
+      "assignedDepartment": "시설관리처 시설기획부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-261": {
+      "classification": "EXTENDED",
+      "outcome": "PASS",
+      "referenceIds": [
+        "history-458",
+        "history-828"
+      ],
+      "viewedIds": [],
+      "common": "전화·회의 방해를 줄이는 집중근무시간 운영",
+      "difference": "직원 신청형·동료 업무 대행·긴급 예외·최대 시간 기준을 추가",
+      "reason": "AI 사전검수 의견: 공통 고정시간 동안 연락 자제라는 과거안에 실제 응대 분담 절차를 구체화\n확인사항: 과거 불채택 이유와 새 협업 기준으로 해결한 사항 확인",
+      "actor": "",
+      "assignedDepartment": "미래전략실 미래혁신부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-262": {
+      "classification": "SIMILAR",
+      "outcome": "PASS",
+      "referenceIds": [
+        "board-2026-31"
+      ],
+      "viewedIds": [],
+      "common": "인허가 지연 위험을 조기에 확인",
+      "difference": "정식 신청 전 관계기관 사전협의를 수행하고 결과를 사업계획에 반영",
+      "reason": "AI 사전검수 의견: 위험정보 통합관리표와 인허가 실무 단계 자체의 개선은 구별됨\n확인사항: 기존 필수 협의와 추가 절차·보완 횟수 감소 실적 확인",
+      "actor": "",
+      "assignedDepartment": "사업개발처 개발1·2부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-263": {
+      "classification": "EXTENDED",
+      "outcome": "HOLD",
+      "referenceIds": [
+        "history-192",
+        "board-2026-236",
+        "board-2026-112"
+      ],
+      "viewedIds": [],
+      "common": "공중화장실 비상 호출·상황 전파",
+      "difference": "시민회관 35개소 112 직접 연계·불법촬영 탐지 일체형 적용을 표방",
+      "reason": "AI 사전검수 의견: 236번과 유사한 장비·대응 기능이고 불법촬영 탐지 상세는 본문에 충분하지 않음\n확인사항: 갈현 사업과 다른 독립 공사인지·기존 일반 비상벨과 기능 차이·35개소 설치 증빙 확인 후 판단",
+      "actor": "",
+      "assignedDepartment": "시설관리처 시설기획부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-264": {
+      "classification": "EXTENDED",
+      "outcome": "PASS",
+      "referenceIds": [
+        "history-312"
+      ],
+      "viewedIds": [],
+      "common": "본사 인증·수상 실적의 방문객 홍보",
+      "difference": "교체형 표준 A4 보드·유효기간 점검·QR 상세정보 관리",
+      "reason": "AI 사전검수 의견: 기존 인증서 스팟 조명과 게시물 갱신 체계가 다름\n확인사항: 보드 설치·인증 유효기간 관리 내역 확인",
+      "actor": "",
+      "assignedDepartment": "경영지원실 총무행정부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-265": {
+      "classification": "EXTENDED",
+      "outcome": "HOLD",
+      "referenceIds": [
+        "board-2026-86",
+        "history-129"
+      ],
+      "viewedIds": [],
+      "common": "이미지 안전수칙을 제작·게시하여 어린이·고객 이해 개선",
+      "difference": "어린이용 종목별 픽토그램·15개 사업장 배포·강습 전 안내 구체화",
+      "reason": "AI 사전검수 의견: 86번 이미지 안전수칙과 핵심 산출물이 겹칠 수 있고 현재 실행일은 7월로 제시됨\n확인사항: 86번과 자료 제작일·배포 공문·원본 이미지·제안자 역할을 대조; AI 제작 도구 사용 자체를 별도 신규성 근거로 삼지 않음",
+      "actor": "",
+      "assignedDepartment": "시설관리처 안전총괄부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-266": {
+      "classification": "SIMILAR",
+      "outcome": "PASS",
+      "referenceIds": [
+        "history-209",
+        "history-647"
+      ],
+      "viewedIds": [],
+      "common": "업무시스템 클라우드 활용",
+      "difference": "인사·복무·재무·회계·교육·물품관리 ERP를 SaaS로 통합",
+      "reason": "AI 사전검수 의견: 주차시스템 클라우드 전환·공용서버와 대상 시스템·서비스가 다름\n확인사항: 데이터 이관·도입 범위 및 운영비 확인",
+      "actor": "",
+      "assignedDepartment": "미래전략실 스마트정보부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-267": {
+      "classification": "EXTENDED",
+      "outcome": "PASS",
+      "referenceIds": [
+        "history-472"
+      ],
+      "viewedIds": [],
+      "common": "자료 손실 방지를 위한 백업·복구 체계",
+      "difference": "기존 노후 H/W·S/W 교체·정책 무중단 이관·DB 증분백업·RTO 복구시험",
+      "reason": "AI 사전검수 의견: 일반적인 백업 도입 구상보다 교체 대상과 운영 검증 절차를 구체화\n확인사항: 정기 유지보수와 신규 개선 구분·복구시험 결과 확인",
+      "actor": "",
+      "assignedDepartment": "미래전략실 스마트정보부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-268": {
+      "classification": "SIMILAR",
+      "outcome": "PASS",
+      "referenceIds": [
+        "history-52",
+        "board-2026-198"
+      ],
+      "viewedIds": [],
+      "common": "안전교육 이수 및 현장 안전역량 강화",
+      "difference": "집합교육 참석이 어려운 교대·현장 직원에게 방문교육과 QR 이수 추적",
+      "reason": "AI 사전검수 의견: 시민 전문강사 초빙·위험성평가 작성교육과 대상·주요 운영 방식이 다름\n확인사항: 연 5회·75명 실적 원본 대조 및 다른 교육 실적 중복 방지",
+      "actor": "",
+      "assignedDepartment": "시설관리처 안전총괄부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-269": {
+      "classification": "NONE",
+      "outcome": "PASS",
+      "referenceIds": [],
+      "viewedIds": [],
+      "common": "장애인 근로자의 업무 환경 지원",
+      "difference": "청년인턴 입사 전 부서별 8개 환경 항목 점검·휠체어 출퇴근 동선 안내",
+      "reason": "AI 사전검수 의견: 일반 인턴 활용·출퇴근 확인 시스템과 개선 대상·절차가 다름\n확인사항: 실제 점검표·동선 자료·재점검 내역 확인",
+      "actor": "",
+      "assignedDepartment": "경영지원실 인사부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-270": {
+      "classification": "SIMILAR",
+      "outcome": "PASS",
+      "referenceIds": [
+        "history-1196"
+      ],
+      "viewedIds": [],
+      "common": "채용 절차에 AI 활용",
+      "difference": "사람이 남긴 면접 의견을 정리하여 응시자에게 피드백 제공",
+      "reason": "AI 사전검수 의견: AI로 지원자를 평가·선발하는 과거안과 역할·최종 산출물이 다름\n확인사항: 사람의 의견과 AI 문구 구분·개인정보 최소화·제공 기록 확인",
+      "actor": "",
+      "assignedDepartment": "경영지원실 인사부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-271": {
+      "classification": "SIMILAR",
+      "outcome": "PASS",
+      "referenceIds": [
+        "board-2026-92",
+        "board-2026-26"
+      ],
+      "viewedIds": [],
+      "common": "비정규직 근로계약·지침 개선",
+      "difference": "표준계약서 기준 임금·휴게·주휴 항목 정비 및 실제 적용",
+      "reason": "AI 사전검수 의견: 전자서명 방식과 관리지침 개선과 달리 계약 내용의 명확화가 중심\n확인사항: 개정 전후 계약서·적용일·기존 지침 개정에 포함된 부분 확인",
+      "actor": "",
+      "assignedDepartment": "경영지원실 인사부",
+      "scopeConfirmed": false,
+      "searches": []
+    },
+    "board-2026-272": {
+      "classification": "NONE",
+      "outcome": "PASS",
+      "referenceIds": [],
+      "viewedIds": [],
+      "common": "회원 관리와 전산화",
+      "difference": "운동 프로그램 식단 사진·질문·담당자 피드백을 회원별 웹페이지로 관리",
+      "reason": "AI 사전검수 의견: 일반 회원 통계·시설예약 시스템과 관리 데이터 및 업무 흐름이 다름\n확인사항: 시범운영·개인정보 삭제·회원별 열람 제한 증빙 확인",
+      "actor": "",
+      "assignedDepartment": "공원수련관관리처 수련관운영부",
+      "scopeConfirmed": false,
+      "searches": []
+    }
+  }
+}

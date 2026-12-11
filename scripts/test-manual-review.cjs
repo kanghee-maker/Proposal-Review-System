@@ -1,0 +1,90 @@
+// Isolated memory DB. No production API, credentials, or source workbook writes.
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),ts=require('typescript');
+const {NextResponse}=require('next/server'),XLSX=require('xlsx');
+const fixtures=[
+ {id:'board-2026-156',target:true,number:'156',title:'추가 원가 분석',author:'테스트',department:'경영지원실 회계부',assignedDepartment:'경영지원실 회계부',body:'신규 분석 절차',year:'2026',date:'2026-11-01',background:'',effect:'',rank:'행정6급',category:'업무개선',type:'실행제안',sourceFile:'test.xlsx',sourceSheet:'Sheet1',sourceRow:2,sourceHash:'abc',evidence:[]},
+ {id:'board-2026-206',target:true,number:'206',title:'제안서 미첨부',body:'',year:'2026',evidence:[]},
+ {id:'old',target:false,number:'2024-001',year:'2024',title:'원가 분석',body:'기존 분석 절차',evidence:[],sourceFile:'old.xlsx',sourceSheet:'2024',sourceRow:3,sourceHash:'abc'},
+ {id:'title-only',target:false,number:'2022-001',year:'2022',title:'원가 분석',body:'',evidence:[]},
+];
+const corpus={version:'test',records:fixtures,summary:{targets:2},sources:[]};
+const original={id:'original',title:'기존 원본',score:83,opinion:'보존',submitted_at:'2026-01-01'};
+const db={organization_charts:[],evaluation_sessions:[structuredClone(original)],proposals:[structuredClone(original)],evaluations:[structuredClone(original)]};
+const baseline=JSON.stringify(original);let access={role:'admin'},failProposal=false,failRead=false;
+function query(table){
+ let filters=[],kind='select',payload,ignore=false,single=false,selected=false,range=[0,1e9],count=false,head=false;
+ const q={select(cols,opts){selected=true;count=!!opts?.count;head=!!opts?.head;return q;},eq(k,v){filters.push(r=>r[k]===v);return q;},like(k,v){filters.push(r=>r[k].startsWith(v.replace(/%$/,'')));return q;},order(){return q;},range(a,b){range=[a,b];return q;},single(){single=true;return q;},maybeSingle(){single=true;return q;},insert(p){kind='insert';payload=p;return q;},upsert(p,opts){kind='upsert';payload=p;ignore=opts?.ignoreDuplicates;return q;},update(p){kind='update';payload=p;return q;},then(resolve,reject){try{
+  if(failRead&&table==='organization_charts'&&kind==='select')return Promise.resolve({error:{code:'TEST'}}).then(resolve,reject);
+  if(failProposal&&table==='proposals'&&kind!=='select')return Promise.resolve({error:{code:'TEST'}}).then(resolve,reject);
+  let rows=db[table].filter(r=>filters.every(f=>f(r)));
+  if(kind==='insert'||kind==='upsert'){
+   const existing=db[table].find(r=>r.id===payload.id);
+   if(existing&&kind==='insert')return Promise.resolve({error:{code:'23505'}}).then(resolve,reject);
+   if(existing&&!ignore)Object.assign(existing,structuredClone(payload));
+   if(!existing)db[table].push(structuredClone(payload));
+   rows=existing&&ignore?[]:[db[table].find(r=>r.id===payload.id)];
+  } else if(kind==='update')rows.forEach(r=>Object.assign(r,structuredClone(payload)));
+  const result={data:head?null:single?rows[0]||null:rows.slice(range[0],range[1]+1).map(r=>({...r})),error:null,count:count?rows.length:undefined};
+  return Promise.resolve(result).then(resolve,reject);
+ }catch(e){return Promise.reject(e).then(resolve,reject);}}};return q;
+}
+const mocks={'server-only':{},'@/lib/manualReviewAI':{manualAIReviews:{}},'next/server':{NextResponse},'@/lib/accessSession':{getAccess:()=>access,accessDenied:a=>NextResponse.json({},{status:a?403:401})},'./supabaseClient':{supabase:{from:query}},'./manualReviewCorpus':{manualCorpus:corpus},'@/lib/manualReviewCorpus':{manualCorpus:corpus},'../data/organization_2026.json':{departments:[{name:'경영지원실 회계부',division:'경영부문',office:'경영지원실',department:'회계부'}]},'@/data/organization_2026.json':{departments:[{name:'경영지원실 회계부'}]},'../data/default_evaluation_criteria.json':[], './stage0ReviewLinks':{getStage0ReviewLinks:async()=>null}};
+function load(file){const module={exports:{}};const code=ts.transpileModule(fs.readFileSync(file,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,esModuleInterop:true}}).outputText;vm.runInNewContext(code,{module,exports:module.exports,require:n=>n in mocks?mocks[n]:require(n),Request,Response,URL,Buffer,process,console,structuredClone});return module.exports;}
+const core=load('lib/manualReview.ts');mocks['./manualReview']=core;mocks['@/lib/manualReview']=core;
+mocks['./manualReviewAI']={manualAIReviews:{}};
+const store=load('lib/manualReviewStore.ts');mocks['./manualReviewStore']=store;mocks['@/lib/manualReviewStore']=store;
+const exported=load('lib/manualReviewExport.ts');mocks['@/lib/manualReviewExport']=exported;
+const gate=load('lib/manualReviewGate.ts'),api=load('app/api/manual-review/route.ts');
+const req=b=>new Request('http://local/api/manual-review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});
+const decision={...core.emptyDecision(fixtures[0]),classification:'EXTENDED',outcome:'PASS',actor:'테스트 관리자',referenceIds:['old'],viewedIds:['old'],common:'분석 업무',difference:'신규 분석 절차',reason:'기존 방식과 다른 분석 단계를 확인',scopeConfirmed:true,searches:['2021~2026 전 연도 원가 분석']};
+async function main(){
+ assert.equal(core.validateDecision(decision,fixtures[0],corpus),null);
+ assert.equal(core.isAdditionalReviewTarget({...fixtures[0],id:'board-2026-155',number:'155',target:true}),false);
+ assert.equal(core.isAdditionalReviewTarget({...fixtures[0],id:'board-2026-197',number:'197',target:true}),false);
+ assert.equal(core.isAdditionalReviewTarget({...fixtures[0],id:'board-2026-273',number:'273',target:true}),false);
+ assert.equal(core.isAdditionalReviewTarget(fixtures[0]),true);
+ assert.match(core.validateDecision({...decision,classification:'SAME'},fixtures[0],corpus),/동일/);
+ assert.match(core.validateDecision({...decision,referenceIds:['title-only'],viewedIds:['title-only']},fixtures[0],corpus),/원문/);
+ assert.match(core.validateDecision({...decision,referenceIds:[fixtures[0].id]},fixtures[0],corpus),/올바르지/);
+ assert.match(core.validateDecision({...decision,difference:''},fixtures[0],corpus),/차별점/);
+ assert.match(core.validateDecision({...decision,viewedIds:[]},fixtures[0],corpus),/열람/);
+ assert.match(core.validateDecision(decision,fixtures[1],corpus),/원문/);
+ assert.equal(core.searchCandidates(corpus,fixtures[0]).some(x=>x.record.id===fixtures[0].id),false);
+ assert.equal(core.searchCandidates(corpus,fixtures[0],'','2024').every(x=>x.record.year==='2024'),true);
+ for(const a of [null,{role:'department',department:'회계부'},{role:'judge',judge:'심사자'}]){access=a;assert.ok((await api.GET(new Request('http://local/api/manual-review'))).status>=401);assert.ok((await api.POST(req({}))).status>=401);}
+ access={role:'admin'};
+ const post=(target,revision,action,d=decision)=>api.POST(req({targetId:target,expectedRevision:revision,action,corpusVersion:corpus.version,decision:d}));
+ assert.equal((await post(fixtures[0].id,0,'FORWARD')).status,409);
+ assert.equal((await post(fixtures[0].id,0,'REVIEW')).status,200);
+ assert.equal((await post(fixtures[0].id,0,'REVIEW')).status,409,'Stale revision must not overwrite');
+ const historyBefore=JSON.stringify(await store.getManualEvents());
+ assert.equal((await post(fixtures[0].id,1,'REVIEW',{...decision,reason:'修正 근거'.replace('修正','수정')})).status,200);
+ assert.equal((await store.getManualEvents())[0].decision.reason,decision.reason,'Original review preserved');
+ // Two writers race on revision 3; atomic insert allows only one.
+ const race=await Promise.all([post(fixtures[0].id,2,'REVIEW'),post(fixtures[0].id,2,'REVIEW')]);
+ assert.deepEqual(race.map(r=>r.status).sort(),[200,409]);
+ failProposal=true;assert.equal((await post(fixtures[0].id,3,'FORWARD')).status,409);failProposal=false;
+ let history=await store.getManualEvents();assert.equal(core.stateFor(history,fixtures[0].id).latest.action,'FORWARD_FAILED');
+ assert.equal((await store.getManualReleasedIds(store.manualSessionId)).size,0,'Failure cannot release a target');
+ assert.equal((await post(fixtures[0].id,5,'REVIEW')).status,409,'Forward intent freezes verdict');
+ assert.equal((await post(fixtures[0].id,5,'FORWARD')).status,200,'Failure can retry without duplicate rows');
+ history=await store.getManualEvents();assert.equal(core.stateFor(history,fixtures[0].id).forwarded,true);
+ assert.equal(db.proposals.length,2);assert.equal(db.evaluation_sessions.length,2);
+ assert.equal((await post(fixtures[0].id,6,'FORWARD')).status,200,'Duplicate forward is idempotent');
+ assert.equal(db.proposals.length,2);
+ const released=await store.getManualReleasedIds(store.manualSessionId);assert.ok(released.has(store.manualProposalId(fixtures[0].id)));
+ const visible=await gate.filterManualReleased([{id:'old',session_id:'original-session'},{id:store.manualProposalId(fixtures[0].id),session_id:store.manualSessionId},{id:'pending',session_id:store.manualSessionId}]);
+ assert.deepEqual(Array.from(visible,p=>p.id),['old',store.manualProposalId(fixtures[0].id)]);
+ assert.equal((await post(fixtures[1].id,0,'REVIEW',decision)).status,400,'206 without body cannot pass');
+ const hold={...core.emptyDecision(fixtures[1]),actor:'테스트 관리자',reason:'제안서 미첨부로 판정불가'};
+ assert.equal((await post(fixtures[1].id,0,'REVIEW',hold)).status,200);assert.equal((await post(fixtures[1].id,1,'FORWARD')).status,409);
+ const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet([{score:83,opinion:'원본'}]),'원본결과');
+ exported.appendReviewSheets(wb,await store.getManualEvents());const bytes=XLSX.write(wb,{type:'buffer',bookType:'xlsx'}),saved=XLSX.read(bytes,{type:'buffer'});
+ assert.equal(saved.Sheets['원본결과'].A2.v,83);assert.equal(saved.SheetNames.length,4);
+ const rows=XLSX.utils.sheet_to_json(saved.Sheets['관리자_전체검수이력']);assert.equal(rows.length,(await store.getManualEvents()).length);
+ assert.ok(rows.some(r=>r['판단근거']==='제안서 미첨부로 판정불가'));
+ assert.equal(JSON.stringify(db.proposals[0]),baseline);assert.equal(JSON.stringify(db.evaluation_sessions[0]),baseline);assert.equal(JSON.stringify(db.evaluations[0]),baseline);
+ failRead=true;assert.equal((await api.GET(new Request('http://local/api/manual-review'))).status,503);await assert.rejects(()=>gate.filterManualReleased([{id:'pending',session_id:store.manualSessionId}]));failRead=false;
+ console.log('PASS: manual criteria, title-only/self exclusion, 206 hold, admin authorization, immutable/concurrent audit events, failed forwarding isolation/retry, idempotent new-only import, department release gate, XLSX history read-back and original records preservation. No production DB used.');
+}
+main().catch(e=>{console.error(e);process.exitCode=1;});

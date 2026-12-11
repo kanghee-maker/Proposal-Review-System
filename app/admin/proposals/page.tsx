@@ -372,6 +372,10 @@ function AdminProposalsContent() {
 
   return (
     <div className="space-y-4 sm:space-y-6">
+      <div className="flex items-center justify-between gap-3 flex-wrap rounded-xl border border-blue-200 bg-blue-50 px-4 py-3">
+        <div><strong className="text-[16px] text-blue-950">담당자 중복검수 · 추가 접수 116건</strong><p className="text-[14px] text-blue-800 mt-1">156~272번만 검수 · 기존 접수분은 비교자료 · AI 사전검수 의견 확인</p></div>
+        <Link href="/admin/duplicate-review" className="inline-flex items-center gap-2 rounded-lg bg-[#1768d5] px-4 py-2.5 text-[15px] font-bold text-white hover:bg-blue-700">담당자 중복검수<ChevronRight className="w-4 h-4"/></Link>
+      </div>
       {/* 1. 제안평가 회차 선행 선택 바 */}
       <div className="bg-white rounded-2xl border border-sky-200 p-4 sm:p-5 shadow-sm bg-gradient-to-r from-sky-50/70 via-white to-blue-50/40 flex flex-col xl:flex-row xl:items-center justify-between gap-4">
         <div className="flex items-center gap-3.5">

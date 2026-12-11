@@ -14,7 +14,9 @@ export async function GET(request: Request) {
   try {
     if (access.role === 'department') {
       const [proposals, sessions] = await Promise.all([reportProposals(), reportSessions()]);
-      if (!proposals.some(p => isAssignedDepartment(p, access.department) &&
+      const scoped=proposals.some(p=>p.session_id.startsWith('session-manual-additional-'))
+        ? await (await import('@/lib/manualReviewGate')).filterManualReleased(proposals) : proposals;
+      if (!scoped.some(p => isAssignedDepartment(p, access.department) &&
           sessions.some(s => s.id === p.session_id && (!s.stage || s.stage === 'STAGE_0')) &&
           p.attachments?.some(a => a.static_url && decodeURIComponent(a.static_url) === relative))) return accessDenied(access);
     }

@@ -36,7 +36,9 @@ export async function GET(req: Request) {
     ]);
     const judgeSessions = new Set(sessions.filter(s => s.stage === 'STAGE_1').map(s => s.id));
     const contestSessions = new Set(sessions.filter(s => s.stage === 'CONTEST').map(s => s.id));
-    const visible = proposals.map(p => ({ ...p, ...transfers[p.id] })).filter(p => {
+    const scoped = access.role === 'department' && proposals.some(p=>p.session_id.startsWith('session-manual-additional-'))
+      ? await (await import('@/lib/manualReviewGate')).filterManualReleased(proposals) : proposals;
+    const visible = scoped.map(p => ({ ...p, ...transfers[p.id] })).filter(p => {
       if (access.role === 'department' && (!isAssignedDepartment(p, access.department) ||
           !sessions.some(s => s.id === p.session_id && (!s.stage || s.stage === 'STAGE_0')))) return false;
       if (access.role === 'judge' && !judgeSessions.has(p.session_id)) return false;
@@ -101,6 +103,9 @@ export async function PUT(req: Request) {
     const existing = (await getProposalsAsync()).find(p => p.id === body.id);
     if (!existing) return NextResponse.json({ success: false, error: '제안을 찾을 수 없습니다.' }, { status: 404 });
     if (isLockedReviewSession(existing.session_id)) return NextResponse.json({ success: false, error: REVIEW_READ_ONLY_MESSAGE }, { status: 409 });
+    if (existing.session_id.startsWith('session-manual-additional-') && !(await (await import('@/lib/manualReviewStore')).getManualReleasedIds(existing.session_id))?.has(existing.id)) {
+      return NextResponse.json({success:false,error:'관리자 검수 및 0차 전달 확인 전 제안은 변경할 수 없습니다.'},{status:409});
+    }
     const transfers = await getProposalTransfers();
     const current = { ...existing, ...transfers[body.id] };
     const action = body.transfer_action || (body.transfer_requested === true && !current.transfer_requested ? 'REQUEST' : '');

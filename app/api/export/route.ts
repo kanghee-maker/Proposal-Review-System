@@ -6,6 +6,7 @@ import { getCommitteeScoresAsync } from '@/lib/committeeScores';
 import { getProposalTransfers } from '@/lib/proposalTransfers';
 import { TransferHistoryEntry, DEFAULT_STAGE1_JUDGES, CommitteeJudge, Proposal } from '@/lib/types';
 import * as XLSX from 'xlsx';
+import { appendManualSheetsForSession } from '@/lib/manualReviewExport';
 
 const ACTION_LABELS: Record<TransferHistoryEntry['action'], string> = {
   REQUEST: '이관 신청',
@@ -262,6 +263,7 @@ export async function GET(req: Request) {
       ];
       XLSX.utils.book_append_sheet(wb, wsHistory, '부서이동_상세이력');
 
+      await appendManualSheetsForSession(wb,currentSession,proposals);
       const buffer = XLSX.write(wb, { type: 'buffer', bookType: 'xlsx' });
 
       return new Response(buffer, {
@@ -377,6 +379,7 @@ export async function GET(req: Request) {
 
     XLSX.utils.book_append_sheet(wb, wsHistory, '부서이동_상세이력');
 
+    await appendManualSheetsForSession(wb,currentSession,proposals);
     const buffer = XLSX.write(wb, { type: 'buffer', bookType: 'xlsx' });
 
     return new Response(buffer, {

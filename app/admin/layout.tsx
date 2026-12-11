@@ -3,7 +3,9 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { Layers, FileText, Network, DownloadCloud, LogOut, Shield, Menu, X, ExternalLink, Award, KeyRound, Sparkles } from 'lucide-react';
+import { Layers, FileText, Network, BarChart3, LogOut, Shield, Menu, X, ExternalLink, KeyRound, Sparkles } from 'lucide-react';
+import { ADMIN_NAVIGATION, isAdminNavActive } from '@/lib/adminNavigation';
+import AdminPrimaryNavigation from './AdminPrimaryNavigation';
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -20,19 +22,8 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       .catch(() => router.replace('/'));
   }, [router]);
 
-  const navItems = [
-    { href: '/admin', label: '제안평가 회차', icon: Layers },
-    { href: '/admin/proposals', label: '제안 목록·배정', icon: FileText },
-    { href: '/admin/stage0-stats', label: '평가 결과·통계(0·1차)', icon: DownloadCloud },
-    { href: '/admin/stage0-dashboard', label: '0차 전체 통계', icon: DownloadCloud },
-    { href: '/admin/stage0-designated-stats', label: '0차 지정제안 통계', icon: DownloadCloud },
-    { href: '/admin/stage1-stats', label: '1차 전체 통계', icon: Award },
-    { href: '/admin/stage1-designated-stats', label: '1차 지정제안 통계', icon: Award },
-    { href: '/admin/stage1', label: '제안 심사(1차)', icon: Award },
-    { href: '/admin/contest', label: '우수제안발표대회', icon: Sparkles },
-    { href: '/admin/organization', label: '2026 조직도', icon: Network },
-    { href: '/admin/passwords', label: '부서 비밀번호', icon: KeyRound },
-  ];
+  const navIcons = { Layers, FileText, BarChart3, Sparkles, Network, KeyRound };
+  const navItems = ADMIN_NAVIGATION.map(item=>({...item,icon:navIcons[item.icon]}));
 
   const handleLogout = async () => {
     const response = await fetch('/api/auth/admin', { method: 'DELETE' }).catch(() => null);
@@ -127,35 +118,14 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         </div>
 
         {/* Desktop Navigation Bar (Clean White / GCUC Blue Active Tab) */}
-        <nav className="bg-white border-t border-slate-100 hidden md:block">
-          <div className="max-w-7xl mx-auto px-6 flex gap-2 overflow-x-auto">
-            {navItems.map((item) => {
-              const Icon = item.icon;
-              const isActive = pathname === item.href;
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className={`flex items-center gap-2 px-4 py-3 text-sm font-semibold border-b-2 transition whitespace-nowrap ${
-                    isActive
-                      ? 'border-[#1768d5] text-[#1768d5] bg-blue-50/50'
-                      : 'border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-50'
-                  }`}
-                >
-                  <Icon className="w-4 h-4" />
-                  <span>{item.label}</span>
-                </Link>
-              );
-            })}
-          </div>
-        </nav>
+        <div className="hidden md:block"><AdminPrimaryNavigation pathname={pathname}/></div>
 
         {/* Mobile Dropdown Menu (모바일 상단 펼침 메뉴) */}
         {mobileMenuOpen && (
           <div className="md:hidden bg-white border-t border-slate-200 px-4 py-3 space-y-1 shadow-lg">
             {navItems.map((item) => {
               const Icon = item.icon;
-              const isActive = pathname === item.href;
+              const isActive = isAdminNavActive(pathname,item.href);
               return (
                 <Link
                   key={item.href}
@@ -185,7 +155,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       <nav className="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-slate-200 px-2 py-1.5 flex justify-around items-center z-40 shadow-2xl">
         {navItems.map((item) => {
           const Icon = item.icon;
-          const isActive = pathname === item.href;
+          const isActive = isAdminNavActive(pathname,item.href);
           return (
             <Link
               key={item.href}

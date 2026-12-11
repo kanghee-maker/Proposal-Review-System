@@ -26,7 +26,9 @@ export async function GET(req: Request) {
   let evals = await getEvaluationsAsync(sessionId || undefined);
   if (access.role === 'department') {
     const [proposals, sessions] = await Promise.all([getProposalsAsync(sessionId || undefined), getSessionsAsync()]);
-    const allowed = new Set(proposals.filter(p => isAssignedDepartment(p, access.department) &&
+    const scoped = proposals.some(p=>p.session_id.startsWith('session-manual-additional-'))
+      ? await (await import('@/lib/manualReviewGate')).filterManualReleased(proposals) : proposals;
+    const allowed = new Set(scoped.filter(p => isAssignedDepartment(p, access.department) &&
       sessions.some(s => s.id === p.session_id && (!s.stage || s.stage === 'STAGE_0'))).map(p => p.id));
     evals = evals.filter(e => allowed.has(e.proposal_id));
   }
@@ -61,6 +63,9 @@ export async function POST(req: Request) {
     const proposal = proposals.find(p => p.id === body.proposal_id && p.session_id === body.session_id);
     if (!proposal || !session || (access.role === 'department' && !isAssignedDepartment(proposal, access.department))) return accessDenied(access);
     if (!canReviewProposal(session, proposal)) return NextResponse.json({ success: false, error: '이 회차는 조회 전용입니다. 추가제안 심사 회차를 선택해 주세요.' }, { status: 409 });
+    if (session.id.startsWith('session-manual-additional-') && !(await (await import('@/lib/manualReviewStore')).getManualReleasedIds(session.id))?.has(proposal.id)) {
+      return NextResponse.json({success:false,error:'관리자 검수 통과 및 0차 전달 확인 전에는 평가할 수 없습니다.'},{status:409});
+    }
     const answers = body.answers;
     if (!answers || typeof answers !== 'object' || Array.isArray(answers) ||
         typeof answers.opinion !== 'string' || !['', 'Yes', 'No'].includes(answers.result) ||
