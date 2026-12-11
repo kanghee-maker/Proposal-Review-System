@@ -242,11 +242,8 @@ function EvaluateProposalContent() {
         <div className="min-w-0 break-words xl:col-span-7 bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm space-y-4 sm:space-y-5">
           <div className="border-b border-slate-100 pb-3 sm:pb-4">
             <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 text-[15px] sm:text-xs mb-2">
-              <span className="bg-slate-100 text-slate-600 font-mono font-bold px-2 py-0.5 rounded">
-                연번 #{proposal.seq_no}
-              </span>
               <span className="bg-slate-100 text-slate-600 px-2 py-0.5 rounded font-mono">
-                게시판 #{proposal.board_no}
+                게시번호 #{proposal.board_no}
               </span>
               <span className="bg-sky-50 text-sky-700 px-2 py-0.5 rounded-full font-semibold">
                 {proposal.proposal_type}
@@ -262,20 +259,15 @@ function EvaluateProposalContent() {
           </div>
 
           {/* 제안자 & 소속 정보 메타 카드 */}
-          <div className="bg-slate-50 rounded-xl p-4 border border-slate-100 grid sm:grid-cols-2 gap-3 text-xs">
-            <div />
+          <div className="bg-slate-50 rounded-xl p-3 border border-slate-100 grid sm:grid-cols-2 gap-x-4 gap-y-2 text-[15px]">
             <div>
-              <span className="text-slate-400 block mb-0.5">제안자 소속 부서</span>
+              <span className="text-slate-500 block text-[13px]">제안 부서</span>
               <strong className="text-slate-800 font-medium">
-                {proposal.proposer_division} &gt; {proposal.proposer_office} {proposal.proposer_department}
+                {proposal.proposer_office === proposal.proposer_department ? proposal.proposer_department : `${proposal.proposer_office} ${proposal.proposer_department}`.trim()}
               </strong>
             </div>
             <div>
-              <span className="text-slate-400 block mb-0.5">접수 일시</span>
-              <span className="text-slate-700 font-mono">{proposal.submitted_at || '-'}</span>
-            </div>
-            <div>
-              <span className="text-slate-400 block mb-0.5">평가 담당 부서</span>
+              <span className="text-slate-500 block text-[13px]">평가 부서</span>
               <span className="text-emerald-700 font-bold">
                 {proposal.assigned_office} {proposal.assigned_department}
               </span>
@@ -285,11 +277,11 @@ function EvaluateProposalContent() {
           <ManualReviewNotice proposal={proposal} />
           <TransferHistory proposal={proposal} />
           {/* 실행 부서 변경 요청 (타 부서 이관 신청) 섹션 */}
-          <div className="rounded-xl border border-amber-200 bg-amber-50/60 p-4 text-xs space-y-3">
+          <div className="rounded-xl border border-amber-200 bg-amber-50/60 px-3.5 py-2.5 text-[15px]">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-1.5 font-bold text-amber-900">
                 <AlertCircle className="w-4 h-4 text-amber-600" />
-                <span>실행(평가) 부서 변경 요청 (타 부서 이관)</span>
+                <span>담당 부서 변경</span>
               </div>
               {proposal.transfer_requested ? (
                 <span className="px-2 py-0.5 rounded-md bg-amber-200 text-amber-900 font-bold text-[14px]">
@@ -301,7 +293,7 @@ function EvaluateProposalContent() {
                   onClick={() => setIsTransferOpen(!isTransferOpen)}
                   className="px-2.5 py-1 rounded-lg bg-white border border-amber-300 hover:bg-amber-100 text-amber-800 font-semibold text-[15px] transition shadow-xs"
                 >
-                  {isTransferOpen ? '닫기' : '부서 변경 요청하기'}
+                  {isTransferOpen ? '닫기' : '이관 요청'}
                 </button>
               ) : (
                 <span className="text-[15px] text-amber-700/70 font-medium">조회 전용</span>
@@ -309,7 +301,7 @@ function EvaluateProposalContent() {
             </div>
 
             {proposal.transfer_requested ? (
-              <div className="bg-white p-3 rounded-lg border border-amber-200 space-y-1.5">
+              <div className="mt-3 bg-white p-3 rounded-lg border border-amber-200 space-y-1.5">
                 <div className="flex items-center justify-between">
                   <span className="text-[15px] text-slate-500">희망 이관 부서:</span>
                   <strong className="text-amber-800 font-bold">{proposal.transfer_target_dept}</strong>
@@ -332,9 +324,9 @@ function EvaluateProposalContent() {
                 )}
               </div>
             ) : !isReadOnly && isTransferOpen ? (
-              <form onSubmit={handleRequestTransfer} className="bg-white p-3.5 rounded-lg border border-amber-200 space-y-3">
+              <form onSubmit={handleRequestTransfer} className="mt-3 bg-white p-3.5 rounded-lg border border-amber-200 space-y-3">
                 <p className="text-[15px] text-slate-600">
-                  해당 제안이 귀 부서 소관 업무가 아닌 경우, 실제 담당해야 할 타 부서를 지정하여 변경을 요청할 수 있습니다. (총괄 관리자 승인 후 배정 변경)
+                  이관할 부서와 사유를 입력해 주세요. 관리자 승인 후 변경됩니다.
                 </p>
                 <div>
                   <label className="block text-[15px] font-semibold text-slate-700 mb-1">
@@ -381,11 +373,7 @@ function EvaluateProposalContent() {
                   </button>
                 </div>
               </form>
-            ) : (
-              <p className="text-[15px] text-amber-800/80">
-                {duplicateReadOnly?'중복제안은 평가·이관 요청 없이 조회만 가능합니다. 담당자 검수 근거를 확인해 주세요.':'본 제안의 소관 부서가 아닐 경우 우측 [부서 변경 요청하기] 버튼을 통해 타 부서로의 이관을 신청할 수 있습니다.'}
-              </p>
-            )}
+            ) : null}
           </div>
 
           {/* 중복/유사 제안 검토 알림 */}
@@ -418,11 +406,11 @@ function EvaluateProposalContent() {
             <div className="flex items-center justify-between">
               <h4 className="font-bold text-slate-800 text-xs sm:text-sm flex items-center gap-1.5">
                 <FileText className="w-4 h-4 text-sky-600" />
-                <span>제안서 본문 상세 내용</span>
+                <span>제안 내용</span>
               </h4>
               {(proposal.background || proposal.content || proposal.expected_effect) && (
                 <span className="text-[15px] font-semibold px-2.5 py-0.5 rounded-full bg-sky-50 text-sky-700 border border-sky-200">
-                  제안서(.xlsx) 원문 자동 연동됨
+                  제안서 원문
                 </span>
               )}
             </div>
@@ -554,11 +542,8 @@ function EvaluateProposalContent() {
           <div>
             <div className="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
               <div>
-                <span className="text-[14px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
-                  STAGE 0
-                </span>
-                <h3 className="text-base font-extrabold text-slate-900 mt-1">
-                  부서 평가(0차 평가)표
+                <h3 className="text-lg font-extrabold text-slate-900">
+                  0차 부서평가
                 </h3>
               </div>
               <span className="text-xs text-slate-400">
@@ -575,10 +560,10 @@ function EvaluateProposalContent() {
             {/* 항목 1: Result (Yes / No) */}
             <div className="space-y-2 mb-6">
               <label className="block text-xs font-bold text-slate-800">
-                1. 부서 검토 결과 (수용 여부) <span className="text-red-500">*</span>
+                1. 수용 여부 <span className="text-red-500">*</span>
               </label>
               <p className="text-[15px] text-slate-500 mb-2">
-                해당 제안을 부서 업무로 수용하여 1차 심사로 상정할지 결정합니다.
+                실행 가능성을 검토해 선택해 주세요.
               </p>
 
               <div className="grid grid-cols-2 gap-3">
@@ -594,7 +579,7 @@ function EvaluateProposalContent() {
                   } ${isReadOnly ? 'cursor-not-allowed opacity-85' : 'hover:border-emerald-300'}`}
                 >
                   <CheckCircle2 className={`w-6 h-6 ${result === 'Yes' ? 'text-emerald-600' : 'text-slate-400'}`} />
-                  <strong className="text-sm font-bold">Yes (수용 / 채택)</strong>
+                  <strong className="text-base font-bold">수용 (Yes)</strong>
                   <span className="text-[14px] text-slate-500">1차 심사 상정</span>
                 </button>
 
@@ -610,8 +595,8 @@ function EvaluateProposalContent() {
                   } ${isReadOnly ? 'cursor-not-allowed opacity-85' : 'hover:border-red-300'}`}
                 >
                   <XCircle className={`w-6 h-6 ${result === 'No' ? 'text-red-500' : 'text-slate-400'}`} />
-                  <strong className="text-sm font-bold">No (불수용)</strong>
-                  <span className="text-[14px] text-slate-500">수용 불가 (의견 필수)</span>
+                  <strong className="text-base font-bold">불수용 (No)</strong>
+                  <span className="text-[14px] text-slate-500">사유 작성</span>
                 </button>
               </div>
             </div>
@@ -619,7 +604,7 @@ function EvaluateProposalContent() {
             {/* 항목 2: Opinion (서술형) */}
             <div className="space-y-2">
               <label className="block text-xs font-bold text-slate-800">
-                2. 부서 검토 의견 (Opinion) <span className="text-red-500">*</span>
+                2. 검토 의견 <span className="text-red-500">*</span>
               </label>
               <p className="text-[15px] text-slate-500">
                 {result === 'Yes'
