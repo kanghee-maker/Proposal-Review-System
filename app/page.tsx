@@ -142,6 +142,7 @@ export default function Home() {
           localStorage.setItem('gcuc_dept_name', selectedDept);
           localStorage.setItem(`gcuc_dept_auth_${selectedDept}`, 'true');
           localStorage.setItem('gcuc_user_name', name);
+          try { sessionStorage.setItem('gcuc_stage0_progress_login', crypto.randomUUID()); } catch {}
         }
         setDeptLoginModalOpen(false);
         router.push(`/evaluator?dept=${encodeURIComponent(selectedDept)}`);

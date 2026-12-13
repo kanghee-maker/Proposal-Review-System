@@ -7,6 +7,8 @@ import { Building2, CheckCircle2, Clock, AlertCircle, ChevronRight, FileText, Ch
 import { Proposal, Evaluation, EvaluationSession } from '@/lib/types';
 import { Layers } from 'lucide-react';
 import { canReviewSession, sortReviewSessions, isAdditionalDuplicateProposal } from '@/lib/reviewAccess';
+import { progressNoticeKey } from '@/lib/stage0Progress';
+import Stage0ProgressDialog from './Stage0ProgressDialog';
 
 function EvaluatorDashboardContent() {
   const searchParams = useSearchParams();
@@ -16,6 +18,7 @@ function EvaluatorDashboardContent() {
   const [proposals, setProposals] = useState<Proposal[]>([]);
   const [evaluations, setEvaluations] = useState<Evaluation[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
+  const [progressOpen, setProgressOpen] = useState(false);
 
   // 1. 세션 목록 로드
   useEffect(() => {
@@ -91,9 +94,22 @@ function EvaluatorDashboardContent() {
   const completedCount = proposals.filter(p => p.status === '평가완료').length;
   const pendingCount = proposals.filter(p => !isAdditionalDuplicateProposal(p) && p.status !== '평가완료').length;
   const duplicateCount = proposals.filter(isAdditionalDuplicateProposal).length;
+  const currentSession = sessions.find(session => session.id === selectedSessionId);
+
+  useEffect(() => {
+    if (!dept || !selectedSessionId || !canReviewSession(currentSession)) return;
+    try {
+      const login = sessionStorage.getItem('gcuc_stage0_progress_login') || 'existing-login';
+      const key = progressNoticeKey(login, selectedSessionId, dept);
+      if (sessionStorage.getItem(key)) return;
+      sessionStorage.setItem(key, '1');
+      setProgressOpen(true);
+    } catch { /* The on-demand button remains available if browser storage is disabled. */ }
+  }, [dept, selectedSessionId, currentSession]);
 
   return (
     <div className="space-y-6">
+      <Stage0ProgressDialog open={progressOpen} onClose={() => setProgressOpen(false)} sessionId={selectedSessionId} department={dept} />
       {/* Banner */}
       <div className="bg-emerald-50 rounded-2xl border-2 border-emerald-200 border-l-[6px] border-l-emerald-600 p-5 sm:p-6 shadow-sm flex flex-col xl:flex-row xl:items-center justify-between gap-5">
         <div className="min-w-0 flex-1">
@@ -110,6 +126,7 @@ function EvaluatorDashboardContent() {
         </div>
 
         <div className="flex min-w-0 max-w-full flex-col items-start gap-3 text-xs">
+          <button type="button" disabled={!selectedSessionId} onClick={() => setProgressOpen(true)} className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-300 bg-white px-3 py-2 text-[15px] font-bold text-emerald-800 hover:bg-emerald-100 disabled:opacity-50"><Building2 className="h-4 w-4" />전체 진행현황</button>
           {sessions.length > 1 && (
             <div className="flex items-center gap-1.5 bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5">
               <Layers className="w-3.5 h-3.5 text-slate-500" />
