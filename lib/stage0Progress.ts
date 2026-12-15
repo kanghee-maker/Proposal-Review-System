@@ -17,6 +17,7 @@ export type Stage0Progress = {
   updatedAt: string;
   total: ProgressCounts;
   offices: OfficeProgress[];
+  additionalProposals?: { count: number; boardNumbers: string[] };
 };
 
 const counts = (): ProgressCounts => ({ assigned: 0, eligible: 0, completed: 0, pending: 0, readOnly: 0, percent: null });
@@ -71,7 +72,10 @@ export function buildStage0Progress(
     }
   }
   for (const office of offices) { finish(office); office.departments.forEach(finish); }
-  return { session: { id: session.id, title: session.title }, updatedAt, total: finish(total), offices };
+  const additional = session.id.startsWith('session-manual-additional-20261211-') &&
+    proposals.some(proposal => proposal.session_id === session.id && proposal.id === `${session.id}-board-2026-274`);
+  return { session: { id: session.id, title: session.title }, updatedAt, total: finish(total), offices,
+    ...(additional ? { additionalProposals: { count: 1, boardNumbers: ['274'] } } : {}) };
 }
 
 export function progressNoticeKey(login: string, sessionId: string, department: string) {

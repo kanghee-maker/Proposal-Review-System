@@ -13,6 +13,15 @@ const evaluations=[evaluation('e1','p1','시설기획부'),evaluation('e1-copy',
 const visible=new Set(['p1','p2','p3','p4','p5']);
 const baseline=JSON.stringify({proposals,evaluations,departments});
 const result=buildStage0Progress(session,proposals.filter(p=>visible.has(p.id)),evaluations,departments,'2026-12-14T00:00:00Z');
+const additionalSid='session-manual-additional-20261211-test';
+const additionalSession={...session,id:additionalSid};
+const newProposal={...p(`${additionalSid}-board-2026-274`,'시설지원부'),session_id:additionalSid,assigned_office:'공원수련관관리처'};
+assert.equal(buildStage0Progress(additionalSession,[],[],departments).additionalProposals,undefined,'No announcement before publication');
+const newResult=buildStage0Progress(additionalSession,[newProposal],[],departments);
+assert.equal(newResult.additionalProposals.count,1);assert.equal(newResult.additionalProposals.boardNumbers.join(','),'274');
+assert.equal(newResult.total.assigned,1);assert.equal(newResult.total.pending,1);assert.equal(newResult.total.completed,0);
+assert.equal(newResult.offices.find(o=>o.office==='공원수련관관리처').departments.find(d=>d.department==='시설지원부').pending,1);
+assert.equal(buildStage0Progress(additionalSession,[{...newProposal,session_id:'other'}],[],departments).additionalProposals,undefined,'Another round does not trigger announcement');
 assert.deepEqual({...result.total},{assigned:5,eligible:4,completed:1,pending:3,readOnly:1,percent:25});
 assert.equal(result.offices.map(x=>x.office).join('|'),PROGRESS_OFFICE_ORDER.join('|'));
 assert.equal(result.offices.find(o=>o.office==='경영지원실').assigned,1); // official organization overrides stale office text

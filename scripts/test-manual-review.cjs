@@ -1,8 +1,9 @@
 // Isolated memory DB. No production API, credentials, or source workbook writes.
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),ts=require('typescript');
 const {NextResponse}=require('next/server'),XLSX=require('xlsx');
+const testBoard=process.env.TEST_LATE_BOARD==='274'?'274':'156';
 const fixtures=[
- {id:'board-2026-156',target:true,number:'156',title:'추가 원가 분석',author:'테스트',department:'경영지원실 회계부',assignedDepartment:'경영지원실 회계부',body:'신규 분석 절차',year:'2026',date:'2026-11-01',background:'',effect:'',rank:'행정6급',category:'업무개선',type:'실행제안',sourceFile:'test.xlsx',sourceSheet:'Sheet1',sourceRow:2,sourceHash:'abc',evidence:[]},
+ {id:`board-2026-${testBoard}`,target:true,number:testBoard,title:'추가 원가 분석',author:'테스트',department:'경영지원실 회계부',assignedDepartment:'경영지원실 회계부',body:'신규 분석 절차',year:'2026',date:'2026-11-01',background:'',effect:'',rank:'행정6급',category:'업무개선',type:'실행제안',sourceFile:'test.xlsx',sourceSheet:'Sheet1',sourceRow:2,sourceHash:'abc',evidence:[]},
  {id:'board-2026-206',target:true,number:'206',title:'제안서 미첨부',body:'',year:'2026',evidence:[]},
  {id:'old',target:false,number:'2024-001',year:'2024',title:'원가 분석',body:'기존 분석 절차',evidence:[],sourceFile:'old.xlsx',sourceSheet:'2024',sourceRow:3,sourceHash:'abc'},
  {id:'title-only',target:false,number:'2022-001',year:'2022',title:'원가 분석',body:'',evidence:[]},
@@ -45,6 +46,9 @@ async function main(){
  assert.equal(core.isAdditionalReviewTarget({...fixtures[0],id:'board-2026-155',number:'155',target:true}),false);
  assert.equal(core.isAdditionalReviewTarget({...fixtures[0],id:'board-2026-197',number:'197',target:true}),false);
  assert.equal(core.isAdditionalReviewTarget({...fixtures[0],id:'board-2026-273',number:'273',target:true}),false);
+ assert.equal(core.isAdditionalReviewTarget({...fixtures[0],id:'board-2026-274',number:'274',target:true}),true,'Explicitly received 274 is allowed');
+ assert.equal(core.isAdditionalReviewTarget({...fixtures[0],id:'board-2026-275',number:'275',target:true}),false,'Other new board numbers are not implicitly authorized');
+ assert.equal(core.isAdditionalReviewTarget({...fixtures[0],id:'board-2026-274',number:'274',target:false}),false,'Comparison-only records remain excluded');
  assert.equal(core.isAdditionalReviewTarget(fixtures[0]),true);
  assert.match(core.validateDecision({...decision,classification:'SAME'},fixtures[0],corpus),/동일/);
  assert.match(core.validateDecision({...decision,referenceIds:['title-only'],viewedIds:['title-only']},fixtures[0],corpus),/원문/);

@@ -35,7 +35,7 @@ export const isManualSession = (id?: string) => Boolean(id?.startsWith(MANUAL_SE
 export const isDuplicateDecision = (decision?: ReviewDecision) => decision?.classification==='SAME' && decision.outcome==='EXCLUDE';
 export const canPublishDecision = (decision?: ReviewDecision) => decision?.outcome==='PASS' || decision?.outcome==='HOLD' || isDuplicateDecision(decision);
 export const canForwardTarget = (target:ReviewRecord,decision?:ReviewDecision) => isAdditionalReviewTarget(target) && target.number!=='206' && Boolean(target.body) && canPublishDecision(decision);
-export const isAdditionalReviewTarget = (r: ReviewRecord) => r.target && r.year==='2026' && r.id===`board-2026-${r.number}` && Number(r.number)>=156 && Number(r.number)<=272 && r.number!=='197';
+export const isAdditionalReviewTarget = (r: ReviewRecord) => r.target && r.year==='2026' && r.id===`board-2026-${r.number}` && ((Number(r.number)>=156 && Number(r.number)<=272 && r.number!=='197') || r.number==='274');
 export function stateFor(events: ReviewEvent[], id: string) {
   const history = events.filter(e => e.targetId === id).sort((a,b) => a.revision-b.revision);
   return { history, latest: history[history.length-1], reviewed: [...history].reverse().find(e=>e.action==='REVIEW'),

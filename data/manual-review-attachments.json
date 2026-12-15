@@ -1284,6 +1284,18 @@
         "uploaded_at": "2026-12-11T16:17:05+09:00",
         "static_url": "/proposal-sources/manual-additional-20261211/d5e531c8e2825356f374459207e0535bacc14ccb768f2bc986d9d22635983095.xlsx"
       }
+    ],
+    "session-manual-additional-20261211-28aae8865f37-board-2026-274": [
+      {
+        "id": "manual-source-274-6f55bfc1eb800d966d261e72",
+        "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-274",
+        "name": "274_공원 및 거리 안내판(이정표) 다양화_유응균.xlsx",
+        "size": 658246,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "uploaded_at": "2026-12-15T07:33:22.350Z",
+        "static_url": "/proposal-sources/manual-additional-20261211/6f55bfc1eb800d966d261e72671763c8fcb05074b541b4c5e09bfeb0648a3d34.xlsx",
+        "sha256": "6f55bfc1eb800d966d261e72671763c8fcb05074b541b4c5e09bfeb0648a3d34"
+      }
     ]
   },
   "files": [
@@ -2456,6 +2468,16 @@
       "uploaded_at": "2026-12-11T16:17:05+09:00",
       "static_url": "/proposal-sources/manual-additional-20261211/d5e531c8e2825356f374459207e0535bacc14ccb768f2bc986d9d22635983095.xlsx",
       "sha256": "d5e531c8e2825356f374459207e0535bacc14ccb768f2bc986d9d22635983095"
+    },
+    {
+      "id": "manual-source-274-6f55bfc1eb800d966d261e72",
+      "proposal_id": "session-manual-additional-20261211-28aae8865f37-board-2026-274",
+      "name": "274_공원 및 거리 안내판(이정표) 다양화_유응균.xlsx",
+      "size": 658246,
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "uploaded_at": "2026-12-15T07:33:22.350Z",
+      "static_url": "/proposal-sources/manual-additional-20261211/6f55bfc1eb800d966d261e72671763c8fcb05074b541b4c5e09bfeb0648a3d34.xlsx",
+      "sha256": "6f55bfc1eb800d966d261e72671763c8fcb05074b541b4c5e09bfeb0648a3d34"
     }
   ]
 }
