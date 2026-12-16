@@ -58,11 +58,11 @@ export async function reopenManualTarget(targetId:string,expectedRevision:number
   if(!state.forwarded||!original||original.outcome!=='EXCLUDE') throw new Error('중복 제외로 공개된 199번의 기존 검수 기록을 확인해 주세요.');
   const proposalId=manualProposalId(targetId);
   const [session,proposal,evaluations]=await Promise.all([
-    supabase.from('evaluation_sessions').select('id,status,stage').eq('id',manualSessionId).single(),
+    supabase.from('evaluation_sessions').select('id,status').eq('id',manualSessionId).single(),
     supabase.from('proposals').select('id,session_id,board_no,assigned_department,is_duplicate').eq('id',proposalId).eq('session_id',manualSessionId).single(),
     supabase.from('evaluations').select('id',{count:'exact',head:true}).eq('proposal_id',proposalId).eq('session_id',manualSessionId)
   ]);
-  if(session.error||session.data?.status!=='ACTIVE'||(session.data.stage&&session.data.stage!=='STAGE_0')) throw new Error('진행 중인 0차 회차에서만 재검토할 수 있습니다.');
+  if(session.error||session.data?.status!=='ACTIVE') throw new Error('진행 중인 0차 회차에서만 재검토할 수 있습니다.');
   if(proposal.error||String(proposal.data?.board_no)!=='199'||proposal.data.assigned_department!=='회계부') throw new Error('199번 제안과 담당 회계부를 확인해 주세요.');
   if(evaluations.error||evaluations.count!==0) throw new Error('평가 기록이 있는 제안은 변경하지 않습니다. 기존 기록 확인이 필요합니다.');
   if(!['중복','부서 재검토'].includes(proposal.data.is_duplicate)) throw new Error('199번의 현재 평가대상 구분을 확인해 주세요.');

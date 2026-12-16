@@ -16,8 +16,10 @@ const original={id:'original',title:'기존 원본',score:83,opinion:'보존',su
 const db={organization_charts:[],evaluation_sessions:[structuredClone(original)],proposals:[structuredClone(original)],evaluations:[structuredClone(original)]};
 const baseline=JSON.stringify(original);let access={role:'admin'},failProposal=false,failRead=false;
 function query(table){
- let filters=[],kind='select',payload,ignore=false,single=false,selected=false,range=[0,1e9],count=false,head=false;
- const q={select(cols,opts){selected=true;count=!!opts?.count;head=!!opts?.head;return q;},eq(k,v){filters.push(r=>r[k]===v);return q;},like(k,v){filters.push(r=>r[k].startsWith(v.replace(/%$/,'')));return q;},order(){return q;},range(a,b){range=[a,b];return q;},single(){single=true;return q;},maybeSingle(){single=true;return q;},insert(p){kind='insert';payload=p;return q;},upsert(p,opts){kind='upsert';payload=p;ignore=opts?.ignoreDuplicates;return q;},update(p){kind='update';payload=p;return q;},then(resolve,reject){try{
+ let filters=[],kind='select',payload,ignore=false,single=false,selected=false,range=[0,1e9],count=false,head=false,invalidSessionColumn=false;
+ const sessionColumns=new Set(['id','title','year','description','status','proposals_count','criteria','created_at']);
+ const q={select(cols,opts){selected=true;count=!!opts?.count;head=!!opts?.head;invalidSessionColumn=table==='evaluation_sessions'&&cols!=='*'&&cols.split(',').some(col=>!sessionColumns.has(col.trim()));return q;},eq(k,v){filters.push(r=>r[k]===v);return q;},like(k,v){filters.push(r=>r[k].startsWith(v.replace(/%$/,'')));return q;},order(){return q;},range(a,b){range=[a,b];return q;},single(){single=true;return q;},maybeSingle(){single=true;return q;},insert(p){kind='insert';payload=p;return q;},upsert(p,opts){kind='upsert';payload=p;ignore=opts?.ignoreDuplicates;return q;},update(p){kind='update';payload=p;return q;},then(resolve,reject){try{
+  if(invalidSessionColumn)return Promise.resolve({error:{code:'42703'},data:null}).then(resolve,reject);
   if(failRead&&table==='organization_charts'&&kind==='select')return Promise.resolve({error:{code:'TEST'}}).then(resolve,reject);
   if(failProposal&&table==='proposals'&&kind!=='select')return Promise.resolve({error:{code:'TEST'}}).then(resolve,reject);
   let rows=db[table].filter(r=>filters.every(f=>f(r)));
