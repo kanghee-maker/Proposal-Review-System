@@ -12,7 +12,7 @@ export async function filterManualReleased(proposals:Proposal[]):Promise<Proposa
 }
 export async function attachManualReviewDetails(proposals:Proposal[]):Promise<Proposal[]> {
   if(!proposals.some(p=>isManualSession(p.session_id)))return proposals;
-  const published=new Map((await getManualEvents()).filter(e=>e.action==='FORWARDED').map(e=>[e.proposalId,e]));
+  const published=new Map((await getManualEvents()).filter(e=>e.action==='FORWARDED'||e.action==='REOPENED').sort((a,b)=>a.revision-b.revision).map(e=>[e.proposalId,e]));
   return proposals.map(p=>{
     if(!isManualSession(p.session_id))return p;
     const event=published.get(p.id);if(!event || event.sessionId!==p.session_id || manualProposalId(event.targetId)!==p.id)return p;

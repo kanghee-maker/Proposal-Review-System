@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { getAccess, accessDenied } from '@/lib/accessSession';
 import { manualCorpus } from '@/lib/manualReviewCorpus';
-import { appendManualEvent, getManualEvents, forwardManualTarget } from '@/lib/manualReviewStore';
+import { appendManualEvent, getManualEvents, forwardManualTarget, reopenManualTarget } from '@/lib/manualReviewStore';
 import { stateFor, validateDecision, isAdditionalReviewTarget, canPublishDecision, canForwardTarget } from '@/lib/manualReview';
 import { manualAIReviews } from '@/lib/manualReviewAI';
 import { appendReviewSheets } from '@/lib/manualReviewExport';
@@ -31,6 +31,10 @@ export async function POST(req:Request) {
     const body=await req.json();
     const target=manualCorpus.records.find(r=>isAdditionalReviewTarget(r)&&r.id===body.targetId);
     if(!target || body.corpusVersion!==manualCorpus.version || !Number.isInteger(body.expectedRevision) || body.expectedRevision<0) return NextResponse.json({error:'대상 제안 또는 자료 버전이 맞지 않습니다. 새로고침해 주세요.'},{status:400});
+    if(body.action==='REOPEN') {
+      const event=await reopenManualTarget(target.id,body.expectedRevision,body.reason);
+      return NextResponse.json({event});
+    }
     if(body.action==='FORWARD') {
       const state=stateFor(await getManualEvents(),target.id);
       if(!state.reviewed || !canForwardTarget(target,state.reviewed.decision)) return NextResponse.json({error:'통과·부서 검토 보류·중복제안 기록을 먼저 저장해 주세요. 206번 판정불가 건은 배부하지 않습니다.'},{status:409});

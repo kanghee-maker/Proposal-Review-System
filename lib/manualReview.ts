@@ -28,7 +28,7 @@ export interface ReviewDecision {
 }
 export interface ReviewEvent {
   id: string; targetId: string; revision: number; previousId: string | null; at: string; actor: string;
-  action: 'REVIEW' | 'FORWARD_REQUESTED' | 'FORWARDED' | 'FORWARD_FAILED'; corpusVersion: string; ruleVersion: string;
+  action: 'REVIEW' | 'FORWARD_REQUESTED' | 'FORWARDED' | 'FORWARD_FAILED' | 'REOPEN_REQUESTED' | 'REOPENED'; corpusVersion: string; ruleVersion: string;
   decision: ReviewDecision; sessionId?: string; proposalId?: string; message?: string;
 }
 export const isManualSession = (id?: string) => Boolean(id?.startsWith(MANUAL_SESSION_PREFIX));
@@ -38,8 +38,8 @@ export const canForwardTarget = (target:ReviewRecord,decision?:ReviewDecision) =
 export const isAdditionalReviewTarget = (r: ReviewRecord) => r.target && r.year==='2026' && r.id===`board-2026-${r.number}` && ((Number(r.number)>=156 && Number(r.number)<=272 && r.number!=='197') || r.number==='274');
 export function stateFor(events: ReviewEvent[], id: string) {
   const history = events.filter(e => e.targetId === id).sort((a,b) => a.revision-b.revision);
-  return { history, latest: history[history.length-1], reviewed: [...history].reverse().find(e=>e.action==='REVIEW'),
-    forwarded: history.some(e=>e.action==='FORWARDED'), frozen: history.some(e=>e.action==='FORWARD_REQUESTED') };
+  return { history, latest: history[history.length-1], reviewed: [...history].reverse().find(e=>e.action==='REVIEW'||e.action==='REOPENED'),
+    forwarded: history.some(e=>e.action==='FORWARDED'||e.action==='REOPENED'), frozen: history.some(e=>e.action==='FORWARD_REQUESTED') };
 }
 export function validateDecision(d: ReviewDecision, target: ReviewRecord, corpus: ReviewCorpus): string | null {
   if (!d || !Object.prototype.hasOwnProperty.call(CLASSIFICATIONS,d.classification) || !Object.prototype.hasOwnProperty.call(OUTCOMES,d.outcome)) return '판정과 검수 결과를 선택해 주세요.';

@@ -39,7 +39,7 @@ const route=load('app/api/stage0-progress/route.ts',{
  '@/lib/store':{getOrganizationChartAsync:async()=>({departments})},
  '@/lib/resultReportData':{reportSessions:async()=>[session,{id:'stage1',stage:'STAGE_1'}]},
  '@/lib/supabaseClient':{supabase:{from:table=>{let where;const q={select:fields=>{selected.push(fields);return q;},eq:(key,value)=>{where={key,value};return q;},order:()=>q,range:async(from,to)=>failed?{error:{code:'TEST'},data:null}:{error:null,data:(table==='proposals'?proposals:evaluations).filter(x=>x[where.key]===where.value).slice(from,to+1)}};return q;}}},
- '@/lib/manualReviewStore':{getManualVisibleIds:async()=>visible},
+ '@/lib/manualReviewStore':{getManualVisibleIds:async()=>visible,getManualReleasedIds:async()=>new Set([...visible].filter(id=>id!=='p3'))},
  '@/lib/manualReview':{isManualSession:id=>id.startsWith('session-manual-additional-')},
  '@/lib/stage0Progress':helpers
 });

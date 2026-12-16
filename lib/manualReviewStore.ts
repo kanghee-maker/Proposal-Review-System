@@ -40,12 +40,47 @@ export async function appendManualEvent(targetId:string, expectedRevision:number
 }
 export async function getManualReleasedIds(sessionId:string):Promise<Set<string>|null> {
   if(!isManualSession(sessionId)) return null;
-  return new Set((await getManualEvents()).filter(e=>e.action==='FORWARDED'&&e.sessionId===sessionId&&['PASS','HOLD'].includes(e.decision.outcome)&&manualCorpus.records.some(r=>r.id===e.targetId&&canForwardTarget(r,e.decision))).map(e=>e.proposalId!));
+  return new Set((await getManualEvents()).filter(e=>(e.action==='FORWARDED'||e.action==='REOPENED')&&e.sessionId===sessionId&&['PASS','HOLD'].includes(e.decision.outcome)&&manualCorpus.records.some(r=>r.id===e.targetId&&canForwardTarget(r,e.decision))).map(e=>e.proposalId!));
 }
 // Visibility is wider than grading: confirmed duplicates can be published for reference only.
 export async function getManualVisibleIds(sessionId:string):Promise<Set<string>|null> {
   if(!isManualSession(sessionId)) return null;
-  return new Set((await getManualEvents()).filter(e=>e.action==='FORWARDED'&&e.sessionId===sessionId&&manualCorpus.records.some(r=>r.id===e.targetId&&canForwardTarget(r,e.decision))).map(e=>e.proposalId!));
+  return new Set((await getManualEvents()).filter(e=>(e.action==='FORWARDED'||e.action==='REOPENED')&&e.sessionId===sessionId&&manualCorpus.records.some(r=>r.id===e.targetId&&canForwardTarget(r,e.decision))).map(e=>e.proposalId!));
+}
+// User-requested exception for 199 only. Preserve all earlier review events and never write evaluations.
+export async function reopenManualTarget(targetId:string,expectedRevision:number,reason:string):Promise<ReviewEvent> {
+  if(targetId!=='board-2026-199') throw new Error('이번 부서 재검토 요청은 199번 제안에만 적용됩니다.');
+  if(typeof reason!=='string'||!reason.trim()||reason.length>3000) throw new Error('재검토 요청 사유를 3,000자 이내로 입력해 주세요.');
+  let events=await getManualEvents(),state=stateFor(events,targetId);
+  if(state.latest?.action==='REOPENED') return state.latest;
+  if((state.latest?.revision||0)!==expectedRevision) throw new Error('최신 검수 기록을 다시 확인해 주세요.');
+  const original=state.reviewed?.decision;
+  if(!state.forwarded||!original||original.outcome!=='EXCLUDE') throw new Error('중복 제외로 공개된 199번의 기존 검수 기록을 확인해 주세요.');
+  const proposalId=manualProposalId(targetId);
+  const [session,proposal,evaluations]=await Promise.all([
+    supabase.from('evaluation_sessions').select('id,status,stage').eq('id',manualSessionId).single(),
+    supabase.from('proposals').select('id,session_id,board_no,assigned_department,is_duplicate').eq('id',proposalId).eq('session_id',manualSessionId).single(),
+    supabase.from('evaluations').select('id',{count:'exact',head:true}).eq('proposal_id',proposalId).eq('session_id',manualSessionId)
+  ]);
+  if(session.error||session.data?.status!=='ACTIVE'||(session.data.stage&&session.data.stage!=='STAGE_0')) throw new Error('진행 중인 0차 회차에서만 재검토할 수 있습니다.');
+  if(proposal.error||String(proposal.data?.board_no)!=='199'||proposal.data.assigned_department!=='회계부') throw new Error('199번 제안과 담당 회계부를 확인해 주세요.');
+  if(evaluations.error||evaluations.count!==0) throw new Error('평가 기록이 있는 제안은 변경하지 않습니다. 기존 기록 확인이 필요합니다.');
+  if(!['중복','부서 재검토'].includes(proposal.data.is_duplicate)) throw new Error('199번의 현재 평가대상 구분을 확인해 주세요.');
+  const decision:ReviewDecision=state.latest?.action==='REOPEN_REQUESTED'?state.latest.decision:{...original,
+    classification:'SIMILAR',outcome:'HOLD',actor:'사용자 요청 · 0차 부서 재검토',scopeConfirmed:false,
+    reason:reason.trim(),difference:original.difference+'\nERP 연계·부서 확대가 기존 채택안 실행인지 별도 개선인지 회계부에서 확인.',
+    searches:[...original.searches,'사용자 요청: 199번 출납프로그램 도입 제안을 0차 부서평가 대상으로 전환']};
+  if(state.latest?.action!=='REOPEN_REQUESTED') await appendManualEvent(targetId,expectedRevision,'REOPEN_REQUESTED',decision,{sessionId:manualSessionId,proposalId,message:'기존 중복 제외 근거 보존 · 199번 부서평가 재검토 요청'});
+  if(proposal.data.is_duplicate==='중복') {
+    const updated=await supabase.from('proposals').update({is_duplicate:'부서 재검토'}).eq('id',proposalId).eq('session_id',manualSessionId).eq('is_duplicate','중복').select('id');
+    if(updated.error||updated.data?.[0]?.id!==proposalId) throw new Error('평가대상 구분 저장 확인 실패. 동일 요청을 다시 시도할 수 있습니다.');
+  }
+  const verified=await supabase.from('proposals').select('id,is_duplicate').eq('id',proposalId).single();
+  if(verified.error||verified.data?.is_duplicate!=='부서 재검토') throw new Error('199번 평가대상 구분 확인 실패');
+  events=await getManualEvents();state=stateFor(events,targetId);
+  if(state.latest?.action==='REOPENED') return state.latest;
+  if(state.latest?.action!=='REOPEN_REQUESTED') throw new Error('재검토 요청 이력을 확인해 주세요.');
+  return appendManualEvent(targetId,state.latest.revision,'REOPENED',decision,{sessionId:manualSessionId,proposalId,message:'기존 중복 제외 기록 보존 · 회계부 0차 부서평가 재개 · 평가 기록 변경 없음'});
 }
 export async function forwardManualTarget(targetId:string,expectedRevision:number):Promise<ReviewEvent> {
   let events=await getManualEvents();let state=stateFor(events,targetId);
