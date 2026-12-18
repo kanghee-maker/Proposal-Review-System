@@ -1,4 +1,5 @@
 import type { Department, Evaluation, EvaluationSession, Proposal } from './types';
+import { isProposalWithdrawn } from './proposalWithdrawals';
 
 export const PROGRESS_OFFICE_ORDER = ['사업계획처', '사업개발처', '시설관리처', '시민회관체육운영처', '공원수련관관리처', '경영지원실', '미래전략실', '청렴감사단', '안전총괄단'];
 
@@ -8,6 +9,7 @@ export type ProgressCounts = {
   completed: number;
   pending: number;
   readOnly: number;
+  withdrawn?: number;
   percent: number | null;
 };
 export type DepartmentProgress = ProgressCounts & { department: string };
@@ -64,10 +66,12 @@ export function buildStage0Progress(
       departmentByName.set(proposal.assigned_department, target);
     }
     const duplicate = proposal.session_id.startsWith('session-manual-additional-') && proposal.is_duplicate === '중복';
-    const complete = !duplicate && submitted.has(JSON.stringify([proposal.id, proposal.assigned_department]));
+    const withdrawn = isProposalWithdrawn(proposal);
+    const complete = !duplicate && !withdrawn && submitted.has(JSON.stringify([proposal.id, proposal.assigned_department]));
     for (const row of [target.office, target.row, total]) {
       row.assigned++;
-      if (duplicate) row.readOnly++;
+      if (withdrawn) { row.readOnly++; row.withdrawn = (row.withdrawn || 0) + 1; }
+      else if (duplicate) row.readOnly++;
       else { row.eligible++; if (complete) row.completed++; }
     }
   }

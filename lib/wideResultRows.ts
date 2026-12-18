@@ -1,6 +1,7 @@
 import { DEFAULT_STAGE1_JUDGES } from './types';
 import { finalScores, initialDepartment, ResultReport, ResultRow } from './resultReports';
 import { exportStage1Decision } from './stage1Decision';
+import { proposalWithdrawal, WITHDRAWAL_LABEL } from './proposalWithdrawals';
 
 export function wideResultRows(report: ResultReport, rows: ResultRow[]) {
   const judges = [...DEFAULT_STAGE1_JUDGES];
@@ -35,10 +36,11 @@ export function wideResultRows(report: ResultReport, rows: ResultRow[]) {
       result[`[${judge.dept}] ${judge.name}_의견`] = matches.length === 1 ? matches[0].opinion || '' : '';
     }
     Object.assign(result, {
+      ...(proposalWithdrawal(p) ? { '행정처리_구분': WITHDRAWAL_LABEL, '행정처리_사유': proposalWithdrawal(p)!.reason, '행정처리_기록일시': proposalWithdrawal(p)!.recordedAt, '행정처리_처리자': proposalWithdrawal(p)!.actor } : {}),
       '최초_배정부서(이관전)': initialDepartment(row), '부서이동_이력건수': row.transfers.length, '부서이동_상세이력': history,
       '0차_평가부서': submitted.map(e => e.department_name || '기록 없음').join('\n'),
       '0차_평가자': submitted.map(e => e.evaluator_name || '기록 없음').join('\n'),
-      '0차_제출상태': row.stage0Complete ? '최종제출 완료' : '미완료',
+      '0차_제출상태': proposalWithdrawal(p) ? WITHDRAWAL_LABEL : row.stage0Complete ? '최종제출 완료' : '미완료',
       '0차_제출일시': submitted.map(e => e.submitted_at || '기록 없음').join('\n'),
       '0차_수정일시': submitted.map(e => e.updated_at || '기록 없음').join('\n'),
       '원본제안ID': p.id, '1차제안ID': row.stage1.map(p => p.id).join('\n'),

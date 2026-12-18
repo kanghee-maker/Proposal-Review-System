@@ -1,6 +1,7 @@
 import { wideResultRows } from './wideResultRows';
 import * as XLSX from 'xlsx';
 import { departmentStatistics, finalScores, initialDepartment, judgeStatistics, reportLabels, ResultReport, ResultRow, resultSummary } from './resultReports';
+import { isProposalWithdrawn, proposalWithdrawal, WITHDRAWAL_LABEL } from './proposalWithdrawals';
 
 const missing = '기록 없음';
 function identity(row: ResultRow) {
@@ -38,7 +39,7 @@ export function buildResultWorkbook(report: ResultReport, rows: ResultRow[], con
     { 항목: '회차', 값: report.sessions.find(s => s.id === report.sessionId)?.title },
     { 항목: '조회 조건', 값: conditions }, { 항목: '조회 시각', 값: report.generatedAt },
     ...Object.entries(summary).map(([key, 값]) => ({ 항목: ({
-      proposals: '원본 제안 수', stage0Complete: '0차 완료 제안 수', accepted: '0차 채택', rejected: '0차 불채택',
+      proposals: '원본 제안 수', eligible: '0차 평가대상', withdrawn: '심사 철회', excluded: '중복·심사 철회 등 평가 제외', stage0Complete: '0차 완료 제안 수', accepted: '0차 채택', rejected: '0차 불채택',
       stage1Disqualified: '1차 과락 (평균 50점 이상·50점 미만 위원 3명 이상)', stage1Rejected: '1차 불채택 (평균 50점 미만)',
       linked: '원본 확정 연결', targets: '1차 대상', unlinked: '별도 미연결 자료', complete: '1차 전원 제출',
       partial: '1차 일부 제출', unsubmitted: '1차 미제출', transferred: '이관 승인 이력 있는 제안', moves: '이관 승인 횟수',
@@ -70,7 +71,8 @@ export function buildResultWorkbook(report: ResultReport, rows: ResultRow[], con
     ...identity(r), 자료ID: p.id, 첨부ID: a.id, 파일명: a.name, 크기: a.size, 업로드일: a.uploaded_at,
     링크: `/api/proposals/attachments?id=${encodeURIComponent(a.id)}&download=1`, 저장경로: a.static_url || 'DB 첨부'
   })))));
-  sheet('미완료·연결 확인 목록', rows.filter(r => !r.stage0Complete || r.linkIssue || (report.mode !== 'stage0' && (r.stage1.length ? r.state !== '1차 심사 완료' : r.stage0Result === 'Yes'))).map(r => ({
+  if (rows.some(r => isProposalWithdrawn(r.proposal))) sheet('심사 철회 내역', rows.filter(r => isProposalWithdrawn(r.proposal)).map(r => ({ ...identity(r), 처리구분: WITHDRAWAL_LABEL, 처리사유: proposalWithdrawal(r.proposal)!.reason, 기록일시: proposalWithdrawal(r.proposal)!.recordedAt, 처리자: proposalWithdrawal(r.proposal)!.actor })));
+  sheet('미완료·연결 확인 목록', rows.filter(r => !isProposalWithdrawn(r.proposal) && (!r.stage0Complete || r.linkIssue || (report.mode !== 'stage0' && (r.stage1.length ? r.state !== '1차 심사 완료' : r.stage0Result === 'Yes')))).map(r => ({
     ...identity(r), 상태: r.state, 미제출심사위원: r.missingJudges.join('\n'), 연결문제: r.linkIssue || '없음',
     '0차평가완료': r.stage0Complete, '0차결과': r.stage0Result
   })));

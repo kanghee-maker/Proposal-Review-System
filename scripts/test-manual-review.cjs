@@ -36,6 +36,7 @@ function query(table){
 }
 const mocks={'server-only':{},'@/lib/manualReviewAI':{manualAIReviews:{}},'next/server':{NextResponse},'@/lib/accessSession':{getAccess:()=>access,accessDenied:a=>NextResponse.json({},{status:a?403:401})},'./supabaseClient':{supabase:{from:query}},'./manualReviewCorpus':{manualCorpus:corpus},'@/lib/manualReviewCorpus':{manualCorpus:corpus},'../data/organization_2026.json':{departments:[{name:'경영지원실 회계부',division:'경영부문',office:'경영지원실',department:'회계부'}]},'@/data/organization_2026.json':{departments:[{name:'경영지원실 회계부'}]},'../data/default_evaluation_criteria.json':[], './stage0ReviewLinks':{getStage0ReviewLinks:async()=>null}};
 function load(file){const module={exports:{}};const code=ts.transpileModule(fs.readFileSync(file,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,esModuleInterop:true}}).outputText;vm.runInNewContext(code,{module,exports:module.exports,require:n=>n in mocks?mocks[n]:require(n),Request,Response,URL,Buffer,process,console,structuredClone});return module.exports;}
+const withdrawal=load('lib/proposalWithdrawals.ts');mocks['./proposalWithdrawals']=withdrawal;mocks['@/lib/proposalWithdrawals']=withdrawal;
 const core=load('lib/manualReview.ts');mocks['./manualReview']=core;mocks['@/lib/manualReview']=core;
 mocks['./manualReviewAI']={manualAIReviews:{}};
 mocks['./manualReviewAttachments']={withManualAttachments:p=>p};

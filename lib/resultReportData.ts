@@ -8,6 +8,7 @@ import { getProposalTransfers } from './proposalTransfers';
 import { CommitteeScore, DEFAULT_STAGE1_JUDGES, Evaluation, EvaluationSession, Proposal } from './types';
 import { ReportMode, ResultReport, ResultRow } from './resultReports';
 import { withManualAttachments } from './manualReviewAttachments';
+import { applyProposalWithdrawal, isProposalWithdrawn, WITHDRAWAL_LABEL } from './proposalWithdrawals';
 
 function localData<T>(name: string, fallback: T): T {
   const filename = path.join(process.cwd(), 'data', name);
@@ -49,11 +50,11 @@ export async function reportProposals(): Promise<Proposal[]> {
   const local = new Map(localData<Proposal[]>('proposals_store.json', []).map(p => [p.id, p]));
   return rows.filter(p => !isExcludedProposal(p)).map(row => {
     const saved = local.get(row.id);
-    return withManualAttachments(applyProposalSource({ ...saved, ...row,
+    return applyProposalWithdrawal(withManualAttachments(applyProposalSource({ ...saved, ...row,
       background: row.background ?? saved?.background, content: row.content ?? saved?.content,
       expected_effect: row.expected_effect ?? saved?.expected_effect,
       attachments: index[row.id] ?? row.attachments ?? saved?.attachments ?? []
-    }));
+    })));
   });
 }
 
@@ -88,6 +89,7 @@ export async function loadResultReport(mode: ReportMode, sessionId: string): Pro
     return matches.length === 1 ? matches[0] : undefined;
   };
   const buildRow = (p: Proposal, children: Proposal[], issue = ''): ResultRow => {
+    const withdrawn = isProposalWithdrawn(p);
     const ownEvaluations = stage0Evaluations.filter(e => e.proposal_id === p.id && e.session_id === p.session_id);
     const submitted = ownEvaluations.filter(e => e.is_submitted);
     const results = Array.from(new Set(submitted.map(e => e.answers?.result).filter(Boolean)));
@@ -97,13 +99,13 @@ export async function loadResultReport(mode: ReportMode, sessionId: string): Pro
     const duplicateFinal = finals.some((s, i) => finals.findIndex(t => t.judge_name === s.judge_name) !== i);
     const missingJudges = judges.filter(j => !finals.some(s => s.judge_name === j.name)).map(j => j.name);
     const history = [...(transferMap[p.id]?.transfer_history || p.transfer_history || [])].sort((a, b) => a.at.localeCompare(b.at));
-    const result = results.length > 1 ? '의견 상이' : results[0] || p.stage0_result || '기록 없음';
+    const result = withdrawn ? WITHDRAWAL_LABEL : results.length > 1 ? '의견 상이' : results[0] || p.stage0_result || '기록 없음';
     const linkIssue = [issue, children.length > 1 ? '복수 1차 연결 확인 필요' : '', duplicateFinal ? '중복 최종점수 확인 필요' : '', rowScores.some(s => !judges.some(j => j.name === s.judge_name)) ? '심사위원 명단 확인 필요' : ''].filter(Boolean).join(' / ');
     return { proposal: { ...p, ...transferMap[p.id], transfer_history: history }, stage1: children, evaluations: ownEvaluations,
       scores: rowScores, transfers: history, judges, missingJudges, linkIssue,
       linkMethod: children.length ? children.map(child => links.get(child.session_id)?.sourceProposalIds[child.id] ? '저장된 원본 ID' : sourceFor(child) ? '관리번호+제안자 유일 일치' : '연결 확인 필요').join(', ') : '1차 미연계',
-      stage0Result: result, stage0Complete: submitted.length > 0 && ownEvaluations.every(e => e.is_submitted),
-      state: mode === 'stage0' ? submitted.length > 0 && ownEvaluations.every(e => e.is_submitted) ? '0차 평가 완료' : '0차 평가 미완료' : children.length > 1 || duplicateFinal ? '연결 확인 필요' : !children.length ? result === 'No' ? '0차 불채택' : '1차 미연계' : !missingJudges.length && judges.length ? '1차 심사 완료' : finals.length ? '1차 일부 제출' : '1차 미제출',
+      stage0Result: result, stage0Complete: !withdrawn && submitted.length > 0 && ownEvaluations.every(e => e.is_submitted),
+      state: withdrawn ? WITHDRAWAL_LABEL : mode === 'stage0' ? submitted.length > 0 && ownEvaluations.every(e => e.is_submitted) ? '0차 평가 완료' : '0차 평가 미완료' : children.length > 1 || duplicateFinal ? '연결 확인 필요' : !children.length ? result === 'No' ? '0차 불채택' : '1차 미연계' : !missingJudges.length && judges.length ? '1차 심사 완료' : finals.length ? '1차 일부 제출' : '1차 미제출',
       average: finals.length && !duplicateFinal && children.length === 1 ? finals.reduce((sum, s) => sum + s.total_score, 0) / finals.length : null,
       rank: null
     };

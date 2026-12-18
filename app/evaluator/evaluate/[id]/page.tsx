@@ -9,6 +9,8 @@ import { useRouter, useParams, useSearchParams } from 'next/navigation';
 import { ArrowLeft, CheckCircle2, XCircle, Save, Send, AlertCircle, Building2, User, FileText, Check, Paperclip, Download, Eye } from 'lucide-react';
 import { Proposal, Evaluation, Department } from '@/lib/types';
 import { isAdditionalDuplicateProposal } from '@/lib/reviewAccess';
+import { isProposalWithdrawn } from '@/lib/proposalWithdrawals';
+import WithdrawalNotice from '../../WithdrawalNotice';
 import { ManualReviewNotice, DuplicateReadOnlyPanel } from '../../ManualReviewNotice';
 
 function EvaluateProposalContent() {
@@ -21,7 +23,8 @@ function EvaluateProposalContent() {
 
   const [proposal, setProposal] = useState<Proposal | null>(null);
   const duplicateReadOnly = Boolean(proposal && isAdditionalDuplicateProposal(proposal));
-  const isReadOnly = duplicateReadOnly || adminPreview || Boolean(proposal?.review_read_only);
+  const withdrawalReadOnly = Boolean(proposal && isProposalWithdrawn(proposal));
+  const isReadOnly = withdrawalReadOnly || duplicateReadOnly || adminPreview || Boolean(proposal?.review_read_only);
   const [evaluation, setEvaluation] = useState<Evaluation | null>(null);
   const [departments, setDepartments] = useState<Department[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
@@ -538,7 +541,7 @@ function EvaluateProposalContent() {
         </div>
 
         {/* Right Column: 부서 평가(0차 평가)표 (5 cols) */}
-        {duplicateReadOnly?<DuplicateReadOnlyPanel/>:<div className="min-w-0 break-words xl:col-span-5 bg-white rounded-2xl border-2 border-emerald-500/30 p-4 sm:p-6 shadow-md flex flex-col justify-between space-y-4 sm:space-y-6">
+        {withdrawalReadOnly?<WithdrawalNotice proposal={proposal}/>:duplicateReadOnly?<DuplicateReadOnlyPanel/>:<div className="min-w-0 break-words xl:col-span-5 bg-white rounded-2xl border-2 border-emerald-500/30 p-4 sm:p-6 shadow-md flex flex-col justify-between space-y-4 sm:space-y-6">
           <div>
             <div className="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
               <div>

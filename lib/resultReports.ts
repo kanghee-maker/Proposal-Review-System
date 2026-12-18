@@ -1,5 +1,6 @@
 import { CommitteeJudge, CommitteeScore, Evaluation, EvaluationSession, Proposal, TransferHistoryEntry } from './types';
 import { stage1Decision } from './stage1Decision';
+import { isProposalWithdrawn, isStage0EvaluationExcluded } from './proposalWithdrawals';
 
 export type ReportMode = 'stage0' | 'stage1' | 'combined';
 export interface ResultRow {
@@ -64,12 +65,14 @@ export function filterResultRows(rows: ResultRow[], filters: ReportFilters) {
 export function finalScores(row: ResultRow) { return row.scores.filter(s => !s.is_draft); }
 export function resultSummary(rows: ResultRow[]) {
   const originals = rows.filter(r => !r.unlinkedTarget);
+  const eligible = originals.filter(r => !isStage0EvaluationExcluded(r.proposal));
   const linked = rows.filter(r => r.stage1.length);
   const required = linked.reduce((n, r) => n + r.judges.length, 0);
   const submitted = linked.reduce((n, r) => n + r.judges.filter(j => finalScores(r).some(s => s.judge_name === j.name)).length, 0);
   return {
-    proposals: originals.length, stage0Complete: originals.filter(r => r.stage0Complete).length,
-    accepted: originals.filter(r => r.stage0Result === 'Yes').length, rejected: originals.filter(r => r.stage0Result === 'No').length,
+    proposals: originals.length, eligible: eligible.length, withdrawn: originals.filter(r => isProposalWithdrawn(r.proposal)).length,
+    excluded: originals.length - eligible.length, stage0Complete: eligible.filter(r => r.stage0Complete).length,
+    accepted: eligible.filter(r => r.stage0Result === 'Yes').length, rejected: eligible.filter(r => r.stage0Result === 'No').length,
     stage1Disqualified: linked.filter(r => resultDecision(r) === '과락').length,
     stage1Rejected: linked.filter(r => resultDecision(r) === '불채택').length,
     linked: linked.filter(r => !r.linkIssue).length, targets: linked.length, unlinked: rows.filter(r => r.unlinkedTarget).length, complete: linked.filter(r => r.state === '1차 심사 완료').length,

@@ -1,4 +1,5 @@
 'use client';
+import { proposalWithdrawal } from '@/lib/proposalWithdrawals';
 
 import { useEffect, useMemo, useState } from 'react';
 import { EvaluationSession } from '@/lib/types';
@@ -132,11 +133,11 @@ export default function ResultStatistics() {
       <p className="report-note">조회 조건 {Object.entries(filters).filter(([, value]) => value).map(([key, value]) => `${filterLabel[key]} ${value}`).join(' / ') || '전체'} · 제안 {rows.length}건 / 회차 조회 {all.length}건</p>
       <p className="report-note">결과 취합은 DB 기록의 읽기 전용 집계입니다. 임시저장은 평균에서 제외하며 미제출은 0점으로 계산하지 않습니다.</p>
       <section><h2>평가 진행 현황</h2><div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-        {Object.entries({ '조회 제안': summary.proposals, '0차 완료 제안': summary.stage0Complete, '0차 채택': summary.accepted, '0차 불채택': summary.rejected,
+        {Object.entries({ '조회 제안': summary.proposals, ...(summary.withdrawn ? { '심사 철회': summary.withdrawn, '0차 평가대상': summary.eligible } : {}), '0차 완료 제안': summary.stage0Complete, '0차 채택': summary.accepted, '0차 불채택': summary.rejected,
           '확정 연결 제안': summary.linked, '1차 대상(미연결 포함)': summary.targets, '별도 미연결 자료': summary.unlinked, '1차 전원 제출': summary.complete, '1차 일부 제출': summary.partial, '1차 미제출': summary.unsubmitted,
           '승인 이력 있는 제안': summary.transferred, '이관 승인 횟수': summary.moves, '연결 확인 필요': summary.issues }).map(([label, value]) => <div className="bg-slate-50 rounded p-3" key={label}>{label}<strong className="block text-xl">{value}</strong></div>)}
       </div><p className="report-note">1차 심사위원 제출 {summary.submitted}/{summary.required}건 ({summary.required ? (summary.submitted / summary.required * 100).toFixed(1) : '0'}%) · 제안 수와 평가 건수를 구분합니다.</p>
-      <p className="report-note">0차 제출률 {summary.stage0Complete}/{summary.proposals}건 ({summary.proposals ? (summary.stage0Complete / summary.proposals * 100).toFixed(1) : '0'}%) · 채택률 {summary.accepted}/{summary.proposals}건 ({summary.proposals ? (summary.accepted / summary.proposals * 100).toFixed(1) : '0'}%)</p>
+      <p className="report-note">0차 제출률 {summary.stage0Complete}/{summary.eligible}건 ({summary.eligible ? (summary.stage0Complete / summary.eligible * 100).toFixed(1) : '0'}%) · 채택률 {summary.accepted}/{summary.proposals}건 ({summary.proposals ? (summary.accepted / summary.proposals * 100).toFixed(1) : '0'}%)</p>
       <h3>1차 판정 현황</h3><p>과락: 50점 미만 평가위원 3명 이상. 불채택 건수에는 과락을 포함하지 않습니다. 0차 불채택은 별도 집계합니다.</p>{Array.from(new Set(['채택', '과락', '불채택', ...rows.filter(r => r.stage1.length).map(resultDecision)])).map(decision => <div key={decision}>{decision} · {rows.filter(r => r.stage1.length && resultDecision(r) === decision).length}건</div>)}
       <h3>1차 평균점수 분포</h3>{[0,20,40,60,80].map(low => { const count = rows.filter(r => r.average !== null && r.average >= low && (low === 80 ? r.average <= 100 : r.average < low + 20)).length; return <div key={low}>{low}~{low === 80 ? 100 : low + 19.99}점 · {count}건 <progress value={count} max={Math.max(1, summary.targets)} className="w-40" /></div>; })}
       </section>
@@ -155,7 +156,7 @@ export default function ResultStatistics() {
           현재담당부서: selected.proposal.assigned_department, 추진배경: selected.proposal.background, 제안내용: selected.proposal.content,
           기대효과: selected.proposal.expected_effect, 추가시트: selected.proposal.extra_sheets, 첨부안내: selected.proposal.attachment_note })}
         <h3>부서 이동 이력</h3>{selected.transfers.length ? selected.transfers.map(t => <div key={t.id}>{fields({ 이력ID: t.id, 처리구분: t.action, 일시: t.at, 처리자: t.actor, 이동전부서: t.from_department, 희망부서: t.target_department, 요청사유: t.request_reason, 처리의견: t.comment })}</div>) : <p>기록 없음</p>}
-        <h3>0차 부서의견·문항별 응답</h3>{selected.evaluations.length ? selected.evaluations.map(e => <div key={e.id}>{fields({ 평가부서: e.department_name, 평가자: e.evaluator_name, 수용여부: e.answers.result, 부서의견: e.answers.opinion, 전체문항응답: e.answers, 최종제출: e.is_submitted, 제출시각: e.submitted_at, 수정시각: e.updated_at })}</div>) : <p>{selected.proposal.stage0_opinion || '기록 없음'}</p>}
+        <h3>0차 부서의견·문항별 응답</h3>{selected.evaluations.length ? selected.evaluations.map(e => <div key={e.id}>{fields({ 평가부서: e.department_name, 평가자: e.evaluator_name, 수용여부: e.answers.result, 부서의견: e.answers.opinion, 전체문항응답: e.answers, 최종제출: e.is_submitted, 제출시각: e.submitted_at, 수정시각: e.updated_at })}</div>) : <p>{proposalWithdrawal(selected.proposal)?.reason || selected.proposal.stage0_opinion || '기록 없음'}</p>}
         <h3>1차 심사위원별 평가</h3><div className="table-wrap"><table><thead><tr><th>위원·소속·직위</th><th>창의성</th><th>실현성</th><th>효과성</th><th>전파성</th><th>총점</th><th>의견·제출상태</th></tr></thead><tbody>{selected.scores.filter(s => !filters.judge || s.judge_name === filters.judge).map(s => <tr key={s.id}><td>{s.judge_name}<br />{s.judge_dept}<br />{s.judge_title}</td><td>{s.creativity}</td><td>{s.feasibility}</td><td>{s.effectiveness}</td><td>{s.dissemination}</td><td>{s.total_score}</td><td>{display(s.opinion)}<br />{s.is_draft ? '임시저장' : '최종제출'}<br />{display(s.submitted_at)}</td></tr>)}</tbody></table></div>
         <p>미제출 {selected.missingJudges.join(', ') || '없음'}</p>
         <p>항목별 평균 · 창의성 {scoreAverage(selected, 'creativity')} / 실현성 {scoreAverage(selected, 'feasibility')} / 효과성 {scoreAverage(selected, 'effectiveness')} / 전파성 {scoreAverage(selected, 'dissemination')}</p>

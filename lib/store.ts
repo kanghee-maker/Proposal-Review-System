@@ -4,6 +4,7 @@ import path from 'path';
 import { OrganizationChart, EvaluationSession, Proposal, ProposalAttachment, Evaluation, EvaluationCriteria, Department, CommitteeJudge, CommitteeScore, EvaluationStage, DEFAULT_STAGE1_JUDGES, DEFAULT_CONTEST_JUDGES, CONTEST_OFFICES, DEFAULT_CONTEST_SESSION_ID } from './types';
 import { supabase } from './supabaseClient';
 import { getStage0ReviewLinks, saveStage0ReviewLinks } from './stage0ReviewLinks';
+import { applyProposalWithdrawal, isProposalWithdrawn } from './proposalWithdrawals';
 
 const DATA_DIR = path.join(process.cwd(), 'data');
 
@@ -927,14 +928,14 @@ export async function getProposalsAsync(sessionId?: string): Promise<Proposal[]>
           stage1_avg_score: p.stage1_avg_score ?? local?.stage1_avg_score,
           stage1_review_date: p.stage1_review_date ?? local?.stage1_review_date
         };
-      }).map(applyProposalSource);
+      }).map(applyProposalSource).map(applyProposalWithdrawal);
     }
   } catch (err) {}
 
   return localList.filter(p => !isExcludedProposal(p)).map(p => ({
     ...p,
     attachments: attachmentsIndex[p.id] || p.attachments || []
-  })).map(applyProposalSource);
+  })).map(applyProposalSource).map(applyProposalWithdrawal);
 }
 
 export function getProposals(sessionId?: string): Proposal[] {
@@ -1029,10 +1030,10 @@ export function getProposals(sessionId?: string): Proposal[] {
   });
 
   if (sessionId) {
-    return enriched.filter(p => p.session_id === sessionId && !isExcludedProposal(p)).map(applyProposalSource);
+    return enriched.filter(p => p.session_id === sessionId && !isExcludedProposal(p)).map(applyProposalSource).map(applyProposalWithdrawal);
   }
 
-  return enriched.filter(p => !isExcludedProposal(p)).map(applyProposalSource);
+  return enriched.filter(p => !isExcludedProposal(p)).map(applyProposalSource).map(applyProposalWithdrawal);
 }
 
 export async function updateProposalAsync(updated: Proposal): Promise<void> {
@@ -1211,6 +1212,7 @@ export async function createStage1SessionFromStage0Async(params: {
     sourceProposals=sourceProposals.filter(p=>eligible?.has(p.id));
   }
   const sourceEvaluations = await getEvaluationsAsync(sourceSessionId);
+  sourceProposals = sourceProposals.filter(p => !isProposalWithdrawn(p));
   const evalMap = new Map(sourceEvaluations.filter(e => e.is_submitted).map(e => [e.proposal_id, e]));
 
   // 3) 대상 제안 필터링 (부서 채택 Yes 제안만 또는 선택된 제안)
@@ -1227,6 +1229,8 @@ export async function createStage1SessionFromStage0Async(params: {
       throw new Error('0차 부서평가에서 채택(Yes)된 제안이 없습니다. 부서 평가에서 채택(Yes)된 제안이 있을 때만 1차 심사로 넘길 수 있습니다.');
     }
   }
+
+  if (targetProposals.length === 0) throw new Error('1차로 연계할 평가대상 제안이 없습니다. 심사 철회·중복·평가 제외 여부를 확인해 주세요.');
 
   // 4) 신규 1차 세션 정의
   const newSessionId = `session-stage1-${Date.now()}`;

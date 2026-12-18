@@ -66,6 +66,8 @@ function load(file, extra = {}) {
   }, Request, Response, URL, Buffer, crypto: webcrypto, process, console: { ...console, error() {} } }, { filename: file });
   return module.exports;
 }
+const withdrawal=load('lib/proposalWithdrawals.ts');
+common['./proposalWithdrawals']=withdrawal;common['@/lib/proposalWithdrawals']=withdrawal;
 common['@/lib/reviewLock'] = load('lib/reviewLock.ts');
 const policy = load('lib/reviewAccess.ts');
 common['@/lib/reviewAccess'] = policy;

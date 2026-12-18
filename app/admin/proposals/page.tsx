@@ -2,7 +2,8 @@
 
 import TransferHistory from '@/app/TransferHistory';
 import { isLockedReviewSession, REVIEW_READ_ONLY_MESSAGE } from '@/lib/reviewLock';
-import { canReviewSession, isAdditionalDuplicateProposal, sortReviewSessions } from '@/lib/reviewAccess';
+import { canReviewSession, isAdditionalDuplicateProposal, isStage0EvaluationExcluded, sortReviewSessions } from '@/lib/reviewAccess';
+import { isProposalWithdrawn, proposalWithdrawal } from '@/lib/proposalWithdrawals';
 import React, { useState, useEffect, useRef, Suspense } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
@@ -149,7 +150,7 @@ function AdminProposalsContent() {
   };
 
   const handleSaveProposal = async () => {
-    if (isLockedReviewSession(selectedProposal?.session_id)) return;
+    if ((isLockedReviewSession(selectedProposal?.session_id) || Boolean(selectedProposal && isProposalWithdrawn(selectedProposal)))) return;
     if (!selectedProposal) return;
     setSaving(true);
     try {
@@ -181,7 +182,7 @@ function AdminProposalsContent() {
   };
 
   const handleApproveTransfer = async () => {
-    if (isLockedReviewSession(selectedProposal?.session_id)) return;
+    if ((isLockedReviewSession(selectedProposal?.session_id) || Boolean(selectedProposal && isProposalWithdrawn(selectedProposal)))) return;
     if (!selectedProposal || !selectedProposal.transfer_target_dept) return;
     const targetDept = selectedProposal.transfer_target_dept;
     const found = departments.find(d => d.department === targetDept);
@@ -338,12 +339,13 @@ function AdminProposalsContent() {
   const currentSession = sessions.find(s => s.id === selectedSessionId);
   const reviewOpen = canReviewSession(currentSession);
   const duplicateCount = proposals.filter(isAdditionalDuplicateProposal).length;
-  const pendingReviewCount = proposals.filter(p => !isAdditionalDuplicateProposal(p) && p.status !== '평가완료').length;
+  const withdrawnCount = proposals.filter(isProposalWithdrawn).length;
+  const pendingReviewCount = proposals.filter(p => !isStage0EvaluationExcluded(p) && p.status !== '평가완료').length;
 
   const renderProposalStatus = (p: Proposal, compact = false) => {
     const duplicate = isAdditionalDuplicateProposal(p);
     const complete = p.status === '평가완료';
-    const label = duplicate ? '중복 · 조회 전용' : complete ? '평가완료' : reviewOpen
+    const label = isProposalWithdrawn(p) ? '심사 철회 · 조회 전용' : duplicate ? '중복 · 조회 전용' : complete ? '평가완료' : reviewOpen
       ? `심사중 · ${p.status === '평가작성중' ? '작성중' : '미작성'}` : p.status;
     return <span className={`inline-block rounded-full font-semibold border ${compact ? 'px-2 py-0.5 text-[14px]' : 'px-2.5 py-1 text-[15px]'} ${
       duplicate ? 'bg-slate-100 text-slate-600 border-slate-200' : complete
@@ -358,6 +360,7 @@ function AdminProposalsContent() {
     evaluations.filter(e => e.is_submitted).map(e => [e.proposal_id, e.answers?.result])
   );
   const renderReviewResult = (proposalId: string) => {
+    if (proposals.some(p => p.id === proposalId && isProposalWithdrawn(p))) return <span className="block text-[14px] text-slate-600">제안자 요청 · 평가 제외</span>;
     const result = resultByProposal.get(proposalId);
     if (result === 'Yes') return <span className="block text-[14px] font-semibold text-emerald-700">수용</span>;
     if (result === 'No') return <span className="block text-[14px] font-semibold text-rose-700">불채택</span>;
@@ -371,7 +374,7 @@ function AdminProposalsContent() {
     } else if (statusFilter === '이관처리이력') {
       if (!p.transfer_status && !p.transfer_history?.length) return false;
     } else if (statusFilter === '심사중') {
-      if (!reviewOpen || isAdditionalDuplicateProposal(p) || p.status === '평가완료') return false;
+      if (!reviewOpen || isStage0EvaluationExcluded(p) || p.status === '평가완료') return false;
     } else if (statusFilter === '중복조회') {
       if (!isAdditionalDuplicateProposal(p)) return false;
     } else if (statusFilter !== '전체' && p.status !== statusFilter) {
@@ -472,6 +475,7 @@ function AdminProposalsContent() {
             <span className="text-[14px] text-amber-600 block">{reviewOpen ? '심사중' : '미평가'}</span>
             <strong className="font-bold">{reviewOpen ? pendingReviewCount : proposals.filter(p => p.status === '미평가').length}건</strong>
           </div>
+          {withdrawnCount > 0 && <div className="bg-slate-50 border border-slate-300 text-slate-700 rounded-xl px-2.5 py-2"><span className="text-[14px] block">심사 철회</span><strong className="font-bold">{withdrawnCount}건</strong></div>}
           {duplicateCount > 0 && <div className="bg-slate-50 border border-slate-200 text-slate-600 rounded-xl px-2.5 py-2"><span className="text-[14px] block">중복·조회 전용</span><strong className="font-bold">{duplicateCount}건</strong></div>}
           <div className={`border rounded-xl px-2.5 py-2 ${transferCount > 0 ? 'bg-rose-50 border-rose-300 text-rose-700' : 'bg-slate-50 border-slate-200 text-slate-500'}`}>
             <span className="text-[14px] block">이관요청</span>
@@ -494,6 +498,7 @@ function AdminProposalsContent() {
               <option value="이관처리이력">이관 신청·처리 이력 전체</option>
               {reviewOpen && <option value="심사중">심사중 (미제출 전체)</option>}
               {duplicateCount > 0 && <option value="중복조회">중복·조회 전용</option>}
+              {withdrawnCount > 0 && <option value="심사 철회">심사 철회</option>}
               <option value="미평가">미평가</option>
               <option value="평가작성중">평가작성중</option>
               <option value="평가완료">평가완료</option>
@@ -919,6 +924,7 @@ function AdminProposalsContent() {
                 </div>
               </div>
 
+              {proposalWithdrawal(selectedProposal) && <p role="status" className="rounded-lg border border-slate-300 bg-slate-50 p-3 text-[15px] text-slate-700"><strong>심사 철회 · 조회 전용</strong><br />{proposalWithdrawal(selectedProposal)!.reason}</p>}
               <TransferHistory proposal={selectedProposal} />
               {/* 실행부서 변경 요청 알림 박스 (존재 시) */}
               {selectedProposal.transfer_requested && (
@@ -948,7 +954,7 @@ function AdminProposalsContent() {
                   <button
                     type="button"
                     onClick={handleApproveTransfer}
-                    disabled={saving || isLockedReviewSession(selectedProposal?.session_id)}
+                    disabled={saving || (isLockedReviewSession(selectedProposal?.session_id) || Boolean(selectedProposal && isProposalWithdrawn(selectedProposal)))}
                     className="w-full py-2 bg-amber-600 hover:bg-amber-500 text-white font-bold rounded-lg text-xs shadow-xs transition flex items-center justify-center gap-1.5"
                   >
                     <Check className="w-4 h-4" />
@@ -957,14 +963,14 @@ function AdminProposalsContent() {
                 </div>
               )}
 
-              {selectedProposal.transfer_requested && <button type="button" disabled={saving || isLockedReviewSession(selectedProposal?.session_id)} onClick={()=>handleTransferReview('REJECT')} className="w-full rounded-lg bg-rose-700 text-white font-bold py-2 disabled:opacity-50">반려 처리 (현재 담당 부서 유지)</button>}
+              {selectedProposal.transfer_requested && <button type="button" disabled={saving || (isLockedReviewSession(selectedProposal?.session_id) || Boolean(selectedProposal && isProposalWithdrawn(selectedProposal)))} onClick={()=>handleTransferReview('REJECT')} className="w-full rounded-lg bg-rose-700 text-white font-bold py-2 disabled:opacity-50">반려 처리 (현재 담당 부서 유지)</button>}
               {/* 담당 부서 빠른 변경 */}
               <div>
                 <label className="block font-semibold text-slate-700 mb-1">
                   담당 부서 빠른 선택 (2026 조직도 기준)
                 </label>
                 <select
-                  disabled={isLockedReviewSession(selectedProposal?.session_id)}
+                  disabled={(isLockedReviewSession(selectedProposal?.session_id) || Boolean(selectedProposal && isProposalWithdrawn(selectedProposal)))}
                     value={editDepartment}
                   onChange={handleDeptSelectChange}
                   className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-500 text-xs"
@@ -982,7 +988,7 @@ function AdminProposalsContent() {
                   <label className="block text-[15px] font-semibold text-slate-600 mb-1">본부/부문</label>
                   <input
                     type="text"
-                    disabled={isLockedReviewSession(selectedProposal?.session_id)}
+                    disabled={(isLockedReviewSession(selectedProposal?.session_id) || Boolean(selectedProposal && isProposalWithdrawn(selectedProposal)))}
                     value={editDivision}
                     onChange={(e) => setEditDivision(e.target.value)}
                     className="w-full bg-slate-100 border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-700 text-xs"
@@ -992,7 +998,7 @@ function AdminProposalsContent() {
                   <label className="block text-[15px] font-semibold text-slate-600 mb-1">처/실/단</label>
                   <input
                     type="text"
-                    disabled={isLockedReviewSession(selectedProposal?.session_id)}
+                    disabled={(isLockedReviewSession(selectedProposal?.session_id) || Boolean(selectedProposal && isProposalWithdrawn(selectedProposal)))}
                     value={editOffice}
                     onChange={(e) => setEditOffice(e.target.value)}
                     className="w-full bg-slate-100 border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-700 text-xs"
@@ -1002,7 +1008,7 @@ function AdminProposalsContent() {
                   <label className="block text-[15px] font-semibold text-slate-600 mb-1">담당 부</label>
                   <input
                     type="text"
-                    disabled={isLockedReviewSession(selectedProposal?.session_id)}
+                    disabled={(isLockedReviewSession(selectedProposal?.session_id) || Boolean(selectedProposal && isProposalWithdrawn(selectedProposal)))}
                     value={editDepartment}
                     onChange={(e) => setEditDepartment(e.target.value)}
                     className="w-full bg-slate-100 border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-700 text-xs"
@@ -1015,7 +1021,7 @@ function AdminProposalsContent() {
                   부서 평가(0차 평가) 진행 상태
                 </label>
                 <select
-                  disabled={isLockedReviewSession(selectedProposal?.session_id)}
+                  disabled={(isLockedReviewSession(selectedProposal?.session_id) || Boolean(selectedProposal && isProposalWithdrawn(selectedProposal)))}
                     value={editStatus}
                   onChange={(e) => setEditStatus(e.target.value)}
                   className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-500 text-xs"
@@ -1036,7 +1042,7 @@ function AdminProposalsContent() {
               </button>
               <button
                 onClick={handleSaveProposal}
-                disabled={saving || isLockedReviewSession(selectedProposal?.session_id)}
+                disabled={saving || (isLockedReviewSession(selectedProposal?.session_id) || Boolean(selectedProposal && isProposalWithdrawn(selectedProposal)))}
                 className="px-5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-semibold shadow-sm flex items-center gap-1.5"
               >
                 <Check className="w-4 h-4" />

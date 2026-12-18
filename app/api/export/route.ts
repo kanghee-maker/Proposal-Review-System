@@ -7,6 +7,7 @@ import { getProposalTransfers } from '@/lib/proposalTransfers';
 import { TransferHistoryEntry, DEFAULT_STAGE1_JUDGES, CommitteeJudge, Proposal } from '@/lib/types';
 import * as XLSX from 'xlsx';
 import { appendManualSheetsForSession } from '@/lib/manualReviewExport';
+import { proposalWithdrawal, WITHDRAWAL_LABEL } from '@/lib/proposalWithdrawals';
 
 const ACTION_LABELS: Record<TransferHistoryEntry['action'], string> = {
   REQUEST: '이관 신청',
@@ -282,8 +283,9 @@ export async function GET(req: Request) {
     const evalMap = new Map(evaluations.map(e => [e.proposal_id, e]));
 
     const exportRows = proposals.map(p => {
+      const withdrawal = proposalWithdrawal(p);
       const ev = evalMap.get(p.id);
-      const result = ev?.answers?.result || (ev?.is_submitted ? '미기재' : '미평가');
+      const result = withdrawal ? WITHDRAWAL_LABEL : ev?.answers?.result || (ev?.is_submitted ? '미기재' : '미평가');
       const opinion = ev?.answers?.opinion || '';
       const submittedAt = ev?.submitted_at ? formatKST(ev.submitted_at) : '';
 
@@ -337,6 +339,7 @@ export async function GET(req: Request) {
         '부서평가(0차)_검토결과(Result)': result,
         '부서평가(0차)_검토의견(Opinion)': opinion,
         '부서평가(0차)_제출일시': submittedAt,
+        ...(withdrawal ? { '행정처리_구분': WITHDRAWAL_LABEL, '행정처리_사유': withdrawal.reason, '행정처리_기록일시': withdrawal.recordedAt, '행정처리_처리자': withdrawal.actor } : {}),
         '실행부서_변경요청여부': transferStatusLabel,
         '최초_배정부서(이관전)': initialDepartment,
         '희망_이관부서': p.transfer_target_dept || '',

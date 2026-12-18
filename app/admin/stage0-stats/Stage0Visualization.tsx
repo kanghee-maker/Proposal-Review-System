@@ -28,12 +28,15 @@ import { Proposal, Evaluation, EvaluationSession, Department } from '@/lib/types
 import { StatisticsDonut, StatisticsHeader, StatisticsPrintOptions } from './StatisticsVisuals';
 import StatisticsReportStudio from './StatisticsReportStudio';
 import { stage0ReportModel } from '@/lib/statisticsReportModel';
+import { isProposalWithdrawn, proposalWithdrawal } from '@/lib/proposalWithdrawals';
+import { isAdditionalDuplicateProposal, isStage0EvaluationExcluded } from '@/lib/reviewAccess';
 const printSections = { overview: '핵심 지표', decision: '판정 비율', offices: '처·실·단별 현황', assigned: '실행부서별 통계', proposers: '제안부서별 통계', category: '분야별 통계', rank: '직급별 통계', table: '부서 종합 일람표', details: '제안별 결과·검토의견' };
 
 interface AssignedDeptStat {
   dept: string;
   office: string;
   assigned: number;
+  excluded: number;
   submitted: number;
   yes: number;
   no: number;
@@ -204,7 +207,9 @@ function Stage0StatsContent({ sessionId, embedded, designatedOnly }: { sessionId
   }, [departments, proposals]);
 
   // 각 제안의 최종 0차 결과 판별 헬퍼
-  const getProposalResult = (p: Proposal): 'Yes' | 'No' | 'PENDING' => {
+  const getProposalResult = (p: Proposal): 'Yes' | 'No' | 'PENDING' | 'WITHDRAWN' | 'EXCLUDED' => {
+    if (isProposalWithdrawn(p)) return 'WITHDRAWN';
+    if (isAdditionalDuplicateProposal(p)) return 'EXCLUDED';
     const ev = evalMap.get(p.id);
     if (ev && ev.is_submitted) {
       if (ev.answers?.result === 'Yes') return 'Yes';
@@ -223,6 +228,9 @@ function Stage0StatsContent({ sessionId, embedded, designatedOnly }: { sessionId
   // 종합 핵심 지표 계산
   const summary = useMemo(() => {
     const total = proposals.length;
+    const excluded = proposals.filter(isStage0EvaluationExcluded).length;
+    const withdrawn = proposals.filter(isProposalWithdrawn).length;
+    const eligible = total - excluded;
     let submitted = 0;
     let yes = 0;
     let no = 0;
@@ -248,13 +256,16 @@ function Stage0StatsContent({ sessionId, embedded, designatedOnly }: { sessionId
       }
     });
 
-    const pending = Math.max(0, total - submitted);
-    const submissionRate = total > 0 ? Number(((submitted / total) * 100).toFixed(1)) : 0;
+    const pending = Math.max(0, eligible - submitted);
+    const submissionRate = eligible > 0 ? Number(((submitted / eligible) * 100).toFixed(1)) : 0;
     const adoptionRate = submitted > 0 ? Number(((yes / submitted) * 100).toFixed(1)) : 0;
     const rejectionRate = submitted > 0 ? Number(((no / submitted) * 100).toFixed(1)) : 0;
 
     return {
       total,
+      eligible,
+      excluded,
+      withdrawn,
       submitted,
       pending,
       yes,
@@ -278,6 +289,7 @@ function Stage0StatsContent({ sessionId, embedded, designatedOnly }: { sessionId
           dept: d.department,
           office: d.office,
           assigned: 0,
+          excluded: 0,
           submitted: 0,
           yes: 0,
           no: 0,
@@ -297,6 +309,7 @@ function Stage0StatsContent({ sessionId, embedded, designatedOnly }: { sessionId
           dept,
           office,
           assigned: 0,
+          excluded: 0,
           submitted: 0,
           yes: 0,
           no: 0,
@@ -308,6 +321,7 @@ function Stage0StatsContent({ sessionId, embedded, designatedOnly }: { sessionId
       }
       const stat = map.get(dept)!;
       stat.assigned++;
+      if (isStage0EvaluationExcluded(p)) stat.excluded++;
 
       const res = getProposalResult(p);
       if (res === 'Yes') {
@@ -318,7 +332,7 @@ function Stage0StatsContent({ sessionId, embedded, designatedOnly }: { sessionId
         stat.no++;
       } else if (p.status === '평가완료') {
         stat.submitted++;
-      } else {
+      } else if (!isStage0EvaluationExcluded(p)) {
         stat.pending++;
       }
 
@@ -331,7 +345,7 @@ function Stage0StatsContent({ sessionId, embedded, designatedOnly }: { sessionId
       .filter(s => s.assigned > 0)
       .map(s => ({
         ...s,
-        submissionRate: s.assigned > 0 ? Number(((s.submitted / s.assigned) * 100).toFixed(1)) : 0,
+        submissionRate: s.assigned - s.excluded > 0 ? Number(((s.submitted / (s.assigned - s.excluded)) * 100).toFixed(1)) : 0,
         adoptionRate: s.submitted > 0 ? Number(((s.yes / s.submitted) * 100).toFixed(1)) : 0
       }));
 
@@ -604,7 +618,7 @@ function Stage0StatsContent({ sessionId, embedded, designatedOnly }: { sessionId
                     />
                   </div>
                   <p className="text-[12px] text-slate-500 mt-1">
-                    {summary.total}건 중 <strong className="text-emerald-700">{summary.submitted}건</strong> 평가 완료
+                    평가대상 {summary.eligible}건 중 <strong className="text-emerald-700">{summary.submitted}건</strong> 평가 완료{summary.excluded > 0 && <> · 제외 {summary.excluded}건{summary.withdrawn > 0 && <> (심사 철회 {summary.withdrawn}건)</>}</>}
                   </p>
                 </div>
               </div>
@@ -901,12 +915,12 @@ function Stage0StatsContent({ sessionId, embedded, designatedOnly }: { sessionId
                               </span>
                             ) : (
                               <span className="inline-flex px-2.5 py-1 rounded-full bg-slate-100 text-slate-500 font-semibold">
-                                미평가
+                                {res === 'WITHDRAWN' ? '심사 철회' : res === 'EXCLUDED' ? '평가 제외' : '미평가'}
                               </span>
                             )}
                           </td>
                           <td className="py-3 px-4 text-slate-700 whitespace-pre-wrap leading-relaxed">
-                            {opinion}
+                            {proposalWithdrawal(p) ? `행정처리 사유: ${proposalWithdrawal(p)!.reason}` : opinion}
                           </td>
                         </tr>
                       );

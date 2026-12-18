@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "withdrawals": [
+    {
+      "id": "withdrawal-20261218-board-2026-174",
+      "sessionId": "session-manual-additional-20261211-28aae8865f37",
+      "proposalId": "session-manual-additional-20261211-28aae8865f37-board-2026-174",
+      "boardNo": "174",
+      "reason": "제안자의 요청에 따라 심사를 철회하고, 금회 평가대상에서 제외함.",
+      "recordedAt": "2026-12-18T01:10:27.533Z",
+      "actor": "관리자 요청(제안자 심사 철회 의사 전달)"
+    }
+  ]
+}

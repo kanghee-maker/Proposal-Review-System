@@ -5,6 +5,7 @@ import { attachStage0Reviews, getProposalsAsync, getSessionsAsync, updateProposa
 import { accessDenied, getAccess } from '@/lib/accessSession';
 import { attachContestPresentations } from '@/lib/contestPresentations';
 import { canReviewProposal, canReviewSession, isAssignedDepartment } from '@/lib/reviewAccess';
+import { isProposalWithdrawn, WITHDRAWAL_READ_ONLY_MESSAGE } from '@/lib/proposalWithdrawals';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -104,6 +105,7 @@ export async function PUT(req: Request) {
     }
     const existing = (await getProposalsAsync()).find(p => p.id === body.id);
     if (!existing) return NextResponse.json({ success: false, error: '제안을 찾을 수 없습니다.' }, { status: 404 });
+    if (isProposalWithdrawn(existing)) return NextResponse.json({ success: false, error: WITHDRAWAL_READ_ONLY_MESSAGE }, { status: 409 });
     if (isLockedReviewSession(existing.session_id)) return NextResponse.json({ success: false, error: REVIEW_READ_ONLY_MESSAGE }, { status: 409 });
     if (existing.session_id.startsWith('session-manual-additional-') && !(await (await import('@/lib/manualReviewStore')).getManualReleasedIds(existing.session_id))?.has(existing.id)) {
       return NextResponse.json({success:false,error:'관리자 검수 및 0차 전달 확인 전 제안은 변경할 수 없습니다.'},{status:409});

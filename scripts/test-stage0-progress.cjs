@@ -2,7 +2,8 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),ts=require('typescript');
 const {NextResponse}=require('next/server');
 function load(file,mocks={}){const module={exports:{}};vm.runInNewContext(ts.transpileModule(fs.readFileSync(file,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,esModuleInterop:true}}).outputText,{module,exports:module.exports,require:name=>name in mocks?mocks[name]:require(name),URL,Date,Map,Set});return module.exports;}
-const helpers=load('lib/stage0Progress.ts'),{buildStage0Progress,progressNoticeKey,PROGRESS_OFFICE_ORDER}=helpers;
+const withdrawal=load('lib/proposalWithdrawals.ts');
+const helpers=load('lib/stage0Progress.ts',{'./proposalWithdrawals':withdrawal}),{buildStage0Progress,progressNoticeKey,PROGRESS_OFFICE_ORDER}=helpers;
 const departments=JSON.parse(fs.readFileSync('data/organization_2026.json','utf8')).departments;
 const sid='session-manual-additional-test';
 const session={id:sid,title:'추가 접수 테스트',stage:'STAGE_0'};

@@ -166,6 +166,7 @@ export interface ProposalExtraSheet {
 }
 
 export interface Proposal {
+  withdrawal?: { id: string; sessionId: string; proposalId: string; boardNo: string; reason: string; recordedAt: string; actor: string }; // 별도 행정 처리 기록. 평가 원본은 보존.
   manual_review?: {
     classification: string; outcome: 'PASS' | 'EXCLUDE' | 'HOLD' | 'INELIGIBLE'; common: string; difference: string; reason: string;
     actor: string; reviewed_at: string; references: {id:string;year:string;number:string;title:string;source:string;sourceWarning:string}[];
@@ -204,7 +205,7 @@ export interface Proposal {
   review_result?: string;
   comparison_target?: string;
   review_basis?: string;
-  status: '미평가' | '평가작성중' | '평가완료';
+  status: '미평가' | '평가작성중' | '평가완료' | '심사 철회';
   attachments?: ProposalAttachment[];
   transfer_requested?: boolean;
   transfer_target_dept?: string;

@@ -1,4 +1,6 @@
 'use client';
+import { isStage0EvaluationExcluded } from '@/lib/reviewAccess';
+import { isProposalWithdrawn, proposalWithdrawal } from '@/lib/proposalWithdrawals';
 
 import React, { useState, useEffect, Suspense } from 'react';
 import Link from 'next/link';
@@ -117,8 +119,10 @@ function AdminReportsContent() {
   const currentSession = sessions.find(s => s.id === selectedSessionId);
 
   const totalCount = proposals.length;
+  const eligibleCount = proposals.filter(p => !isStage0EvaluationExcluded(p)).length;
+  const withdrawnCount = proposals.filter(isProposalWithdrawn).length;
   const completedCount = proposals.filter(p => p.status === '평가완료').length;
-  const rate = totalCount > 0 ? Math.round((completedCount / totalCount) * 100) : 0;
+  const rate = eligibleCount > 0 ? Math.round((completedCount / eligibleCount) * 100) : 0;
 
   // Yes / No 통계
   const evalMap = new Map(evaluations.map(e => [e.proposal_id, e]));
@@ -126,6 +130,7 @@ function AdminReportsContent() {
   let noCount = 0;
 
   proposals.forEach(proposal => {
+    if (isStage0EvaluationExcluded(proposal)) return;
     const ev = evalMap.get(proposal.id);
     if (ev?.is_submitted) {
       if (ev.answers?.result === 'Yes') yesCount++;
@@ -179,6 +184,7 @@ function AdminReportsContent() {
 
   return (
     <div className="stage0-report space-y-4 sm:space-y-6">
+      {withdrawnCount > 0 && <p role="status" className="text-[15px] text-slate-700">심사 철회 {withdrawnCount}건 · 제안자 요청에 따라 평가대상과 미완료 집계에서 제외</p>}
       {/* 1. 제안평가 회차 선행 선택 바 */}
       <div className="print:hidden bg-white rounded-2xl border border-sky-200 p-4 sm:p-5 shadow-sm bg-gradient-to-r from-sky-50/70 via-white to-blue-50/40 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex items-center gap-3.5">
@@ -291,7 +297,7 @@ function AdminReportsContent() {
           <span className="text-xs text-emerald-600 font-medium block mb-1">부서 평가(0차 평가) 완료율</span>
           <div className="flex items-baseline gap-2">
             <strong className="text-2xl sm:text-3xl font-bold text-emerald-600">{rate}%</strong>
-            <span className="text-xs text-slate-500">({completedCount}/{totalCount})</span>
+            <span className="text-xs text-slate-500">({completedCount}/{eligibleCount})</span>
           </div>
           <div className="w-full bg-slate-100 h-1.5 rounded-full mt-2.5 overflow-hidden">
             <div className="bg-emerald-500 h-full rounded-full transition-all" style={{ width: `${rate}%` }} />
@@ -366,8 +372,8 @@ function AdminReportsContent() {
                 <tbody className="divide-y divide-slate-100">
                   {proposals.map((p) => {
                     const ev = evalMap.get(p.id);
-                    const result = ev?.answers?.result;
-                    const opinion = ev?.answers?.opinion;
+                    const result = isProposalWithdrawn(p) ? undefined : ev?.answers?.result;
+                    const opinion = proposalWithdrawal(p)?.reason || ev?.answers?.opinion;
                     const history = p.transfer_history || [];
                     const firstFromDept = history.find(h => h.from_department && h.from_department !== '기록 없음')?.from_department;
 
@@ -444,8 +450,8 @@ function AdminReportsContent() {
             <div className="md:hidden print:hidden divide-y divide-slate-100">
               {proposals.map((p) => {
                 const ev = evalMap.get(p.id);
-                const result = ev?.answers?.result;
-                const opinion = ev?.answers?.opinion;
+                const result = isProposalWithdrawn(p) ? undefined : ev?.answers?.result;
+                const opinion = proposalWithdrawal(p)?.reason || ev?.answers?.opinion;
                 const history = p.transfer_history || [];
                 const firstFromDept = history.find(h => h.from_department && h.from_department !== '기록 없음')?.from_department;
 

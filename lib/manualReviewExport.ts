@@ -1,10 +1,11 @@
 import * as XLSX from 'xlsx';
 import { manualCorpus } from './manualReviewCorpus';
-import { getManualEvents, manualProposalId } from './manualReviewStore';
+import { getManualEvents, manualProposalId, manualSessionId } from './manualReviewStore';
 import { CLASSIFICATIONS, OUTCOMES, ReviewEvent, ReviewRecord, stateFor, isManualSession, isAdditionalReviewTarget } from './manualReview';
 import { manualAIReviews } from './manualReviewAI';
 import { getStage0ReviewLinks } from './stage0ReviewLinks';
 import type { EvaluationSession, Proposal } from './types';
+import { proposalWithdrawal, WITHDRAWAL_LABEL } from './proposalWithdrawals';
 const kst=(s:string)=>new Date(s).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'});
 function source(r:ReviewRecord) {return `${r.sourceFile} / ${r.sourceSheet} / ${r.sourceRow}행 / 파일SHA256:${r.sourceHash}${r.bodySource?' / 본문출처:'+r.bodySource:''}${r.bodyHash?' / 본문SHA256:'+r.bodyHash:''}`;}
 export function appendReviewSheets(wb:XLSX.WorkBook,events:ReviewEvent[],targets=manualCorpus.records.filter(isAdditionalReviewTarget)) {
@@ -13,7 +14,8 @@ export function appendReviewSheets(wb:XLSX.WorkBook,events:ReviewEvent[],targets
     '중복분류':d?CLASSIFICATIONS[d.classification]:'','공통점':d?.common||'','차별점':d?.difference||'','검수근거':d?.reason||'',
     '연결한 비교제안':d?.referenceIds.map(id=>{const a=manualCorpus.records.find(x=>x.id===id)!;return `${a.year}/${a.number} ${a.title}`;}).join('\n')||'',
     '검수자(관리자입력)':d?.actor||'','검수일시(KST)':s.reviewed?kst(s.reviewed.at):'','0차전달':s.forwarded?(d?.outcome==='EXCLUDE'?'중복제안 조회용 공개':'평가 대상 전달 완료'):s.frozen?'전달 확인 필요':'미전달',
-    '평가대상구분':d?.outcome==='EXCLUDE'?'중복제안 · 평가 제외':d?.outcome==='INELIGIBLE'||r.number==='206'?'판정불가 · 평가 제외':d?.outcome==='HOLD'?'부서 검토 대상(보류 의견 포함)':d?.outcome==='PASS'?'평가 대상':'미확정',
+    '평가대상구분':proposalWithdrawal({id:manualProposalId(r.id),session_id:manualSessionId})?'심사 철회 · 평가 제외':d?.outcome==='EXCLUDE'?'중복제안 · 평가 제외':d?.outcome==='INELIGIBLE'||r.number==='206'?'판정불가 · 평가 제외':d?.outcome==='HOLD'?'부서 검토 대상(보류 의견 포함)':d?.outcome==='PASS'?'평가 대상':'미확정',
+    ...(proposalWithdrawal({id:manualProposalId(r.id),session_id:manualSessionId}) ? { '행정처리_구분':WITHDRAWAL_LABEL,'행정처리_사유':proposalWithdrawal({id:manualProposalId(r.id),session_id:manualSessionId})!.reason,'행정처리_기록일시':proposalWithdrawal({id:manualProposalId(r.id),session_id:manualSessionId})!.recordedAt } : {}),
     '실행부서':d?.assignedDepartment||r.assignedDepartment||'','출처':source(r),'검수기준버전':s.reviewed?.ruleVersion||'','비교자료버전':manualCorpus.version,
     'AI사전검수(담당자확정전)':manualAIReviews[r.id]?CLASSIFICATIONS[manualAIReviews[r.id].classification]+' / '+OUTCOMES[manualAIReviews[r.id].outcome]+' 의견':'',
     'AI비교제안':manualAIReviews[r.id]?.referenceIds.map(id=>{const ref=manualCorpus.records.find(x=>x.id===id);return ref?`${ref.year}년 / ${ref.number} / ${ref.title}`:id;}).join('\n')||'',
