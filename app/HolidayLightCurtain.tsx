@@ -2,6 +2,8 @@ import type { CSSProperties } from 'react';
 import styles from './HolidayLightCurtain.module.css';
 
 const lengths = [28, 15, 34, 22, 31, 18, 36, 24];
+const twinklingBulbs = [3, 10, 17, 24, 32, 40];
+const twinklingStars = [1, 7, 12];
 function PineCorner({ mirrored = false }: { mirrored?: boolean }) {
   return <svg className={`${styles.pine} ${mirrored ? styles.pineRight : styles.pineLeft}`} viewBox="0 0 220 40" fill="none" focusable="false">
     <path d="M-4 4C44 9 108 10 218 2" stroke="#977744" strokeWidth="2" />
@@ -24,11 +26,11 @@ export default function HolidayLightCurtain() {
     <div className={styles.canopy}>
       <svg className={styles.wire} viewBox="0 0 1440 18" preserveAspectRatio="none" fill="none" focusable="false"><path d="M0 2Q180 16 360 2T720 2T1080 2T1440 2" stroke="#c4a262" strokeWidth="1.1" /></svg>
       <PineCorner /><PineCorner mirrored />
-      {Array.from({ length: 44 }, (_, i) => <span key={i} className={styles.drop} style={{ left: `${(i + .5) / 44 * 100}%`, '--drop-length': `${lengths[i % lengths.length]}px`, '--delay': `${-(i * .43 % 4)}s`, '--duration': `${2.1 + i % 5 * .34}s` } as CSSProperties}>
+      {Array.from({ length: 44 }, (_, i) => <span key={i} className={styles.drop} style={{ left: `${(i + .5) / 44 * 100}%`, '--drop-length': `${lengths[i % lengths.length]}px`, '--delay': `${-twinklingBulbs.indexOf(i) * 14 / twinklingBulbs.length}s` } as CSSProperties}>
         <span className={styles.socket} />
-        <span className={styles.bulb}><span className={styles.glint} /></span>
+        <span className={`${styles.bulb} ${twinklingBulbs.includes(i) ? styles.bulbTwinkle : ''}`}><span className={styles.glint} /></span>
       </span>)}
-      {Array.from({ length: 15 }, (_, i) => <span key={i} className={styles.star} style={{ left: `${3 + i * 6.7}%`, top: `${13 + i % 3 * 7}px`, '--delay': `${-i * .49}s` } as CSSProperties}>✦</span>)}
+      {Array.from({ length: 15 }, (_, i) => <span key={i} className={`${styles.star} ${twinklingStars.includes(i) ? styles.starTwinkle : ''}`} style={{ left: `${3 + i * 6.7}%`, top: `${13 + i % 3 * 7}px`, '--delay': `${-twinklingStars.indexOf(i) * 6 - 2}s` } as CSSProperties}>✦</span>)}
     </div>
   </div>;
 }
