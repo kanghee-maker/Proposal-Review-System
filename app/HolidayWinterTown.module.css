@@ -1,0 +1,13 @@
+.town {
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+  background: linear-gradient(#fff, #f2f7fb);
+  pointer-events: none;
+  user-select: none;
+}
+.panorama { display: block; flex-shrink: 0; width: 100%; height: auto; }
+@media (max-width: 899px) { .panorama { min-width: 900px; } }
+@media print { .town { display: none; } }

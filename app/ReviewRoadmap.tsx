@@ -1,4 +1,5 @@
 import { ArrowRight } from 'lucide-react';
+import { CardSnowCap } from './HolidaySnowfall';
 
 const steps = [
   { title: '담당자 평가', note: '중복제안 검토', description: '2021~2026년 제안과\n중복 여부 확인', card: 'border-blue-200 bg-blue-50/60', badge: 'bg-blue-100 text-blue-700', accent: 'bg-blue-500' },
@@ -15,6 +16,7 @@ export default function ReviewRoadmap() {
         {steps.map((step, index) => (
           <li key={step.title} className={`relative flex flex-col items-center rounded-xl border px-3 py-3 text-center ${step.card}`}>
             <span aria-hidden="true" className={`absolute inset-x-4 top-0 h-0.5 rounded-full ${step.accent}`} />
+            <CardSnowCap variant={index} />
             <div className="mb-2 flex min-h-6 items-center justify-center gap-2">
               <span aria-hidden="true" className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-xs font-bold ${step.badge}`}>{index + 1}</span>
               <h4 aria-label={step.note ? `${step.title}(${step.note})` : undefined} className="text-base font-bold text-slate-900">{step.title}</h4>

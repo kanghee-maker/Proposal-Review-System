@@ -5,6 +5,5 @@ export default function Stage1HolidayBadge() {
     <span aria-hidden="true" className={styles.icon}>🎅</span>
     <span className={styles.label}>심사 진행 중</span>
     <span aria-hidden="true" className={styles.icon}>🎄</span>
-    <span className={styles.newYear}>따뜻한 연말</span>
   </span>;
 }

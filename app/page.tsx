@@ -10,6 +10,8 @@ import ReviewRoadmap from './ReviewRoadmap';
 import Stage2LoginForm from './Stage2LoginForm';
 import Stage1HolidayBadge from './Stage1HolidayBadge';
 import HolidayLightCurtain from './HolidayLightCurtain';
+import HolidaySnowfall, { HolidaySnowBank } from './HolidaySnowfall';
+import HolidayWinterTown from './HolidayWinterTown';
 
 export default function Home() {
   const router = useRouter();
@@ -296,6 +298,7 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-white text-slate-800 flex flex-col justify-between">
+      <HolidaySnowfall />
       {/* 1. GCUC Top Utility Bar (#383a41) */}
       <div className="bg-[#383a41] text-xs text-slate-300 py-1.5 px-6 border-b border-[#25262b]">
         <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
@@ -423,6 +426,7 @@ export default function Home() {
 
       {/* 4. GCUC Official Style Footer */}
       <footer className="w-full mt-auto">
+        <HolidayWinterTown />
         {/* Footer Bottom Address (#25262b) */}
         <div className="bg-[#25262b] text-[#afafaf] py-5 px-6 text-xs leading-relaxed">
           <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
@@ -444,6 +448,7 @@ export default function Home() {
             </div>
           </div>
         </div>
+        <HolidaySnowBank />
       </footer>
 
       {/* --- 모달 1: 관리자 비밀번호 입력 (Clean White Modal) --- */}
