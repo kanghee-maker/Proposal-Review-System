@@ -322,23 +322,11 @@ function Stage1EvaluateProposalContent() {
             </div>
           </div>
 
-          {/* 제안자 & 소속 정보 메타 카드 */}
-          <div className="bg-slate-50 rounded-xl p-4 border border-slate-100 grid sm:grid-cols-2 gap-3 text-xs">
-            <div>
-              <span className="text-slate-400 block mb-0.5">제안자 소속 부서</span>
-              <strong className="text-slate-800 font-medium">
-                {proposal.proposer_division} &gt; {proposal.proposer_office} {proposal.proposer_department}
-              </strong>
-            </div>
+          {/* 접수 정보: 소속·실행 부서는 심사 화면에서 표시하지 않음 */}
+          <div className="bg-slate-50 rounded-xl p-4 border border-slate-100 text-xs">
             <div>
               <span className="text-slate-400 block mb-0.5">접수 일시</span>
               <span className="text-slate-700 font-mono">{proposal.submitted_at || '-'}</span>
-            </div>
-            <div>
-              <span className="text-slate-400 block mb-0.5">실행(소관) 부서</span>
-              <span className="text-amber-700 font-bold">
-                {proposal.assigned_office} {proposal.assigned_department}
-              </span>
             </div>
           </div>
 
