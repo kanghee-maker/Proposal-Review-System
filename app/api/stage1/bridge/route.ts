@@ -18,13 +18,17 @@ export async function POST(req: Request) {
       description: body.description,
       filterOnlyYes: body.filterOnlyYes ?? true,
       selectedProposalIds: body.selectedProposalIds,
-      judges: body.judges
+      judges: body.judges,
+      dryRun: body.dryRun === true
     });
 
     return NextResponse.json({
       success: true,
       session: result.session,
-      proposalsCount: result.proposalsCount
+      proposalsCount: result.proposalsCount,
+      alreadyExists: result.alreadyExists,
+      dryRun: result.dryRun,
+      summary: result.summary
     });
   } catch (err: any) {
     console.error('Error creating Stage 1 session:', err);

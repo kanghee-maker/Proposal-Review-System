@@ -10,6 +10,10 @@ import { Proposal, EvaluationSession, CommitteeScore, DEFAULT_STAGE1_JUDGES } fr
 import { removeLocalScore } from '@/lib/stage1LocalScores';
 import AdoptionCriteria from './AdoptionCriteria';
 import { canReviewSession, sortReviewSessions } from '@/lib/reviewAccess';
+import { isLockedReviewSession } from '@/lib/reviewLock';
+import { stage1ProgressNoticeKey } from '@/lib/stage1Progress';
+import Stage1ProgressDialog from '../Stage1ProgressDialog';
+import { sortStage1ProposalQueue } from '@/lib/stage1Queue';
 
 function Stage1EvaluatorDashboardContent() {
   const recording = useRecordingMode();
@@ -22,6 +26,24 @@ function Stage1EvaluatorDashboardContent() {
   const [myScoresMap, setMyScoresMap] = useState<Map<string, CommitteeScore>>(new Map());
   const [loading, setLoading] = useState<boolean>(true);
   const [loadError, setLoadError] = useState('');
+  const [progressOpen, setProgressOpen] = useState(false);
+  const [readOnlyAcknowledged, setReadOnlyAcknowledged] = useState(0);
+  useEffect(() => {
+    const acknowledged = () => setReadOnlyAcknowledged(value => value + 1);
+    window.addEventListener('gcuc_review_read_only_acknowledged', acknowledged);
+    return () => window.removeEventListener('gcuc_review_read_only_acknowledged', acknowledged);
+  }, []);
+  useEffect(() => {
+    if (recording || !judgeName || !selectedSessionId || !sessions.some(s => s.id === selectedSessionId)) return;
+    try {
+      if (sessions.every(s => isLockedReviewSession(s.id)) && sessionStorage.getItem('gcuc_review_read_only_ack') !== '1') return;
+      const login = sessionStorage.getItem('gcuc_stage1_progress_login') || 'existing-login';
+      const key = stage1ProgressNoticeKey(login, selectedSessionId, judgeName);
+      if (sessionStorage.getItem(key)) return;
+      sessionStorage.setItem(key, '1');
+      setProgressOpen(true);
+    } catch { /* The manual progress button remains available. */ }
+  }, [recording, judgeName, selectedSessionId, sessions, readOnlyAcknowledged]);
 
   // 1. 1차 심사 회차(STAGE_1) 목록 로드
   useEffect(() => {
@@ -32,7 +54,7 @@ function Stage1EvaluatorDashboardContent() {
       })
       .then((sessionList: EvaluationSession[]) => {
         const stage1Sessions = Array.isArray(sessionList)
-          ? sortReviewSessions(sessionList.filter(s => s.stage === 'STAGE_1'))
+          ? sortReviewSessions(sessionList.filter(s => s.stage === 'STAGE_1' && s.status !== 'DRAFT'))
           : [];
         setSessions(stage1Sessions);
 
@@ -126,6 +148,12 @@ function Stage1EvaluatorDashboardContent() {
     return Boolean(sc && sc.is_draft);
   }).length;
   const pendingCount = proposals.length - completedCount;
+  const orderedProposals = sortStage1ProposalQueue(proposals, myScoresMap);
+  useEffect(() => {
+    if (!loading && !loadError && searchParams.get('focus') === 'pending') {
+      document.getElementById('stage1-proposals')?.scrollIntoView({ block: 'start' });
+    }
+  }, [loading, loadError, searchParams]);
 
   const [unsubmittingId, setUnsubmittingId] = useState<string>('');
   const [resettingId, setResettingId] = useState<string>('');
@@ -206,6 +234,7 @@ function Stage1EvaluatorDashboardContent() {
 
   return (
     <div className="space-y-6">
+      <Stage1ProgressDialog open={progressOpen} onClose={() => setProgressOpen(false)} sessionId={selectedSessionId} />
       {/* Banner (Orange/Amber Theme) */}
       <div className="bg-amber-50/80 rounded-2xl border-2 border-amber-200 border-l-[6px] border-l-amber-600 p-5 sm:p-6 shadow-sm flex flex-col xl:flex-row xl:items-center justify-between gap-5">
         <div className="min-w-0 flex-1">
@@ -222,6 +251,7 @@ function Stage1EvaluatorDashboardContent() {
         </div>
 
         <div className="flex min-w-0 max-w-full flex-col items-start gap-3 text-xs">
+          {!recording && <button type="button" disabled={!selectedSessionId} onClick={() => setProgressOpen(true)} className="inline-flex items-center gap-1.5 rounded-xl border border-amber-300 bg-white px-3 py-2 text-[15px] font-bold text-amber-900 hover:bg-amber-100 disabled:opacity-50"><Building2 className="h-4 w-4" />전체 진행현황</button>}
           {sessions.length > 1 && (
             <div className="flex items-center gap-1.5 bg-white border border-amber-300 rounded-xl px-3 py-1.5">
               <Layers className="w-3.5 h-3.5 text-amber-600" />
@@ -266,8 +296,9 @@ function Stage1EvaluatorDashboardContent() {
       <AdoptionCriteria />
 
       {/* Proposals List */}
-      <div className="flex items-center gap-3 px-1" aria-hidden="true">
-        <span className="text-sm font-semibold text-slate-700">1차 제안심사 대상 목록</span>
+      <div id="stage1-proposals" className="flex flex-wrap items-center gap-3 px-1 scroll-mt-24">
+        <span className="text-base font-bold text-slate-800">미제출 제안 {pendingCount}건</span>
+        <span className="text-sm text-slate-600">제출 완료 건은 아래로 이동 · 각 목록은 심사번호 순</span>
         <div className="h-px flex-1 bg-slate-200" />
       </div>
 
@@ -291,14 +322,17 @@ function Stage1EvaluatorDashboardContent() {
             해당 1차 심사 회차에 등록된 제안이 없습니다.
           </div>
         ) : (
-          proposals.map((p) => {
+          orderedProposals.map((p, index) => {
             const myScore = myScoresMap.get(p.id);
             const isCompleted = Boolean(myScore && !myScore.is_draft);
             const isDraft = Boolean(myScore && myScore.is_draft);
 
             return (
+              <React.Fragment key={p.id}>
+              {isCompleted && (index === 0 || !myScoresMap.get(orderedProposals[index - 1].id) || myScoresMap.get(orderedProposals[index - 1].id)?.is_draft) && (
+                <h3 className="border-t border-slate-200 pt-6 pb-1 text-base font-bold text-slate-700">제출 완료 {completedCount}건</h3>
+              )}
               <div
-                key={p.id}
                 className="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:border-amber-400 hover:shadow-md transition flex flex-col md:flex-row md:items-center justify-between gap-4"
               >
                 <div className="space-y-2 min-w-0 flex-1">
@@ -405,6 +439,7 @@ function Stage1EvaluatorDashboardContent() {
                   </Link>
                 </div>
               </div>
+              </React.Fragment>
             );
           })
         )}

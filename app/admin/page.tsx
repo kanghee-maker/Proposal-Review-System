@@ -1357,10 +1357,10 @@ export default function AdminDashboardPage() {
               <div className="p-3 bg-amber-50/80 rounded-xl border border-amber-200/80 text-[15px] text-amber-950 space-y-1">
                 <div className="font-bold flex items-center gap-1.5">
                   <CheckCircle2 className="w-3.5 h-3.5 text-amber-600" />
-                  <span>1차 심사위원회 11인 평가단 자동 배정</span>
+                  <span>1차 심사위원회 12인 평가단 자동 배정</span>
                 </div>
                 <p className="text-slate-600 leading-relaxed">
-                  경영감사실, 미래전략실, 시설기획부, 사업기획부, 개발1부, 여가체육부 등 11인의 제안1차심사위원이 자동 배정되며, 0차 부서 검토의견이 1차 심사위원들에게 참고자료로 연계 제공됩니다.
+                  처·실·단별 심사위원 9명과 직군별 추첨 심사위원 3명이 배정되며, 제안 원문·첨부파일·0차 검토의견이 함께 연계됩니다. 0차 최종 제출 완료 후에만 생성됩니다.
                 </p>
               </div>
 

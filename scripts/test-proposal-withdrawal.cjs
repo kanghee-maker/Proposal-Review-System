@@ -38,14 +38,11 @@ async function main(){
  assert.equal(XLSX.utils.sheet_to_json(book.Sheets['심사 철회 내역']).length,1);
  assert(!XLSX.utils.sheet_to_json(book.Sheets['미완료·연결 확인 목록']).some(r=>String(r['관리번호'])==='174'));
 
- // Exercise the actual bridge function, with every dependency isolated in memory.
- const source=fs.readFileSync('lib/store.ts','utf8'),ast=ts.createSourceFile('store.ts',source,ts.ScriptTarget.Latest,true),node=ast.statements.find(n=>ts.isFunctionDeclaration(n)&&n.name?.text==='createStage1SessionFromStage0Async');assert(node);
- const code=ts.transpileModule(node.getText(ast),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
- let copied=[],sessions=[],links=[];
- const context={exports:{},require:n=>{assert.equal(n,'./manualReviewStore');return {getManualReleasedIds:async()=>new Set(proposals.filter(p=>p!==duplicate).map(p=>p.id))};},Date,Map,Set,Promise,isProposalWithdrawn:withdrawals.isProposalWithdrawn,getSessionsAsync:async()=>[session],getProposalsAsync:async()=>proposals,getEvaluationsAsync:async()=>[...evaluations,{proposal_id:target.id,is_submitted:true,answers:{result:'Yes'}}],DEFAULT_STAGE1_JUDGES:[],getDefaultStage1Criteria:()=>[],saveStage0ReviewLinks:async(id,value)=>links.push(value),saveSessionAsync:async s=>sessions.push(s),readJson:()=>[],writeJson:()=>{},getAttachmentsIndexAsync:async()=>({}),saveAttachmentsIndexAsync:async()=>{},toSupabaseProposal:p=>p,supabase:{from:()=>({upsert:async values=>{copied.push(...values);return {error:null};}})}};
- vm.runInNewContext(code,context);const bridge=context.exports.createStage1SessionFromStage0Async;
- const created=await bridge({sourceSessionId:sid,filterOnlyYes:true});assert.equal(created.proposalsCount,1);assert(!links[0].sourceProposalIds || !Object.values(links[0].sourceProposalIds).includes(target.id));
- copied=[];sessions=[];links=[];await assert.rejects(bridge({sourceSessionId:sid,filterOnlyYes:false,selectedProposalIds:[target.id]}),/평가대상 제안이 없습니다/);assert.equal(copied.length+sessions.length+links.length,0);
+ // Exercise the verified bridge with the same withdrawn proposal in an isolated DB.
+ const {fixture}=require('./test-stage1-bridge.cjs'),isolated=fixture();
+ const created=await isolated.bridge({sourceSessionId:sid,filterOnlyYes:true});assert.equal(created.proposalsCount,1);
+ const linked=await isolated.links.getStage0ReviewLinks(created.session.id);assert(!Object.values(linked.sourceProposalIds).includes(target.id));
+ const selection=fixture();await assert.rejects(selection.bridge({sourceSessionId:sid,filterOnlyYes:false,selectedProposalIds:[target.id]}),/평가대상 제안이 없습니다/);assert.equal(selection.writes.length,0);
  assert.equal(JSON.stringify({proposals,evaluations,session}),baseline);
  console.log('PASS: withdrawal kept distinct from duplicates/rejection; original receipt retained; eligible/pending/progress adjusted; zero-target display; admin/department draft+submit blocked; reports and Excel retain reason/time; incomplete list excludes withdrawal; actual bridge blocks withdrawn selection before any write; all input records immutable.');
 }

@@ -199,6 +199,7 @@ export default function Home() {
         if (typeof window !== 'undefined') {
           localStorage.setItem('gcuc_user_role', 'EVALUATOR');
           localStorage.setItem('gcuc_evaluator_stage', 'STAGE_1');
+          try { sessionStorage.setItem('gcuc_stage1_progress_login', crypto.randomUUID()); } catch {}
           localStorage.removeItem('gcuc_admin_auth');
           localStorage.setItem('gcuc_dept_name', selectedJudgeInfo.name);
           localStorage.setItem('gcuc_judge_dept', selectedJudgeInfo.dept);

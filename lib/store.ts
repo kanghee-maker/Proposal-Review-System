@@ -3,7 +3,7 @@ import fs from 'fs';
 import path from 'path';
 import { OrganizationChart, EvaluationSession, Proposal, ProposalAttachment, Evaluation, EvaluationCriteria, Department, CommitteeJudge, CommitteeScore, EvaluationStage, DEFAULT_STAGE1_JUDGES, DEFAULT_CONTEST_JUDGES, CONTEST_OFFICES, DEFAULT_CONTEST_SESSION_ID } from './types';
 import { supabase } from './supabaseClient';
-import { getStage0ReviewLinks, saveStage0ReviewLinks } from './stage0ReviewLinks';
+import { getStage0ReviewLinks, attachStage1SessionMetadata, attachStage1ProposalSnapshots } from './stage0ReviewLinks';
 import { applyProposalWithdrawal, isProposalWithdrawn } from './proposalWithdrawals';
 
 const DATA_DIR = path.join(process.cwd(), 'data');
@@ -299,7 +299,7 @@ export async function getSessionsAsync(): Promise<EvaluationSession[]> {
           };
         });
         writeJson('sessions.json', synced);
-        return synced;
+        return await attachStage1SessionMetadata(synced);
       }
     }
   } catch (err) {
@@ -421,7 +421,7 @@ export async function deleteSessionAsync(sessionId: string): Promise<boolean> {
   return true;
 }
 
-function toSupabaseProposal(p: Proposal) {
+export function toSupabaseProposal(p: Proposal) {
   const parts: string[] = [];
   if (p.background) parts.push(`[배경]\n${p.background}`);
   if (p.content) parts.push(p.background ? `[추진내용]\n${p.content}` : p.content);
@@ -864,7 +864,7 @@ export async function getProposalsAsync(sessionId?: string): Promise<Proposal[]>
     }
     const { data, error } = await query;
     if (!error && Array.isArray(data) && data.length > 0) {
-      return data.filter(p => !isExcludedProposal(p)).map(p => {
+      return await attachStage1ProposalSnapshots(data.filter(p => !isExcludedProposal(p)).map(p => {
         const local = localMap.get(p.id);
         const rawMatch =
           rawByNoAndTitle.get(`${p.seq_no}::${p.title}`) ||
@@ -928,14 +928,14 @@ export async function getProposalsAsync(sessionId?: string): Promise<Proposal[]>
           stage1_avg_score: p.stage1_avg_score ?? local?.stage1_avg_score,
           stage1_review_date: p.stage1_review_date ?? local?.stage1_review_date
         };
-      }).map(applyProposalSource).map(applyProposalWithdrawal);
+      }).map(applyProposalSource).map(applyProposalWithdrawal));
     }
   } catch (err) {}
 
-  return localList.filter(p => !isExcludedProposal(p)).map(p => ({
+  return await attachStage1ProposalSnapshots(localList.filter(p => !isExcludedProposal(p)).map(p => ({
     ...p,
     attachments: attachmentsIndex[p.id] || p.attachments || []
-  })).map(applyProposalSource).map(applyProposalWithdrawal);
+  })).map(applyProposalSource).map(applyProposalWithdrawal));
 }
 
 export function getProposals(sessionId?: string): Proposal[] {
@@ -1188,124 +1188,8 @@ export function saveEvaluation(evaluation: Evaluation): void {
 
 // 6. 1차 제안심사 다면평가 (Committee Scores)
 // 6. 0차 부서평가 완결 결과 기반 -> 1차 제안심사 회차 연계 생성
-export async function createStage1SessionFromStage0Async(params: {
-  sourceSessionId: string;
-  newTitle?: string;
-  year?: string;
-  description?: string;
-  filterOnlyYes?: boolean;
-  selectedProposalIds?: string[];
-  judges?: CommitteeJudge[];
-}): Promise<{ session: EvaluationSession; proposalsCount: number }> {
-  const { sourceSessionId, filterOnlyYes = true } = params;
-  
-  // 1) 출처 세션 조회
-  const sessions = await getSessionsAsync();
-  const sourceSession = sessions.find(s => s.id === sourceSessionId);
-  if (!sourceSession || (sourceSession.stage && sourceSession.stage !== 'STAGE_0')) throw new Error('출처 0차 부서평가 회차를 찾을 수 없습니다.');
-  const sourceTitle = sourceSession?.title || '과천도시공사 제안 심사';
-
-  // 2) 출처 세션의 제안 및 0차 평가결과 조회
-  let sourceProposals = await getProposalsAsync(sourceSessionId);
-  if(sourceSessionId.startsWith('session-manual-additional-')) {
-    const eligible=await (await import('./manualReviewStore')).getManualReleasedIds(sourceSessionId);
-    sourceProposals=sourceProposals.filter(p=>eligible?.has(p.id));
-  }
-  const sourceEvaluations = await getEvaluationsAsync(sourceSessionId);
-  sourceProposals = sourceProposals.filter(p => !isProposalWithdrawn(p));
-  const evalMap = new Map(sourceEvaluations.filter(e => e.is_submitted).map(e => [e.proposal_id, e]));
-
-  // 3) 대상 제안 필터링 (부서 채택 Yes 제안만 또는 선택된 제안)
-  let targetProposals = sourceProposals;
-  if (params.selectedProposalIds && params.selectedProposalIds.length > 0) {
-    const selSet = new Set(params.selectedProposalIds);
-    targetProposals = sourceProposals.filter(p => selSet.has(p.id));
-  } else if (filterOnlyYes) {
-    targetProposals = sourceProposals.filter(p => {
-      const ev = evalMap.get(p.id);
-      return ev?.answers?.result === 'Yes' || p.stage0_result === 'Yes';
-    });
-    if (targetProposals.length === 0) {
-      throw new Error('0차 부서평가에서 채택(Yes)된 제안이 없습니다. 부서 평가에서 채택(Yes)된 제안이 있을 때만 1차 심사로 넘길 수 있습니다.');
-    }
-  }
-
-  if (targetProposals.length === 0) throw new Error('1차로 연계할 평가대상 제안이 없습니다. 심사 철회·중복·평가 제외 여부를 확인해 주세요.');
-
-  // 4) 신규 1차 세션 정의
-  const newSessionId = `session-stage1-${Date.now()}`;
-  const judges = params.judges && params.judges.length > 0 ? params.judges : DEFAULT_STAGE1_JUDGES;
-  const newSession: EvaluationSession = {
-    id: newSessionId,
-    title: params.newTitle || `${sourceTitle.replace('(0차 부서평가)', '').trim()} (1차 제안심사)`,
-    year: params.year || sourceSession?.year || '2026',
-    description: params.description || `부서평가(0차 평가) 완료 제안 대상 제안심사위원회(1차) 심사`,
-    stage: 'STAGE_1',
-    source_session_id: sourceSessionId,
-    status: 'ACTIVE',
-    created_at: new Date().toISOString(),
-    proposals_count: targetProposals.length,
-    judges,
-    criteria: getDefaultStage1Criteria()
-  };
-
-  // 5) 제안 데이터 복제 및 0차 평가결과 보존
-  const clonedProposals: Proposal[] = targetProposals.map((p, idx) => {
-    const ev = evalMap.get(p.id);
-    const newPropId = `${newSessionId}-prop-${idx + 1}`;
-    return {
-      ...p,
-      id: newPropId,
-      session_id: newSessionId,
-      seq_no: idx + 1,
-      stage0_result: ev?.answers?.result || p.stage0_result,
-      stage0_opinion: ev?.answers?.opinion || p.stage0_opinion,
-      stage0_dept: ev?.department_name || p.assigned_department,
-      contribution_rate: 100,
-      stage1_is_closed: false,
-      stage1_decision: '심사대기',
-      stage1_avg_score: undefined,
-      stage1_review_date: undefined,
-      status: '미평가' as any
-    };
-  });
-  await saveStage0ReviewLinks(newSessionId, {
-    sourceSessionId,
-    sourceProposalIds: Object.fromEntries(clonedProposals.map((p, idx) => [p.id, targetProposals[idx].id])),
-  });
-  await saveSessionAsync(newSession);
-
-  // 로컬 proposals_store에 추가
-  let currentStore = readJson<Proposal[]>('proposals_store.json', []);
-  currentStore.push(...clonedProposals);
-  writeJson('proposals_store.json', currentStore);
-
-  // 첨부파일 인덱스 연계 복제 (0차 제안의 첨부파일을 1차 제안에서도 조회 가능하도록 연결)
-  try {
-    const indexMap = await getAttachmentsIndexAsync();
-    let changed = false;
-    targetProposals.forEach((srcProp, idx) => {
-      const clonedProp = clonedProposals[idx];
-      const srcAtts = indexMap[srcProp.id];
-      if (clonedProp && Array.isArray(srcAtts) && srcAtts.length > 0) {
-        indexMap[clonedProp.id] = srcAtts.map(a => ({ ...a, proposal_id: clonedProp.id }));
-        changed = true;
-      }
-    });
-    if (changed) {
-      await saveAttachmentsIndexAsync(indexMap);
-    }
-  } catch (err) {}
-
-  // Supabase에 저장 시도
-  try {
-    for (let i = 0; i < clonedProposals.length; i += 50) {
-      const chunk = clonedProposals.slice(i, i + 50).map(toSupabaseProposal);
-      await supabase.from('proposals').upsert(chunk);
-    }
-  } catch (err) {}
-
-  return { session: newSession, proposalsCount: clonedProposals.length };
+export async function createStage1SessionFromStage0Async(params: import('./stage1Bridge').Stage1BridgeParams) {
+  return (await import('./stage1Bridge')).createStage1Bridge(params);
 }
 
 // 9. 우수제안발표대회 심사 (번외) 세션 자동 보장 및 대표 제안 관리

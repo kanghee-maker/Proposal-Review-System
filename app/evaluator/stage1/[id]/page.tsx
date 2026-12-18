@@ -38,7 +38,7 @@ function Stage1EvaluateProposalContent() {
 
   const totalScore = Number(creativity || 0) + Number(feasibility || 0) + Number(effectiveness || 0) + Number(dissemination || 0);
   const sessionId = proposal?.session_id || searchParams.get('session_id') || '';
-  const returnParams = new URLSearchParams({ judge: judgeName });
+  const returnParams = new URLSearchParams({ judge: judgeName, focus: 'pending' });
   if (sessionId) returnParams.set('session_id', sessionId);
   const returnLink = `/evaluator/stage1?${returnParams}`;
 

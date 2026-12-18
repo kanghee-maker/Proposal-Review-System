@@ -32,6 +32,8 @@ const mocks = {
   '@/lib/resultReportData': { reportProposals: async () => proposals, reportSessions: async () => sessions },
   '@/lib/stage0ReviewLinks': { getStage0ReviewLinks: async () => null },
   '@/lib/contestPresentations': { attachContestPresentations: p => p },
+  './proposalWithdrawals': { isProposalWithdrawn: () => false, isDuplicateReviewExcluded: () => false },
+  '@/lib/proposalWithdrawals': { isProposalWithdrawn: () => false },
 };
 function load(file) {
   const module = { exports: {} };

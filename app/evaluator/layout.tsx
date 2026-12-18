@@ -222,6 +222,7 @@ export default function EvaluatorLayout({ children }: { children: React.ReactNod
       <ReadOnlyReviewDialog open={readOnlyNoticeOpen} onClose={() => {
         setReadOnlyNoticeOpen(false);
         try { sessionStorage.setItem('gcuc_review_read_only_ack', '1'); } catch {}
+        window.dispatchEvent(new Event('gcuc_review_read_only_acknowledged'));
       }} />
       {/* 4. GCUC Official Style Footer */}
       <footer className="w-full mt-auto">

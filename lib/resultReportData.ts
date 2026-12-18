@@ -3,7 +3,7 @@ import fs from 'fs';
 import path from 'path';
 import { supabase } from './supabaseClient';
 import { applyProposalSource, isExcludedProposal } from './proposalSources';
-import { getStage0ReviewLinks } from './stage0ReviewLinks';
+import { getStage0ReviewLinks, attachStage1SessionMetadata, attachStage1ProposalSnapshots } from './stage0ReviewLinks';
 import { getProposalTransfers } from './proposalTransfers';
 import { CommitteeScore, DEFAULT_STAGE1_JUDGES, Evaluation, EvaluationSession, Proposal } from './types';
 import { ReportMode, ResultReport, ResultRow } from './resultReports';
@@ -34,11 +34,11 @@ async function allRows(table: string): Promise<any[]> {
 export async function reportSessions(): Promise<EvaluationSession[]> {
   const rows = await allRows('evaluation_sessions');
   const local = new Map(localData<EvaluationSession[]>('sessions.json', []).map(s => [s.id, s]));
-  return rows.map(row => ({ ...local.get(row.id), ...row,
+  return attachStage1SessionMetadata(rows.map(row => ({ ...local.get(row.id), ...row,
     stage: row.stage || local.get(row.id)?.stage || (row.id.startsWith('session-stage1-') || row.criteria?.some((c: any) => c.key === 'creativity') ? 'STAGE_1' : 'STAGE_0'),
     judges: row.judges || local.get(row.id)?.judges || DEFAULT_STAGE1_JUDGES,
     source_session_id: row.source_session_id || local.get(row.id)?.source_session_id
-  }));
+  })));
 }
 
 export async function reportProposals(): Promise<Proposal[]> {
@@ -48,14 +48,14 @@ export async function reportProposals(): Promise<Proposal[]> {
   if (indexResponse.error) throw new Error('첨부파일 목록 DB 조회 실패');
   const index = indexResponse.data ? JSON.parse(indexResponse.data.description) : localData<Record<string, any[]>>('proposal_attachments_index.json', {});
   const local = new Map(localData<Proposal[]>('proposals_store.json', []).map(p => [p.id, p]));
-  return rows.filter(p => !isExcludedProposal(p)).map(row => {
+  return attachStage1ProposalSnapshots(rows.filter(p => !isExcludedProposal(p)).map(row => {
     const saved = local.get(row.id);
     return applyProposalWithdrawal(withManualAttachments(applyProposalSource({ ...saved, ...row,
       background: row.background ?? saved?.background, content: row.content ?? saved?.content,
       expected_effect: row.expected_effect ?? saved?.expected_effect,
       attachments: index[row.id] ?? row.attachments ?? saved?.attachments ?? []
     })));
-  });
+  }));
 }
 
 export async function loadResultReport(mode: ReportMode, sessionId: string): Promise<ResultReport> {
