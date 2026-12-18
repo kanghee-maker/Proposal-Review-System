@@ -1,0 +1,35 @@
+.anchor { position: relative; z-index: 30; flex: none; align-self: stretch; width: 100%; height: 0; min-height: 0; pointer-events: none; }
+.canopy { position: absolute; top: 0; left: 0; width: 100%; height: 44px; overflow: hidden; pointer-events: none; }
+.wire { position: absolute; top: 0; left: 0; width: 100%; height: 17px; opacity: .7; }
+.pine { position: absolute; z-index: 2; top: -2px; width: 220px; height: 40px; }
+.pineLeft { left: 0; }
+.pineRight { right: 0; transform: scaleX(-1); }
+.drop { position: absolute; top: 3px; width: 1px; height: var(--drop-length); background: linear-gradient(#b3945b8c, #dfc79b9e); }
+.socket { position: absolute; bottom: -1px; left: -1px; width: 3px; height: 3px; border-radius: 1px; background: #a8833e; }
+.bulb {
+  position: absolute;
+  left: -2.5px;
+  bottom: -7px;
+  width: 6px;
+  height: 8px;
+  border-radius: 3px 3px 5px 5px;
+  background: radial-gradient(ellipse at 50% 38%, #fff 0 22%, #fff8c6 39%, #f9d478 75%, #d4a842);
+  box-shadow: 0 0 4px 2px #ffd476bd, 0 0 10px 4px #ffd57673, 0 0 18px 7px #efc26729;
+  animation: glow var(--duration) ease-in-out var(--delay) infinite;
+}
+.glint { position: absolute; top: 1px; left: 2px; width: 2px; height: 4px; border-radius: 50%; background: #fff; }
+.star { position: absolute; color: #e1b75d; font-family: Georgia, serif; font-size: 13px; line-height: 1; text-shadow: 0 0 5px #ffe9ac, 0 0 10px #f3c76f; animation: sparkle 2.9s ease-in-out var(--delay) infinite; }
+@keyframes glow {
+  0%, 100% { opacity: .5; box-shadow: 0 0 3px 1px #fbd4788c, 0 0 8px 3px #f7d1773d; }
+  43%, 62% { opacity: 1; box-shadow: 0 0 5px 2px #ffdf83, 0 0 12px 6px #ffd576a6, 0 0 24px 10px #e9bd5b38; }
+}
+@keyframes sparkle { 0%, 100% { opacity: .2; transform: scale(.65); } 48%, 58% { opacity: 1; transform: scale(1.16); } }
+@media (max-width: 639px) {
+  .canopy { height: 29px; }
+  .pine { width: 110px; height: 22px; }
+  .drop { height: calc(var(--drop-length) * .52); }
+  .drop:nth-of-type(2n) { display: none; }
+  .bulb { width: 5px; height: 6px; bottom: -5px; }
+  .star { top: 15px !important; font-size: 10px; }
+}
+@media (prefers-reduced-motion: reduce) { .bulb, .star { animation: none; opacity: .9; } }

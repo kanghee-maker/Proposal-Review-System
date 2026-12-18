@@ -4,9 +4,12 @@ import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { Shield, Users, CheckCircle, Award, ChevronRight, KeyRound, Lock, AlertCircle, X, Check, Building2, ExternalLink, ArrowRight, Sparkles } from 'lucide-react';
-import { Department, DEFAULT_STAGE1_JUDGES, DEFAULT_CONTEST_JUDGES } from '@/lib/types';
+import { Department, EvaluationSession, DEFAULT_STAGE1_JUDGES, DEFAULT_CONTEST_JUDGES } from '@/lib/types';
+import { canReviewSession } from '@/lib/reviewAccess';
 import ReviewRoadmap from './ReviewRoadmap';
 import Stage2LoginForm from './Stage2LoginForm';
+import Stage1HolidayBadge from './Stage1HolidayBadge';
+import HolidayLightCurtain from './HolidayLightCurtain';
 
 export default function Home() {
   const router = useRouter();
@@ -14,6 +17,16 @@ export default function Home() {
   const [selectedDept, setSelectedDept] = useState<string>('');
   const [selectedJudge, setSelectedJudge] = useState<string>(DEFAULT_STAGE1_JUDGES[0]?.name || '박종용');
   const [selectedContestJudge, setSelectedContestJudge] = useState<string>(DEFAULT_CONTEST_JUDGES[0]?.name || '사장');
+  const [reviewSessions, setReviewSessions] = useState<EvaluationSession[] | null>(null);
+  const stage1Active = reviewSessions?.some(session => session.stage === 'STAGE_1' && canReviewSession(session));
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch('/api/sessions', { cache: 'no-store', signal: controller.signal })
+      .then(response => { if (!response.ok) throw new Error('회차 조회 실패'); return response.json(); })
+      .then(data => { if (!controller.signal.aborted && Array.isArray(data)) setReviewSessions(data); })
+      .catch(() => { /* Status display never blocks sign-in. */ });
+    return () => controller.abort();
+  }, []);
 
   // Modals state
   const [adminDestination, setAdminDestination] = useState('/admin');
@@ -318,6 +331,8 @@ export default function Home() {
         </div>
       </header>
 
+      <HolidayLightCurtain />
+
       {/* 3. Main Content (Clean White Background) */}
       <main className="max-w-6xl mx-auto w-full px-4 sm:px-6 py-8 sm:py-12 flex-1 flex flex-col justify-center">
         <div className="text-center mb-8">
@@ -361,6 +376,7 @@ export default function Home() {
           </section>
 
           <section aria-labelledby="stage1-login-title" className="relative flex flex-col rounded-2xl border border-amber-200 bg-amber-50/60 p-4 sm:p-5 md:col-span-2">
+            {stage1Active && <Stage1HolidayBadge />}
             <div className="flex items-center gap-3">
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-amber-700"><Award className="h-5 w-5" /></span>
               <h3 id="stage1-login-title" className="text-lg font-bold text-slate-900">1차 제안심사 평가자 로그인</h3>

@@ -1,0 +1,30 @@
+.badge {
+  position: absolute;
+  z-index: 1;
+  top: -12px;
+  right: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: calc(100% - 28px);
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid #d8b368;
+  border-radius: 7px 7px 5px 5px;
+  background: radial-gradient(circle at 12% 16%, #ffedb34d 0 1px, transparent 2px), radial-gradient(circle at 77% 78%, #ffedb347 0 1px, transparent 2px), linear-gradient(115deg, #741526, #bc3440 40%, #8e1c2e 72%, #ab2d3d);
+  color: #fff3ce;
+  box-shadow: 0 2px 5px #6614261f, inset 0 1px #fff6d940;
+  pointer-events: none;
+  white-space: nowrap;
+}
+.badge::before, .badge::after {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  border-top: 3px solid #611324;
+}
+.badge::before { left: 2px; border-left: 4px solid transparent; }
+.badge::after { right: 2px; border-right: 4px solid transparent; }
+.icon { flex-shrink: 0; font-size: 16px; line-height: 1; }
+.label { flex-shrink: 0; font-size: 13px; font-weight: 700; line-height: 1.3; }
+.newYear { min-width: 0; overflow: hidden; border-left: 1px solid #efce855c; padding-left: 6px; font-family: Georgia, serif; font-size: 9px; font-weight: 700; line-height: 1.2; letter-spacing: .35px; text-overflow: ellipsis; }
