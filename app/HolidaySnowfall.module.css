@@ -1,24 +1,32 @@
 .snowfall { position: fixed; z-index: 45; inset: 0; overflow: hidden; pointer-events: none; user-select: none; }
-.fall { position: absolute; top: -18px; width: var(--size); height: var(--size); animation: snowFall var(--duration) linear var(--delay) infinite; }
+.fall { position: absolute; top: -40px; width: var(--size); height: var(--size); animation: snowFall var(--duration) linear var(--delay) infinite; }
 .flake {
   display: block;
   width: 100%;
   height: 100%;
-  border: .7px solid #caddeaab;
-  border-radius: 50%;
-  background: radial-gradient(circle at 32% 28%, #fff 0 28%, #f9fdff 53%, #e5f1fa 100%);
-  box-shadow: 0 1px 4px #a5bfd53b, 0 0 3px #fff9;
   animation: snowSway var(--sway-duration) ease-in-out var(--delay) infinite alternate;
 }
+.crystal { display: block; width: 100%; height: 100%; color: #95b5ce; filter: drop-shadow(0 0 1px #fff) drop-shadow(0 1px 2px #b9d1e26b); transform: rotate(var(--turn)); }
 @keyframes snowFall {
-  0% { transform: translate3d(0, -18px, 0); opacity: 0; }
+  0% { transform: translate3d(0, -40px, 0); opacity: 0; }
   7%, 89% { opacity: var(--opacity); }
-  100% { transform: translate3d(0, calc(100vh + 40px), 0); opacity: 0; }
+  100% { transform: translate3d(0, calc(100vh + 80px), 0); opacity: 0; }
 }
 @keyframes snowSway { from { transform: translateX(-7px) scale(.88); } to { transform: translateX(var(--sway)) scale(1.1); } }
 .bankAnchor { position: relative; width: 100%; height: 0; pointer-events: none; }
-.snowBank { position: absolute; bottom: 0; left: 0; width: 100%; height: 20px; pointer-events: none; }
-.cardSnow { position: absolute; z-index: 1; top: -8px; left: 7px; width: calc(100% - 14px); height: 13px; overflow: visible; pointer-events: none; }
+.snowBank { position: absolute; bottom: 0; left: 0; width: 100%; height: 20px; pointer-events: none; transform-origin: center bottom; animation: snowBankBuild var(--snow-bank-build-duration, 90s) ease-out both; }
+.cardSnow { position: absolute; z-index: 1; top: -8px; left: 7px; width: calc(100% - 14px); height: 13px; overflow: visible; pointer-events: none; transform-origin: center bottom; animation: snowCapBuild var(--snow-cap-build-duration, 60s) ease-out var(--settle-delay, 0s) both; }
+@keyframes snowBankBuild {
+  0% { transform: scaleY(.15); opacity: .65; }
+  45% { transform: scaleY(.55); opacity: .9; }
+  100% { transform: scaleY(1); opacity: 1; }
+}
+@keyframes snowCapBuild {
+  0% { transform: scaleY(.18); opacity: .5; }
+  30% { transform: scaleY(.4); opacity: .75; }
+  65% { transform: scaleY(.75); opacity: .9; }
+  100% { transform: scaleY(1); opacity: 1; }
+}
 @media (max-width: 639px) { .fall:nth-child(3n) { display: none; } }
-@media (prefers-reduced-motion: reduce) { .snowfall { display: none; } }
+@media (prefers-reduced-motion: reduce) { .snowfall { display: none; } .snowBank, .cardSnow { animation: none; transform: none; opacity: 1; } }
 @media print { .snowfall, .bankAnchor, .cardSnow { display: none; } }
